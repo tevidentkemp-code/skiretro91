@@ -2,42 +2,50 @@
 
 [Play SkiRetro ’91](https://tevidentkemp-code.github.io/skiretro91/)
 
-Retro downhill skiing with Free Roam, Resort and Slalom modes, 13 alpine areas and 40 missions.
+Retro downhill skiing with Resort, Free Roam and Slalom, 13 alpine areas and 40 missions. The December 2026 Resort update adds a full-height phone playfield, a single Pause menu, a speed-responsive camera, a clearer radar and faint green guidance on the snow.
 
-## iPhone portrait and tilt controls
+## Start playing
 
 1. Open the game in Safari and hold your iPhone upright.
-2. Tap **Tilt**, allow Motion & Orientation access if asked, and hold still briefly while the button says **Hold still**.
-3. Tip the phone left or right to carve. Return to your calibrated centre to ski straight.
-4. Tap **Centre** to recalibrate your comfortable holding position. **Settings → Tilt steering** adjusts sensitivity from 60% to 160%.
-5. Keep using **Brake, Tuck, Jump and Plow**. The turn buttons override tilt; direction buttons control walking and the Piste Basher.
+2. Tap **START**, then choose a mode.
+3. For **Resort**, choose your mountain and tap **Ski**. You begin stationary; hold **Tuck** when ready to move.
+4. For **Free Roam** or **Slalom**, read the short briefing and launch. Slalom keeps its separate start gate and **Ready to Race** countdown.
+5. **Continue Day / Continue Run** restores your latest saved checkpoint.
 
-Tilt is optional and starts only after a tap. If permission is denied or sensors stop, the game retains touch controls. Rotation and interruptions pause an active run; resume when ready. Motion readings stay on the device and are not stored or transmitted.
+## Resort controls
 
-## Other controls
+**Pause** contains Map, Jobs, Passport, Settings, backpack, full stats, sound, tilt, radar view, New Day and Mode Menu. Visiting its detail screens keeps the current activity and timers paused.
 
-- Left/Right arrows: turn. Up: brake. Down or F: drop in and tuck.
-- Space: jump. X: snowplough.
-- P: pause. G: map. J: Jobs. M: mode menu.
-- Continue Day / Continue Run restores the latest saved checkpoint.
-- In portrait, **Pack + stats** opens your backpack and secondary information.
+Choose a Map destination or track a job to get faint green dots on the snow. They point toward the next ski leg, lift or tunnel entrance; they do not choose an obstacle-free line for you. The compact **Nearby** radar prioritizes your position and useful nearby markers. **Mountain** gives an overview; the detailed Map remains available.
 
-Progress is local to the same browser, device and site origin. Hosting and this control update preserve the existing save format.
+The camera eases closer at low speed and farther out at speed. Physics and steering tuning are retained. Reduced-motion preferences keep the camera fixed and the title scene still.
 
-## Verification
+## Optional tilt steering
 
-The portrait/tilt candidate passed **176 automated checks in 11 test files**, plus the complete **40-mission / 76-step scan**. These execute the game logic with browser test doubles and include synthetic motion events. They do not establish physical iPhone sensor feel, Safari permission behavior, or a compiled native build.
+Open **Pause → Enable tilt**, allow Motion & Orientation if asked, and hold still in your comfortable playing position. Tip left or right to carve, then return to centre to ski straight. **Centre tilt** recalibrates; Settings adjusts sensitivity.
 
-The published game was also exercised in a real Chrome browser using responsive viewports at 320, 375, 390 and 430px portrait widths, plus landscape and desktop sizes. Starting a run, keyboard steering, Resort launch, pause/resume and sensor-unavailable touch fallback were checked. These are browser layout and interaction checks, not physical iPhone tests.
+With tilt enabled and calibrated, **Jump** sits on the left and **Brake / Plow / Tuck** on the right. Turn tilt off for manual direction buttons and stopped sidesteps. Walking and driving retain their direction controls. Missing or denied motion readings restore touch controls and give retry guidance. Motion data stays on your device.
 
-Game SHA-256: `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`.
+## Sound and keyboard
 
-[Responsive viewport preview](https://tevidentkemp-code.github.io/skiretro91/qa/portrait.html) checks the layout at phone sizes. It is not an iOS or sensor emulator.
+START activates audio from your tap. Saved mute and volume settings remain respected. Use **Settings → Test Sound** for a brief preview; it can test audio while the game remains paused. Check your phone's own volume/output if the browser reports ready but you hear nothing.
+
+- Arrow keys steer/brake; Down or F tucks.
+- Space jumps; X snowploughs.
+- P pauses, G opens Map, J opens Jobs and M returns to modes.
+
+Progress stays in the same browser, device and site origin. This update preserves the existing save format.
+
+## Verification and source
+
+The complete regression output, exact game/build fingerprints, browser observations and open iPhone checks are in the [source verification record](https://github.com/tevidentkemp-code/skiretro91/blob/iphone-source/docs/TEST_RESULTS.md).
+
+The [iphone-source branch](https://github.com/tevidentkemp-code/skiretro91/tree/iphone-source) contains the complete game, native project, tests and build tools. The [responsive viewport preview](https://tevidentkemp-code.github.io/skiretro91/qa/portrait.html) assists layout inspection; it does not emulate iOS or hardware motion.
 
 ## Hosting and updates
 
-GitHub Pages publishes **main / (root)**. Keep index.html, manifest.webmanifest, sw.js and icons together; .nojekyll disables Jekyll processing. The web manifest defaults to portrait. Landscape and desktop remain available in the browser.
+GitHub Pages serves **main / (root)**. Keep index.html, manifest.webmanifest, sw.js and icons together. Relative paths support the repository subdirectory; the manifest prefers portrait.
 
-The service-worker cache is versioned. A running game is not forcibly reloaded for an update. Open or refresh the online game to load the latest version; close and reopen old tabs for the updated offline cache.
+The scoped service worker caches the game for offline use after an online visit. A running game is not forcibly reloaded. Refresh online to load an update; close and reopen old game tabs for the updated offline cache.
 
-Native iPhone App Store/TestFlight release is a separate, unverified stage.
+The web release and native App Store release have separate evidence. Physical iPhone sound, motion, touch, performance, Xcode signing and TestFlight remain open release checks.
