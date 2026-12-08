@@ -1,0 +1,15 @@
+{
+  "source": "RetroSki91.html",
+  "sha256": "e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f",
+  "bytes": 963312,
+  "preserve": [
+    "3 game modes",
+    "13 resort areas",
+    "40 missions",
+    "76 mission steps",
+    "sprite artwork",
+    "music compositions",
+    "scoring amounts and equipment prices except corrected bug outcomes",
+    "world configuration and content"
+  ]
+}

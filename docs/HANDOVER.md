@@ -1,0 +1,94 @@
+# SKI GAME handover
+
+## Objective and preservation rule
+
+Prepare the supplied SkiRetro ’91 game for an iPhone App Store release, fixing the audited defects across seven work groups. The 8 December 2026 update adds portrait-first iPhone play and optional left/right tilt steering. Preserve the original skiing content and tuning except for deliberate correctness fixes and the explicitly requested input/layout changes. Do not rewrite the game or remove its missions, resorts, modes, music or pixel art as a shortcut to shipping.
+
+The unchanged source is baseline/RetroSki91.original.html, SHA-256 e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f. The runtime source is www/index.html. There are three modes, 13 areas, 40 missions and 76 mission steps. Tests protect 157 content/tuning declarations against the original source.
+
+## Project structure
+
+- www/index.html: complete HTML/CSS/JavaScript game, with one main JavaScript closure.
+- www/manifest.webmanifest, sw.js and icons: web-preview offline resources. The native app uses bundled files and does not register a service worker.
+- www/qa/portrait.html: responsive viewport review page. This assists layout inspection; it is not a hardware motion test or a replacement for Safari device testing.
+- ios/SkiRetro.xcodeproj: shared SkiRetro scheme, iPhone target, iOS 16 minimum, portrait plus landscape left/right. Bundles the canonical www folder directly.
+- ios/SkiRetro/GameHost.swift: WKWebView host, restricted file navigation, lifecycle bridge, native haptics, opt-in Core Motion sampling and atomic local save recovery.
+- ios/SkiRetro/SkiRetroApp.swift: SwiftUI shell, loading/recovery screen, scene and audio-interruption events.
+- ios/SkiRetro/Info.plist and PrivacyInfo.xcprivacy: app configuration and current no-tracking/no-collected-data declarations. Reassess if SDKs or services are added.
+- tests/harness.cjs: executes the real inline game script in a Node VM with minimal DOM/canvas/audio/storage doubles. It is not a browser.
+- tests/*.test.cjs: regression checks, discovered by tests/run-all.cjs.
+- tools/content-invariants.cjs and docs/CONTENT_BASELINE.json: original-content fingerprints.
+- tools/build-fingerprint.mjs: hashes native project/runtime/assets plus web runtime/assets for release evidence.
+- tools/release-gate.mjs: checks publisher decisions, required verification categories, actual evidence paths, build-input identity and the tested archive hash.
+- release/: store-copy/privacy drafts, configuration and external-device evidence records.
+- docs/PORTRAIT_TILT.md: input mapping, calibration/dead-zone constants, sensor lifecycle, native contract, references and verification matrix.
+
+## Web publication
+
+The live web URL is https://tevidentkemp-code.github.io/skiretro91/ and the repository is https://github.com/tevidentkemp-code/skiretro91. The portrait/tilt web release is commit `c4ca32115be07a7b46ae4c7118f64412d221e6d7`, deployed successfully on 8 December 2026 by Pages run `47951508550`. The fetched live game SHA-256 is `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`, matching the tested local runtime. Verify the exact new commit, Pages run and served bytes after every update.
+
+The public `main` branch contains the web bundle. The `iphone-source` branch contains the complete development project with native source, tests, build tools and release checks. Its tree is curated separately; private Drive links and the internal workbook are excluded. Keep signing material and private project records out of both public branches. The native project bundles `www`, so the source branch retains that directory structure.
+
+GitHub Pages uses the main branch, root folder. Relative asset URLs support `/skiretro91/`. The portrait/tilt candidate bumps the worker cache to `skiretro91-portrait-tilt-2`, prefers portrait in the manifest, and lets an existing game finish before a new worker activates. Verify content retrieval and deploy success for the exact public head. Confirm live interaction separately from an HTTP/content check.
+
+## Repair design
+
+### 1. iPhone foundation
+
+The wrapper loads the game offline through WKWebView using a persistent data store. It does not add remote game code, accounts, ads, analytics or in-app purchases. Native source and packaging have been reviewed; compilation and real-device validation require a Mac/Xcode and actual iPhones.
+
+### 2. Skiing fairness
+
+The frame loop accumulates a fixed 1/60-second simulation step and renders at the display cadence. This preserves the original 60 Hz tuning. Collision checks sweep the player’s motion segment, including relative NPC motion, through existing hit boxes. Slalom uses the crossing position at the gate plane. The occupied-lift exemption applies to that lift during its queue/ride/unload; other infrastructure remains solid. Solid terrain no longer becomes permanently non-collidable after one hit. Ramps/moguls keep their original one-shot behaviour. The duplicate resort dog/Ski-Doo timer block has been removed.
+
+### 3. Menus, time and interruptions
+
+Overlay-return helpers restore the underlying screen, including title resort selection and results. A separate pause curtain retains the actual activity state. isGamePaused(), clearGamePause() and checkpointUnderlyingMode() are shared integration helpers. update() exits before any time/physics changes while paused/inactive, and central day closing runs around the remaining update branches. G is the map shortcut; Tab remains available for native focus navigation. P pauses consistently, including battle; Guard remains 5.
+
+### 4. Missions and persistence
+
+Track Target selects guidance for the existing mission. Stable objective identifiers retain collected/cleared state after linked-area travel. The save system uses a complete versioned bundle for Passport and active run, rather than separate independently written wallet/checkpoint records. Graph encoding retains shared references between lifts, queues, rides, scenery and activities. Sprite recipes recreate runtime canvases; cosmetic trails/particles/popups are omitted.
+
+Persistence validates input, handles storage failure, rolls back failed durable purchases, migrates legacy Passport data and provides Continue Day. Invalid/unsupported save handling protects recovery data. Full reset must invalidate live state as well as saved data and native backups. Read the persistence source comments and regression tests before changing any wallet or mission write path.
+
+### 5. iPhone interface
+
+HD text positioning uses actual canvas-to-CSS scaling, with safe-area handling and responsive menu/touch layouts. Touch pointers are released on cancellation, activity changes and interruptions. Canvas mode reveals a four-direction pad for Basher driving. Choice cards are semantic buttons; sliders are named; focus handling preserves keyboard control operation.
+
+Portrait now opens without a rotate gate, uses a compact expandable HUD and reachable touch controls, and sizes the canvas without stretching its pixels. Narrow-screen virtual width remains 240 units; portrait height follows the display aspect ratio, retaining the existing world-width dependency. Resizing does not recreate the run or change its current position/heading.
+
+Tilt is an optional adapter to the original seven discrete ski headings. It uses browser DeviceOrientation on secure pages and Core Motion through the native bridge in bundled WKWebView. A player gesture requests access, then a steady hold calibrates neutral. Sensitivity, smoothing and hysteresis map bank to headings; existing steering cooldown, gear/intoxication effects, speed, collision rules and rewards remain intact. Held left/right touch/keyboard controls override Tilt. No tilt input is injected into walking, stopped side steps, vehicles, lifts, menus or pause. The full implementation contract is in docs/PORTRAIT_TILT.md.
+
+### 6. Performance and polish
+
+Passport data is loaded into a guarded cache; HUD balance reads avoid disk access. Rendering shares its route result and skips a hidden minimap. Copy refers to the selected resort, correct coin currency and four travel groups. Reduced-motion preferences disable decorative motion. Source-level improvements do not establish actual iPhone frame rate, thermal behaviour or battery life; measure those on device.
+
+### 7. Release preparation
+
+The original icon has been exported as opaque RGB AppIcon assets. Store text, a privacy-policy draft, build/archive/export commands, verification records and a full device checklist are included. Publisher identity, rights confirmation, pricing, territories, working public URLs, age questionnaire, screenshots and Apple submission require real completion. Never mark these complete from source tests.
+
+## Native bridge contract
+
+window.webkit.messageHandlers.skiretroNative.postMessage accepts only the narrow message types used by the game: haptic, saveBackup, clearBackup, motionStart and motionStop. The host advertises bridgeVersion 2 and motion capability. It dispatches document events skiretro:motion, skiretro:motionstatus and skiretro:lifecycle. Native motion stops on inactivity/reload; the web controller explicitly requests a fresh stream for already-enabled Tilt on foregrounding, recalibrating while gameplay remains paused. The game exposes window.SkiRetroPersistence for flush, exportSave, importSave, status and assessNativeBackup. Suspend dispatches the lifecycle event once, then reads the prepared save using exportSave({flush:false}); it must not capture the world again.
+
+The wrapper blocks interaction until save recovery has been checked. A failed or unsupported restore must not flush boot defaults over a recovery file. A corrupt native backup can recover from the browser primary only after a fresh full validation; the host quarantines the damaged bytes before enabling writes. Unsupported newer saves remain protected. Full reset clears the canonical native backup and its app-owned recovery files. Writes are ordered by revision then timestamp, and callbacks from replaced page generations are ignored. File writes use a serial queue and atomic replacement in Application Support. Changes to this contract need paired JS/native review. Detailed schema and recovery rules are in docs/PERSISTENCE_HANDOVER.md.
+
+## How to continue
+
+The integrated portrait/tilt candidate passed 176 automated checks plus the complete 40-mission/76-step scan, across 11 test files. This includes 12 portrait checks, 29 browser/gameplay Tilt checks and 7 native motion contract/configuration checks added to the original 128 checks. Native and physical-device gates remain open; these counts must not be presented as an iPhone playthrough.
+
+1. Read docs/TEST_RESULTS.md and the BUILD LOG workbook before changing source. Confirm the exact source/build fingerprints.
+2. Run npm test. If a regression appears, reproduce it in the real source, fix its cause, and add only the test needed to protect that behaviour.
+3. Open the Xcode project on a Mac, supply the real developer team/bundle ID and build the shared scheme. Resolve compiler/validation findings before device testing.
+4. Perform docs/RELEASE_CHECKLIST.md on representative iPhones. Save recordings, logs and results with device/iOS/build identity. Include install-over-update tests and interrupted save recovery.
+5. Complete release/release-config.json and release/device-verification.json using real evidence. Use node tools/build-fingerprint.mjs for the exact runtime inputs and SHA-256 the tested exported IPA.
+6. Capture store screenshots from that build, complete privacy/age/rights metadata, upload to TestFlight, install the processed build and repeat the release smoke checks.
+7. Update HOW TO USE, the TASK/BUILD LOG/HANDOVER workbook tabs and test evidence after each material change. Keep credentials out of code, logs and documents.
+
+## Remaining environment limits
+
+This implementation environment is Linux and has no Xcode, Swift compiler, connected iPhone or App Store Connect/TestFlight tools. Node VM tests do not establish DOM layout, actual touch-event ordering, sensor permission prompts, physical steering feel, sound output, native compilation or device performance. A public deployment/content check and any desktop viewport inspection are narrower than physical iPhone validation. Keep each form of evidence separate and record actual browser/device work in docs/TEST_RESULTS.md. These are specific open verification gates, not passed checks.
+
+## Required user records
+
+The project includes a HOW TO USE document and a BUILD LOG spreadsheet in the user’s SKI GAME Google Drive folder. The workbook has exactly TASK, BUILD LOG and HANDOVER tabs. Private document links and the workbook export remain in the private project records. The public source branch includes the corresponding Markdown instructions and task data; access to the private documents is not needed to build or test the game.

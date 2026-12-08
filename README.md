@@ -1,43 +1,69 @@
 # SkiRetro ’91
 
-[Play SkiRetro ’91](https://tevidentkemp-code.github.io/skiretro91/)
+Repaired game source and an offline iPhone release candidate, updated on 8 December 2026 for portrait play and optional tilt steering.
 
-Retro downhill skiing with Free Roam, Resort and Slalom modes, 13 alpine areas and 40 missions.
+[Play SkiRetro ’91 online](https://tevidentkemp-code.github.io/skiretro91/) · [Public web repository](https://github.com/tevidentkemp-code/skiretro91)
 
-## iPhone portrait and tilt controls
+The `iphone-source` branch contains this complete development project, including the native host, tests and build tools. The `main` branch serves the playable web bundle through GitHub Pages. To publish a future web update, copy the contents of `www` to the Pages branch root and verify its deployment before reporting it live.
 
-1. Open the game in Safari and hold your iPhone upright.
-2. Tap **Tilt**, allow Motion & Orientation access if asked, and hold still briefly while the button says **Hold still**.
-3. Tip the phone left or right to carve. Return to your calibrated centre to ski straight.
-4. Tap **Centre** to recalibrate your comfortable holding position. **Settings → Tilt steering** adjusts sensitivity from 60% to 160%.
-5. Keep using **Brake, Tuck, Jump and Plow**. The turn buttons override tilt; direction buttons control walking and the Piste Basher.
+## Start here
 
-Tilt is optional and starts only after a tap. If permission is denied or sensors stop, the game retains touch controls. Rotation and interruptions pause an active run; resume when ready. Motion readings stay on the device and are not stored or transmitted.
+- `www/index.html` is the repaired game. It retains the original three modes, 13 resort areas, 40 missions, artwork, music and equipment prices.
+- `baseline/RetroSki91.original.html` is the unchanged uploaded source.
+- `ios/SkiRetro.xcodeproj` is the iPhone app project. It bundles `www` directly; there is no separate native copy of the game to keep in sync.
+- `docs/HOW_TO_USE.md` explains play, saves and controls.
+- `docs/HANDOVER.md` explains the implementation, tests and remaining release work.
+- `docs/RELEASE_CHECKLIST.md` defines the device and App Store checks.
+- `docs/PORTRAIT_TILT.md` documents portrait layout, motion permission, calibration, sensitivity, native/browser contracts and the device test matrix.
 
-## Other controls
+## Play on iPhone
 
-- Left/Right arrows: turn. Up: brake. Down or F: drop in and tuck.
-- Space: jump. X: snowplough.
-- P: pause. G: map. J: Jobs. M: mode menu.
-- Continue Day / Continue Run restores the latest saved checkpoint.
-- In portrait, **Pack + stats** opens your backpack and secondary information.
+Open the live link in Safari and hold the phone upright. Tap **Tilt**, allow Motion & Orientation if asked, then hold still briefly in your comfortable playing position. Tip left or right to carve; return to the calibrated centre to ski straight. **Centre** recalibrates; Settings adjusts sensitivity. If you enable or recentre Tilt while skiing, tap **Resume** after setup.
 
-Progress is local to the same browser, device and site origin. Hosting and this control update preserve the existing save format.
+Turn buttons remain available and override Tilt while held. Brake, Tuck, Jump and Plow retain their usual controls. Use the direction pad for walking and Basher driving. **Pack + stats** expands the compact portrait HUD. Tilt is optional and must be enabled again after a full page reload; its sensitivity setting is saved.
 
-## Verification
+## Run the web version
 
-The portrait/tilt candidate passed **176 automated checks in 11 test files**, plus the complete **40-mission / 76-step scan**. These execute the game logic with browser test doubles and include synthetic motion events. They do not establish physical iPhone sensor feel, Safari permission behavior, or a compiled native build.
+From this folder, use Python 3:
 
-The published game was also exercised in a real Chrome browser using responsive viewports at 320, 375, 390 and 430px portrait widths, plus landscape and desktop sizes. Starting a run, keyboard steering, Resort launch, pause/resume and sensor-unavailable touch fallback were checked. These are browser layout and interaction checks, not physical iPhone tests.
+```sh
+python3 -m http.server 8767 --directory www --bind 127.0.0.1
+```
 
-Game SHA-256: `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`.
+Open `http://127.0.0.1:8767/index.html` in your browser. Keep the same host and port when testing save continuity. A different browser origin has a separate save area.
 
-[Responsive viewport preview](https://tevidentkemp-code.github.io/skiretro91/qa/portrait.html) checks the layout at phone sizes. It is not an iOS or sensor emulator.
+## Run the regression checks
 
-## Hosting and updates
+Node.js 18 or later is sufficient. No npm installation is needed for the game or tests.
 
-GitHub Pages publishes **main / (root)**. Keep index.html, manifest.webmanifest, sw.js and icons together; .nojekyll disables Jekyll processing. The web manifest defaults to portrait. Landscape and desktop remain available in the browser.
+```sh
+npm test
+```
 
-The service-worker cache is versioned. A running game is not forcibly reloaded for an update. Open or refresh the online game to load the latest version; close and reopen old tabs for the updated offline cache.
+The test harness executes the real game logic with lightweight substitutes for DOM, canvas, audio and storage. These checks establish logic results, not actual browser rendering, sound quality, native compilation or iPhone performance.
 
-Native iPhone App Store/TestFlight release is a separate, unverified stage.
+The portrait/tilt candidate passed **176 automated checks across ten counted suites**, plus the full 40-mission/76-step content scan: **11/11 test files passed**. See `docs/TEST_RESULTS.md` for the recorded source identity and scope. Physical iPhone motion and native compilation remain open release checks.
+
+## Build for iPhone
+
+On a Mac, open the Xcode project, select the SkiRetro target, choose your Apple Developer team and replace `com.example.skiretro91` with your registered bundle identifier. Use an installed Xcode version and iOS SDK accepted by Apple on your submission date.
+
+To build for Simulator from a Mac terminal:
+
+```sh
+bash tools/ios-build.sh --simulator
+```
+
+See `ios/README.md` for device builds and archives. The iPhone project has not been compiled or run in this Linux workspace. The original game’s browser presentation also needs the device checks in the release checklist.
+
+## Release readiness
+
+```sh
+npm run check:release
+```
+
+This intentionally fails until `release/release-config.json` and `release/device-verification.json` contain the required decisions and real build/device/TestFlight evidence. Passing source tests alone cannot pass the release gate.
+
+## Content preservation
+
+The original SHA-256 is `e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f`. The regression suite checks 157 original content and tuning declarations. Intended changes repair collision fairness, menus, time, controls, saves and avoidable repeated work. Cosmetic trails and particles are regenerated when continuing a saved day.

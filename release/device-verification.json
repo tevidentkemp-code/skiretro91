@@ -1,0 +1,13 @@
+{
+  "testedGameSHA256": "",
+  "testedBuildInputsSHA256": "",
+  "nativeArchivePath": "",
+  "nativeArchiveSHA256": "",
+  "nativeBuild": {"status": "not_run", "evidence": "", "detail": "Requires macOS and Xcode."},
+  "physicalIPhone": {"status": "not_run", "evidence": "", "detail": "Run the complete device checklist on the oldest supported iPhone and a current model."},
+  "renderingAndTouch": {"status": "not_run", "evidence": "", "detail": "Validate safe areas, overlays, small displays, multitouch, Basher and all activities."},
+  "audioAndInterruptions": {"status": "not_run", "evidence": "", "detail": "Silent mode, lock, calls, headphones, background, force quit and explicit resume."},
+  "performanceAndBattery": {"status": "not_run", "evidence": "", "detail": "Record frame times, memory, thermal behaviour and a 30-minute session."},
+  "saveAndUpgrade": {"status": "not_run", "evidence": "", "detail": "Install an update over a progressed native build without uninstalling; verify day, wallet, missions and Passport."},
+  "testFlight": {"status": "not_run", "evidence": "", "detail": "Install the processed TestFlight build and repeat the release smoke checklist."}
+}

@@ -1,0 +1,97 @@
+{
+  "buildInputsSHA256": "b3398915db0902f72df916d91e451cc72e13794fc121d9610677e2e41a182ac9",
+  "files": [
+    {
+      "file": "ios/SkiRetro.xcodeproj/project.pbxproj",
+      "sha256": "ab420e22077073979005063b59e4bd4f5d5c8d1530aaa99a07773cc249ea6152"
+    },
+    {
+      "file": "ios/SkiRetro.xcodeproj/xcshareddata/xcschemes/SkiRetro.xcscheme",
+      "sha256": "af6094f7fd7613ff6e35f1c250a69d8420718b3e3b5f7a3b9428e4a47c203e30"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "c24ccd08c8ec970982678fa0ea3ed6137963efbeb14a3825317f3d4cf4fdb8ab"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-1024.png",
+      "sha256": "dc98fe7bb099ebdcf61002aabd6e104713170215c9e698eb437cca525cea7161"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-120.png",
+      "sha256": "0ec49acb33288b77fde8c81207f92b09e023288ffa1c15a52f28948b103d405b"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-180.png",
+      "sha256": "079184d06e9c8c12a8ee5c8ceac46fd20db2723db4b96ab00e5cf93f80b197d7"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-40.png",
+      "sha256": "ddc215965b03711f34700bb09f48b964198768b089eb5dbab16e130600f2d3d5"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-58.png",
+      "sha256": "a0143c8a7d968f03d4da21094e5e5656c5a01442d136cbfe7403535a04117e21"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-60.png",
+      "sha256": "47bf41d2aec42eec8383f7735c9fc37d9709ad8eb51767d5dafa8484d0ac2644"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-80.png",
+      "sha256": "7699abf06fcd5f7297e1ac48c988cc529de84e793d25789e86645d8102ccfb9b"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/AppIcon.appiconset/Icon-87.png",
+      "sha256": "453e7dbcdda14f422c67db89cd897fa4a7b7e07ef5cdc2da610c471fb59e1cc7"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/Contents.json",
+      "sha256": "10e3b5dc202f1cd9fad1f688c8fc9fe9e9669bf3f8295e67d216b10fd99b6f49"
+    },
+    {
+      "file": "ios/SkiRetro/Assets.xcassets/LaunchBackground.colorset/Contents.json",
+      "sha256": "d42903d333010cee25d8837904302b93b251a5eded73905e4fea863d1cef1caa"
+    },
+    {
+      "file": "ios/SkiRetro/GameHost.swift",
+      "sha256": "ed8806d00261ed3f80134a7b605ee0e657117e2a63be70a668dc6003ef92c08e"
+    },
+    {
+      "file": "ios/SkiRetro/Info.plist",
+      "sha256": "d354b085549663864a92cea77dd1d7ed6e94de39f6ef04600524bc115745e2b1"
+    },
+    {
+      "file": "ios/SkiRetro/PrivacyInfo.xcprivacy",
+      "sha256": "6ae61890ed9548b952eb7421258aa85bbc8746ac4fa0e20469e88f0e199b8574"
+    },
+    {
+      "file": "ios/SkiRetro/SkiRetroApp.swift",
+      "sha256": "e325c69fe3f47b9b5223ecd510ef1e9c8551feeedbc28d0153a5f4ac8cc1df4b"
+    },
+    {
+      "file": "www/icons/icon-192.png",
+      "sha256": "3d297b9219dbba4de3dd5223a385ff60756e93f02d829eb947a4d08c65d3f73f"
+    },
+    {
+      "file": "www/icons/icon-512.png",
+      "sha256": "d658440de8abe959c68b2f5284d29c133c05d8ca13ae9494428e4a670317b9b8"
+    },
+    {
+      "file": "www/index.html",
+      "sha256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a"
+    },
+    {
+      "file": "www/manifest.webmanifest",
+      "sha256": "2e9da0dc0027f0216561481cb26bb392c720d8fddbbf3f6adf6a11ec821a0393"
+    },
+    {
+      "file": "www/qa/portrait.html",
+      "sha256": "b6d29e0f3711b4e840cae94a12bade29cb315f7c1d4f52526bb785398b2b2318"
+    },
+    {
+      "file": "www/sw.js",
+      "sha256": "3c1edc418a48b7803befa16e02a915ac9183a2e16bd9d78a211e177361de7db7"
+    }
+  ]
+}

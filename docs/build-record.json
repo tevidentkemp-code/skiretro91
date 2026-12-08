@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-08",
+  "project": "SKI GAME / SkiRetro ’91",
+  "objective": "Prepare the original game for iPhone App Store release with portrait play and optional tilt steering while preserving its content and existing gameplay tuning.",
+  "groups": [
+    {
+      "id": 1,
+      "name": "iPhone foundation",
+      "scope": "Preserve the baseline, bundle the original game offline, add native lifecycle/save recovery, portrait orientation, opt-in Core Motion and build records.",
+      "gate": "Compile in Xcode and validate the installed app on iPhone."
+    },
+    {
+      "id": 2,
+      "name": "Skiing fairness",
+      "scope": "Correct lift exits, skipped collisions, repeat solid obstacles and duplicated hazard timers; preserve rewards and tuning.",
+      "gate": "Automated logic and preservation checks pass; final device playthrough remains in group 7."
+    },
+    {
+      "id": 3,
+      "name": "Menus, activities and time",
+      "scope": "Restore the correct overlay, perform one action per gesture, pause every activity and close the resort day consistently.",
+      "gate": "Automated interaction/state checks pass; real iOS interruption testing remains in group 7."
+    },
+    {
+      "id": 4,
+      "name": "Missions and saves",
+      "scope": "Preserve mission objectives through travel, reset all progress safely and restore a complete versioned day checkpoint.",
+      "gate": "Automated save/recovery checks pass; native upgrade and interruption checks remain in group 7."
+    },
+    {
+      "id": 5,
+      "name": "iPhone interface",
+      "scope": "Correct scaling, safe areas, touch cancellation, Basher controls, keyboard focus and semantic menus; optimize portrait and add calibrated tilt steering with touch fallback.",
+      "gate": "Inspect and exercise actual WebKit layout and touch on representative iPhones."
+    },
+    {
+      "id": 6,
+      "name": "Performance and polish",
+      "scope": "Cache Passport/HUD and routes, skip hidden maps, correct copy and provide concise first-run controls.",
+      "gate": "Measure frame times, memory, heat, battery and save hitches on real hardware."
+    },
+    {
+      "id": 7,
+      "name": "TestFlight and App Store",
+      "scope": "Publish the playable web bundle; prepare icons, store copy, privacy draft, evidence gates and screenshots plan; complete the signed release process.",
+      "gate": "Finish publisher decisions, real-device evidence, TestFlight and App Store submission."
+    }
+  ],
+  "tasks": [
+    [
+      "G1-01",
+      1,
+      "Preserve original source and 157 content/tuning definitions",
+      "Complete",
+      "baseline/RetroSki91.original.html; tests/content.test.cjs",
+      "Code"
+    ],
+    [
+      "G1-02",
+      1,
+      "Create offline iPhone Xcode project and native bridge",
+      "Complete",
+      "ios/SkiRetro.xcodeproj; native source/API review completed",
+      "Code"
+    ],
+    [
+      "G1-03",
+      1,
+      "Create HOW TO USE and three-tab BUILD LOG",
+      "Complete",
+      "Google Drive SKI GAME folder; mirrored project documentation",
+      "Code"
+    ],
+    [
+      "G1-04",
+      1,
+      "Compile Debug/Release and sign a native build",
+      "Needs Xcode",
+      "Run bash tools/ios-build.sh --simulator, then archive with real team/bundle ID",
+      "Release owner"
+    ],
+    [
+      "G1-05",
+      1,
+      "Validate offline launch and portrait/landscape safe areas on iPhone",
+      "Needs device",
+      "Record device model, iOS version and build identity",
+      "Release owner"
+    ],
+    [
+      "G1-06",
+      1,
+      "Add opt-in native motion bridge and portrait support",
+      "Complete",
+      "Native source/config and 7 motion contract checks; Swift compilation and physical sensors remain unverified",
+      "Code"
+    ],
+    [
+      "G2-01",
+      2,
+      "F01: prevent occupied lift from crashing into its own station",
+      "Complete",
+      "All 83 generated lifts, 13 resorts, eight lift styles; tests/physics.test.cjs",
+      "Code"
+    ],
+    [
+      "G2-02",
+      2,
+      "F02: fix frame-dependent obstacle and gate crossings",
+      "Complete",
+      "20/30/60/120 Hz, normal/boosted, moving NPC and gate-plane tests",
+      "Code"
+    ],
+    [
+      "G2-03",
+      2,
+      "F12: remove duplicated dog/Ski-Doo countdown",
+      "Complete",
+      "Both mode countdowns advance once per simulation step",
+      "Code"
+    ],
+    [
+      "G2-04",
+      2,
+      "F15: keep visible solid trees collidable after recovery",
+      "Complete",
+      "Second-contact test; one-shot ramps and jump clearance preserved",
+      "Code"
+    ],
+    [
+      "G2-05",
+      2,
+      "Check travel, lift relocation and tunnel sweep boundaries",
+      "Complete",
+      "No false sweep across teleport/area changes; generated Kaprun traversal",
+      "Code"
+    ],
+    [
+      "G3-01",
+      3,
+      "F03: restore title, activity and result overlays",
+      "Complete",
+      "Settings/Jobs/Passport toggle, Back and Escape tests",
+      "Code"
+    ],
+    [
+      "G3-02",
+      3,
+      "F07: one contextual action for one tap",
+      "Complete",
+      "Single lookout/Basher activation and shared interaction priority",
+      "Code"
+    ],
+    [
+      "G3-03",
+      3,
+      "F11: monotonic travel and central 17:00 closing",
+      "Complete",
+      "Ten timed activity paths close once; travel cannot rewind the day",
+      "Code"
+    ],
+    [
+      "G3-04",
+      3,
+      "F14: pause activities, clear held input and require Resume",
+      "Complete",
+      "13 activity pause cases; lifecycle/audio test doubles",
+      "Code"
+    ],
+    [
+      "G4-01",
+      4,
+      "F04: Track Target retains active mission state",
+      "Complete",
+      "Mission step, timer, heat and objectives stay intact",
+      "Code"
+    ],
+    [
+      "G4-02",
+      4,
+      "F05: preserve objective identity across area travel",
+      "Complete",
+      "Tourist, grooming and gate objective progress remains consistent",
+      "Code"
+    ],
+    [
+      "G4-03",
+      4,
+      "F06: reset stored and live progress together",
+      "Complete",
+      "Full reset, pending saves and native reset recovery checks",
+      "Code"
+    ],
+    [
+      "G4-04",
+      4,
+      "F13: validate storage and roll back failed durable purchases",
+      "Complete",
+      "Denied/quota-limited storage; malformed and future-format handling",
+      "Code"
+    ],
+    [
+      "G4-05",
+      4,
+      "Add complete versioned checkpoint and Continue Day",
+      "Complete",
+      "Fresh-process restore for all 13 resorts and both other modes",
+      "Code"
+    ],
+    [
+      "G4-06",
+      4,
+      "Validate backups, reference identity and native ordering",
+      "Complete",
+      "Graph references, whole-bundle fallback, unsupported-save protection",
+      "Code"
+    ],
+    [
+      "G5-01",
+      5,
+      "F08: align HD labels using actual display scale",
+      "Complete",
+      "390x650, 780x300, 948x600 and 391x301 projection checks",
+      "Code"
+    ],
+    [
+      "G5-02",
+      5,
+      "F09: semantic choices, slider keys and focus navigation",
+      "Complete",
+      "G opens map; Tab moves focus; P pauses; battle Guard remains 5",
+      "Code"
+    ],
+    [
+      "G5-03",
+      5,
+      "F10: usable Basher directions in every touch mode",
+      "Complete",
+      "Canvas mode exposes four-direction vehicle controls",
+      "Code"
+    ],
+    [
+      "G5-04",
+      5,
+      "Handle pointer cancellation, multitouch and interruptions",
+      "Complete",
+      "Pointer captures and held-key cleanup verified with test doubles",
+      "Code"
+    ],
+    [
+      "G5-05",
+      5,
+      "Add native haptic integration",
+      "Complete",
+      "Bridge respects Haptics setting and keeps browser fallback",
+      "Code"
+    ],
+    [
+      "G5-06",
+      5,
+      "Validate actual WebKit layout, gestures and accessibility",
+      "Needs device",
+      "Small iPhone, current iPhone, safe areas, overlays and real event sequences",
+      "Release owner"
+    ],
+    [
+      "G5-07",
+      5,
+      "Implement portrait layout with square pixels and expandable HUD",
+      "Complete",
+      "12 portrait logic checks; original narrow-screen world width and active run preserved",
+      "Code"
+    ],
+    [
+      "G5-08",
+      5,
+      "Add calibrated tilt steering with permission and touch fallback",
+      "Complete",
+      "29 tilt logic checks: four axes, calibration, sensitivity, priority, lifecycle and failure handling",
+      "Code"
+    ],
+    [
+      "G5-09",
+      5,
+      "Validate portrait tilt on actual Safari and native iPhones",
+      "Needs device",
+      "Real permission, steering sign/feel, small-screen layout, sensor interruption and multitouch; docs/PORTRAIT_TILT.md",
+      "Release owner"
+    ],
+    [
+      "G6-01",
+      6,
+      "Remove per-frame Passport storage work",
+      "Complete",
+      "Cached balance read; zero frame-loop storage reads",
+      "Code"
+    ],
+    [
+      "G6-02",
+      6,
+      "Share route calculation and skip hidden minimap",
+      "Complete",
+      "Render consumers reuse route; hidden-map drawing test",
+      "Code"
+    ],
+    [
+      "G6-03",
+      6,
+      "Correct currency/resort copy and add quick start",
+      "Complete",
+      "Original game content preserved; dismissible controls guide",
+      "Code"
+    ],
+    [
+      "G6-04",
+      6,
+      "Profile 30-minute sessions on real iPhones",
+      "Needs device",
+      "Measure frame times, long saves, memory, thermal state and battery",
+      "Release owner"
+    ],
+    [
+      "G7-01",
+      7,
+      "Prepare opaque original icon and release drafts",
+      "Complete",
+      "Nine AppIcon entries, store copy and privacy-policy draft",
+      "Code"
+    ],
+    [
+      "G7-02",
+      7,
+      "Add evidence-based release gate",
+      "Complete",
+      "Required checks, evidence files, runtime fingerprint and tested IPA hash",
+      "Code"
+    ],
+    [
+      "G7-03",
+      7,
+      "Confirm publisher, ownership, price and territories",
+      "Needs decision",
+      "Complete release/release-config.json with the actual release choices",
+      "Project owner"
+    ],
+    [
+      "G7-04",
+      7,
+      "Publish support/privacy pages and complete metadata",
+      "Needs decision",
+      "Real contact details, HTTPS URLs, privacy and age questionnaire",
+      "Project owner"
+    ],
+    [
+      "G7-05",
+      7,
+      "Capture final-build screenshots",
+      "Needs device",
+      "Use the real final build at Apple's required device sizes",
+      "Release owner"
+    ],
+    [
+      "G7-06",
+      7,
+      "Validate installed upgrade, audio and interrupted saves",
+      "Needs device",
+      "Run the exact archive through the release checklist",
+      "Release owner"
+    ],
+    [
+      "G7-07",
+      7,
+      "Upload, process and install TestFlight build",
+      "Needs Apple access",
+      "Record signed build, processing result and beta smoke evidence",
+      "Release owner"
+    ],
+    [
+      "G7-08",
+      7,
+      "Submit reviewed build and record Apple's result",
+      "Needs Apple access",
+      "Complete remaining gates before submission",
+      "Release owner"
+    ],
+    [
+      "G7-09",
+      7,
+      "Publish playable SkiRetro game through GitHub Pages",
+      "Complete",
+      "https://tevidentkemp-code.github.io/skiretro91/; portrait/tilt web commit c4ca32115be07a7b46ae4c7118f64412d221e6d7 / Pages run 47951508550 succeeded 8 Dec; served game SHA-256 matches tested runtime",
+      "Code / Project owner"
+    ]
+  ]
+}

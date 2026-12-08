@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-08",
+  "status": "source_checks_and_public_browser_review_passed_native_release_unverified",
+  "regressionFilesPassed": 11,
+  "regressionFilesTotal": 11,
+  "regressionChecksPassed": 176,
+  "regressionChecksFailed": 0,
+  "checksByArea": {
+    "content": 17,
+    "integration": 4,
+    "interface": 58,
+    "nativeBridge": 8,
+    "nativeMotion": 7,
+    "physics": 17,
+    "portrait": 12,
+    "progression": 22,
+    "release": 2,
+    "tilt": 29
+  },
+  "content": {
+    "protectedDeclarations": 157,
+    "modes": 3,
+    "resorts": 13,
+    "missions": 40,
+    "missionSteps": 76,
+    "travelGroups": 4,
+    "missionScanIssues": 0,
+    "generatedLiftArrivals": 83,
+    "liftStyles": 8
+  },
+  "environment": {
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v24.22.3",
+    "harness": "Node VM with DOM/canvas/audio/storage doubles and synthetic motion samples; native embedded JavaScript/configuration checks"
+  },
+  "gameSHA256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a",
+  "baselineSHA256": "e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f",
+  "buildInputsSHA256": "b3398915db0902f72df916d91e451cc72e13794fc121d9610677e2e41a182ac9",
+  "verificationOutputSHA256": "d52e6e1f3465ce9952cd21e36e97418422ce65cbe15bf53fdc59677303cfb726",
+  "notRun": [
+    "swift_compilation",
+    "ios_filesystem_execution",
+    "physical_iphone",
+    "actual_iphone_webkit_rendering",
+    "physical_iphone_motion_permission_and_steering",
+    "device_audio_haptics_touch",
+    "native_save_upgrade",
+    "device_performance_battery",
+    "testflight",
+    "app_store_submission"
+  ],
+  "readyForSubmission": false,
+  "candidateVersion": "1.0.0-rc.2",
+  "testCommand": "npm test",
+  "testCommandExitCode": 0,
+  "runtimeInputsUnchangedDuringTestRun": true,
+  "checksByFile": {
+    "content.test.cjs": 17,
+    "integration.test.cjs": 4,
+    "interface.test.cjs": 58,
+    "native-bridge.test.cjs": 8,
+    "native-motion.test.cjs": 7,
+    "physics.test.cjs": 17,
+    "portrait.test.cjs": 12,
+    "progression.test.cjs": 22,
+    "release.test.cjs": 2,
+    "tilt.test.cjs": 29
+  },
+  "buildInputFiles": 23,
+  "browserReview": {
+    "status": "passed_for_published_candidate",
+    "reportedBy": "root agent direct public Chrome browser observations",
+    "date": "2026-12-08",
+    "testedFinalGameSHA256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a",
+    "publicCommit": "c4ca32115be07a7b46ae4c7118f64412d221e6d7",
+    "liveURL": "https://tevidentkemp-code.github.io/skiretro91/",
+    "pagesRunId": 47951508550,
+    "pagesRunStatus": "completed",
+    "pagesRunConclusion": "success",
+    "finalCandidateRecheck": "passed",
+    "finalViewports": [
+      {
+        "width": 320,
+        "height": 430,
+        "orientation": "portrait",
+        "observations": [
+          "Sticky New Run rectangle top345/bottom389 stayed inside panel top129/bottom399.",
+          "Map/HUD bottom276 and Brake/Hop top284 retained8px clearance.",
+          "Scroll width matched the viewport."
+        ]
+      },
+      {
+        "width": 390,
+        "height": 664,
+        "orientation": "portrait",
+        "observations": [
+          "Settings Back remained reachable at top568/bottom612.",
+          "Unavailable sensor timeout showed actionable pause guidance.",
+          "Resume hid tiltNotice and removed the pause curtain from the accessibility tree.",
+          "48px touch controls remained available.",
+          "Scroll width matched the viewport."
+        ]
+      },
+      {
+        "width": 1200,
+        "height": 800,
+        "orientation": "desktop",
+        "observations": [
+          "Tilt toolbar controls hidden; original eight toolbar buttons fit one22/23px row.",
+          "Keyboard hint did not overlap the toolbar.",
+          "Scroll width matched the viewport."
+        ]
+      }
+    ],
+    "earlierCandidateViewports": [
+      {
+        "width": 375,
+        "orientation": "portrait"
+      },
+      {
+        "width": 430,
+        "orientation": "portrait"
+      },
+      {
+        "width": 844,
+        "height": 320,
+        "orientation": "landscape"
+      }
+    ],
+    "earlierCandidateScope": "These additional viewports passed before the final cosmetic refinements; the exact final hash is asserted only for finalViewports above.",
+    "consoleReview": "The most recent100 browser error entries, filtered to the game origin, contained no observed game-origin errors.",
+    "limits": "Real desktop Chrome rendering and no-sensor fallback; not physical iPhone Safari, actual iOS permission prompts, hardware steering, multitouch, native rendering, Swift compilation or an exhaustive gameplay playthrough."
+  },
+  "releaseGate": {
+    "readyForSubmission": false,
+    "gameSHA256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a",
+    "buildInputsSHA256": "b3398915db0902f72df916d91e451cc72e13794fc121d9610677e2e41a182ac9",
+    "outstanding": [
+      "Complete bundleIdentifier.",
+      "Complete appleDeveloperTeamId.",
+      "Complete copyrightOwner.",
+      "Provide and verify the public HTTPS supportURL.",
+      "Provide and verify the public HTTPS privacyPolicyURL.",
+      "Complete rightsConfirmed.",
+      "Complete ageRatingQuestionnaireReviewed.",
+      "Complete appPrivacyAnswersReviewed.",
+      "Complete screenshotsCapturedFromFinalBuild.",
+      "Complete appleSDKRequirementCheckedOnSubmissionDate.",
+      "Choose free or paid for this build; ads and purchases require a separately reviewed implementation.",
+      "Choose release territories.",
+      "Add final-build App Store screenshots and their relative paths.",
+      "Device verification must match the exact current game SHA-256.",
+      "Device verification must match all current native source, project, game and asset inputs.",
+      "Record the tested exported native archive/IPA and its SHA-256.",
+      "nativeBuild: Requires macOS and Xcode.",
+      "physicalIPhone: Run the complete device checklist on the oldest supported iPhone and a current model.",
+      "renderingAndTouch: Validate safe areas, overlays, small displays, multitouch, Basher and all activities.",
+      "audioAndInterruptions: Silent mode, lock, calls, headphones, background, force quit and explicit resume.",
+      "performanceAndBattery: Record frame times, memory, thermal behaviour and a 30-minute session.",
+      "saveAndUpgrade: Install an update over a progressed native build without uninstalling; verify day, wallet, missions and Passport.",
+      "testFlight: Install the processed TestFlight build and repeat the release smoke checklist."
+    ]
+  }
+}
