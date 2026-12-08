@@ -32,7 +32,7 @@
   <header>
     <h1>SkiRetro ’91 · Responsive layout preview</h1>
     <p>Inspect the game at an exact viewport size in CSS pixels. <strong>This is a layout preview, not iOS or sensor emulation.</strong></p>
-    <p><a href="./index.html?v=0f9dd743" target="_blank" rel="noopener">Open the game directly</a></p>
+    <p><a href="./index.html?v=401a957c" target="_blank" rel="noopener">Open the game directly</a></p>
   </header>
   <form class="controls" id="previewControls">
     <label for="devicePreset">Viewport preset
@@ -63,7 +63,7 @@
   <div class="preview-area">
     <div class="preview-stage">
       <div class="frame-border">
-        <iframe id="gameFrame" src="./index.html?v=0f9dd743" width="390" height="664" title="SkiRetro responsive game layout preview" allow="accelerometer; gyroscope"></iframe>
+        <iframe id="gameFrame" src="./index.html?v=401a957c" width="390" height="664" title="SkiRetro responsive game layout preview" allow="accelerometer; gyroscope"></iframe>
       </div>
     </div>
   </div>
@@ -107,7 +107,7 @@
         const oldWidth = width.value;
         width.value = height.value; height.value = oldWidth; applySize();
       });
-      document.getElementById('reloadPreview').addEventListener('click', () => { frame.src = './index.html?v=0f9dd743'; });
+      document.getElementById('reloadPreview').addEventListener('click', () => { frame.src = './index.html?v=401a957c'; });
       const parameters = new URLSearchParams(location.search);
       if (validDimension(parameters.get('w')) && validDimension(parameters.get('h'))) {
         width.value = parameters.get('w'); height.value = parameters.get('h');

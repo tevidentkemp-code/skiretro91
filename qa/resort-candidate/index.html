@@ -10449,6 +10449,8 @@
     });
 
     document.getElementById('btnCloseSettings').addEventListener('click', restoreOverlayReturn);
+    overlayPanel.scrollTop = 0;
+    overlayBody.scrollTop = 0;
     revealOverlay();
   }
 
