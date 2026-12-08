@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#008080">
+<meta name="theme-color" content="#070e24">
 <meta name="description" content="Retro downhill ski &amp; 13-resort alpine simulator featuring Val Thorens, St. Anton, Steamboat Springs, Zell am See, and Kaprun glacier.">
 <meta property="og:title" content="SkiRetro '91 — Alpine Resort &amp; Downhill Ski">
 <meta property="og:description" content="Carve alpine pistes, ride cable cars, explore Kaprun's Nationalpark Gallery tunnel, and survive till 17:00!">
@@ -1072,6 +1072,329 @@
       touch-action: pan-y;
     }
   }
+
+  /* Arcade launch shell. The game art and simulation remain independent. */
+  body.launch-menu { background: #070e24; }
+  body.launch-menu .win-frame { width: min(960px, 100vw); height: 100vh; height: 100dvh; max-height: none; padding: 0; border: 0; box-shadow: none; background: #070e24; }
+  body.launch-menu .title-bar, body.launch-menu .menu-bar, body.launch-menu .status-bar,
+  body.launch-menu .hud-box, body.launch-menu .hud-top-center, body.launch-menu .mini-map-wrap,
+  body.launch-menu .touch-hud, body.launch-menu #activityStopWrap, body.launch-menu #tiltNotice { display: none !important; }
+  body.launch-menu .viewport-wrap { border: 0; min-height: 0; }
+  .overlay-panel.launch-panel { inset: 0; transform: none; width: 100%; height: 100%; max-height: 100%; margin: 0; padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); border: 0; box-shadow: none; color: #f2f6ff; background: radial-gradient(ellipse at 50% 0, #253660 0, #0e1a37 42%, #070e24 85%); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .launch-panel .overlay-title { margin: 0 auto 14px; max-width: 600px; padding: 4px 0 12px; color: #b7cbe7; background: none; border-bottom: 1px solid #49617f; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+  .launch-panel #overlayBody { width: min(100%, 600px); margin: 0 auto; }
+  .launch-panel[data-launch-screen="arcade"] { display: flex; flex-direction: column; justify-content: center; }
+  .launch-panel[data-launch-screen="arcade"] .overlay-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; margin: -1px; }
+  .launch-panel[data-launch-screen="arcade"] #overlayBody { max-width: 540px; }
+  .arcade-eyebrow { display: block; font-size: 10px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: #8bd4e8; margin: 0 0 15px; }
+  .arcade-logo { position: relative; z-index: 2; margin: 0; color: #ffe27c; font-family: Impact, "Arial Black", ui-sans-serif, sans-serif; font-size: clamp(49px, 13vw, 88px); font-style: italic; font-weight: 900; letter-spacing: -2px; line-height: .86; text-shadow: 2px 2px 0 #f58c54, 4px 4px 0 #9b344d, 6px 6px 0 #070e24; transform: skewY(-5deg); animation: arcadeLogoIn 550ms ease-out both; }
+  .arcade-logo small { display: block; margin: 9px 0 0; font-size: .65em; letter-spacing: 5px; color: #f2f9ff; text-shadow: 2px 2px 0 #37aab7, 4px 4px 0 #185275, 6px 6px 0 #070e24; }
+  .arcade-scene { position: relative; margin: 20px -18px 0; border-top: 1px solid #32667d; border-bottom: 1px solid #32667d; background: #183052; }
+  .arcade-scene canvas { width: 100%; height: clamp(120px, 27vh, 225px); height: clamp(120px, 27dvh, 225px); object-fit: cover; image-rendering: pixelated; }
+  .arcade-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; background: repeating-linear-gradient(transparent 0 3px, #050b1f 3px 4px); }
+  .arcade-caption { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 14px 0 18px; color: #b8cce4; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .arcade-caption::before, .arcade-caption::after { content: ""; width: 20px; height: 2px; background: #53b9c3; }
+  .launch-panel .launch-primary, .launch-panel .launch-secondary, .launch-panel .launch-quiet { min-height: 46px; font: 800 13px/1.25 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; cursor: pointer; touch-action: manipulation; }
+  .launch-panel .launch-primary { display: block; width: 100%; padding: 13px 16px; border: 2px solid #ffe39a; border-radius: 5px; color: #142039; background: #ffd66a; box-shadow: 0 4px 0 #9e633b; letter-spacing: 1px; }
+  .launch-panel .launch-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #9e633b; }
+  .launch-panel .launch-secondary { display: block; width: 100%; padding: 11px 14px; margin-top: 10px; border: 1px solid #637a99; border-radius: 5px; background: #172a46; color: #f2f6ff; }
+  .launch-panel .launch-secondary small { display: block; font-size: 10px; font-weight: 400; color: #bbcee4; margin-top: 4px; }
+  .launch-panel .launch-quiet { border: 0; padding: 7px 10px; background: transparent; color: #c0d2e8; font-size: 11px; }
+  .launch-panel button:focus-visible, .launch-panel summary:focus-visible { outline: 3px solid #83f2d2; outline-offset: 3px; }
+  .launch-footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px 12px; margin-top: 12px; }
+  .launch-panel .launch-lead { margin: 0 0 18px; text-align: left; font-size: 14px; line-height: 1.5; color: #d3e0f1; }
+  .launch-panel .launch-heading { margin: 5px 0 8px; text-align: left; font: 900 clamp(25px, 7vw, 36px)/1.1 ui-sans-serif, system-ui, sans-serif; color: #fff; letter-spacing: -.6px; }
+  .launch-panel .mode-grid { grid-template-columns: 1fr !important; gap: 11px; margin: 0 0 16px; }
+  .launch-panel .mode-card { position: relative; display: grid; grid-template-columns: 58px 1fr 15px; align-items: center; gap: 12px; min-height: 103px; padding: 14px; text-align: left; border: 1px solid #54728f; border-radius: 7px; color: #f2f6ff; background: linear-gradient(125deg, #233e58, #14253f); outline: none; transition: border-color 120ms, background 120ms; }
+  .launch-panel .mode-card:hover, .launch-panel .mode-card.selected { border-color: #77e0c2; background: linear-gradient(125deg, #234a56, #142d43); }
+  .launch-panel .mode-card::after { content: "›"; font-size: 27px; color: #8fb0c7; }
+  .launch-panel .mode-card-title { font-size: 16px; letter-spacing: 1px; color: #f5f9ff; margin: 0 0 5px; }
+  .launch-panel .mode-card-desc { color: #c4d5e8; font-size: 11px; line-height: 1.45; }
+  .launch-panel .mode-art { width: 58px; height: 58px; border-radius: 4px; background: #07182b; overflow: hidden; image-rendering: pixelated; }
+  .launch-panel .mode-art svg { display: block; width: 100%; height: 100%; }
+  .launch-panel .mode-tag { display: block; color: #7de0c3; font-size: 9px; letter-spacing: 1px; margin: 0 0 5px; }
+  .launch-panel .quick-start { margin: 12px 0 0; padding: 10px 12px; background: #14243d; border: 1px solid #46607b; border-radius: 5px; color: #d3e0f1; font-size: 12px; }
+  .launch-panel .quick-start summary { min-height: 24px; line-height: 24px; }
+  .launch-panel .quick-start p { font-size: 12px; line-height: 1.5; }
+  .launch-panel .kbd { background: #203e58; border-color: #6c8eab; color: white; }
+  .launch-facts { display: grid; gap: 0; margin: 18px 0; padding: 0; text-align: left; list-style: none; border: 1px solid #48617c; border-radius: 6px; background: #14243d; }
+  .launch-facts li { padding: 13px 14px; font-size: 12px; line-height: 1.5; color: #c4d5e8; }
+  .launch-facts li + li { border-top: 1px solid #38516b; }
+  .launch-facts strong { display: block; margin-bottom: 3px; color: #fff; font-size: 13px; }
+  .launch-panel .resort-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 9px; }
+  .launch-panel .resort-grid .mode-card { display: block; min-height: 124px; padding: 13px 11px; border-top: 3px solid var(--resort-accent, #77e0c2); }
+  .launch-panel .resort-grid .mode-card::after { display: none; }
+  .launch-panel .resort-grid .mode-card-title { font-size: 13px; }
+  .resort-region { display: block; margin-bottom: 13px; font-size: 9px; letter-spacing: 1px; color: #8ed1df; }
+  .resort-network { display: block; margin-top: 7px; color: #b1c6db; font-size: 10px; }
+  .launch-panel .resort-explainer { margin: 0 0 12px; color: #c4d5e8; text-align: left; font-size: 11px; line-height: 1.5; }
+  .launch-panel .resort-kaprun { margin: 0 0 14px; min-height: 44px; font-size: 11px; }
+  .launch-panel .resort-kaprun[aria-pressed="true"] { border-color: #77e0c2; background: #234a56; }
+  .launch-panel .launch-hint { color: #9fbad4; font-size: 10px; line-height: 1.5; margin: 12px 0 0; }
+  @keyframes arcadeLogoIn { from { opacity: 0; transform: translateY(-15px) skewY(-5deg); } to { opacity: 1; transform: translateY(0) skewY(-5deg); } }
+  @media (max-height: 580px) {
+    .overlay-panel.launch-panel { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    .launch-panel[data-launch-screen="arcade"] { justify-content: flex-start; }
+    .arcade-eyebrow { margin-bottom: 12px; font-size: 9px; }
+    .arcade-logo { font-size: 52px; }
+    .arcade-logo small { margin-top: 7px; }
+    .arcade-scene { margin-top: 17px; }
+    .arcade-scene canvas { height: 100px; }
+    .arcade-caption { margin: 10px 0 12px; font-size: 9px; }
+    .launch-footer { margin-top: 4px; }
+    .launch-panel .mode-card { min-height: 85px; padding: 10px 12px; }
+    .launch-panel .mode-grid { gap: 8px; }
+    .launch-panel .launch-heading { margin-top: 0; }
+    .launch-panel .launch-lead { margin-bottom: 12px; font-size: 12px; }
+    .launch-panel .resort-grid .mode-card { min-height: 107px; }
+  }
+  @media (min-width: 650px) and (min-height: 550px) {
+    .overlay-panel.launch-panel { padding-top: 28px; }
+    .launch-panel .mode-card { min-height: 112px; }
+    .launch-panel .resort-grid .mode-card { min-height: 145px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arcade-logo { animation: none; }
+    .launch-panel .mode-card { transition: none; }
+  }
+
+  /* Resort gameplay uses the full viewport; every former toolbar action lives in Pause. */
+  .win-frame { position: relative; }
+  .resort-pause-content { display: none; }
+  body.resort-session .title-bar,
+  body.resort-session .status-bar,
+  body.resort-session .menu-kbd-hint,
+  body.resort-session .menu-actions > :not(#btnPause) { display: none; }
+  body.resort-session .menu-bar {
+    position: absolute;
+    top: max(8px, env(safe-area-inset-top, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    z-index: 45;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  body.resort-session .menu-actions { overflow: visible; }
+  body.resort-session #btnPause {
+    min-width: 78px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #a5cde0;
+    border-bottom-width: 3px;
+    border-radius: 9px;
+    background: rgba(8, 28, 47, .94);
+    color: #f8fafc;
+    font-size: 12px;
+    letter-spacing: .4px;
+    box-shadow: 0 3px 8px rgba(0, 12, 28, .24);
+    touch-action: manipulation;
+  }
+  body.resort-session #btnPause::before { content: 'Ⅱ '; color: #6ee7b7; }
+  body.resort-session .viewport-wrap { border: 0; }
+  body.resort-session .hud-top-center { top: max(14px, env(safe-area-inset-top, 0px)); }
+  body.resort-session .hud-top-clock { padding: 5px 9px; font-size: 12px; border-width: 1px; }
+  body.resort-session .hud-top-mission-timer { font-size: 10px; }
+  body.resort-session .mini-map-wrap {
+    top: calc(max(8px, env(safe-area-inset-top, 0px)) + 50px);
+    left: max(8px, env(safe-area-inset-left, 0px));
+    width: 116px;
+    height: 116px;
+    border: 1px solid rgba(148, 190, 213, .88);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(8, 28, 47, .24);
+  }
+  body.resort-session .mini-map-wrap.map-small { width: 104px; height: 104px; }
+  body.resort-session #btnRadarZoomToggle { display: none !important; }
+  body.resort-session .hud-box {
+    top: calc(max(8px, env(safe-area-inset-top, 0px)) + 50px);
+    right: max(8px, env(safe-area-inset-right, 0px));
+    width: 116px;
+    max-width: 116px;
+    min-height: 0;
+    max-height: none;
+    padding: 7px;
+    gap: 3px;
+    border: 1px solid rgba(148, 190, 213, .8);
+    border-radius: 10px;
+    background: rgba(8, 28, 47, .88);
+    color: #f8fafc;
+    font-size: 10px;
+    line-height: 1.2;
+    box-shadow: 0 3px 10px rgba(8, 28, 47, .18);
+    overflow: hidden;
+  }
+  body.resort-session .hud-label { color: #d9e7ee; }
+  body.resort-session #hudMoney { color: #fde68a !important; }
+  body.resort-session .hud-energy-wrap { padding-top: 2px; margin-top: 0; border: 0; }
+  body.resort-session .hud-energy-bar { height: 4px; border: 0; background: #334155; border-radius: 2px; overflow: hidden; }
+  body.resort-session #hudHappyWrap,
+  body.resort-session #backpackDock { display: none; }
+  body.resort-session #hudHeatRow { border-color: #64748b !important; }
+  body.resort-session .touch-btn {
+    min-height: 48px;
+    min-width: 52px;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(177, 209, 226, .8);
+    border-bottom-width: 3px;
+    background: rgba(8, 28, 47, .82);
+    color: #fff;
+    font-size: 11px;
+    box-shadow: 0 3px 8px rgba(8, 28, 47, .2);
+  }
+  body.resort-session .touch-btn.is-down { background: #145a65; border-color: #6ee7b7; }
+  body.resort-session.tilt-action-layout #touchHud { gap: 6px; }
+  body.resort-session.tilt-action-layout #touchHud .touch-btn { min-height: 48px; width: 90px; min-width: 82px; }
+  body.resort-session #activityStopWrap {
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 112px) !important;
+    width: min(340px, calc(100% - 24px));
+  }
+  body.resort-session.tilt-action-layout #activityStopWrap {
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 166px) !important;
+  }
+  body.resort-session:not(.resort-touch-controls) #activityStopWrap {
+    bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.resort-session #btnStopActivity {
+    width: 100%;
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+    border: 1px solid #fde68a;
+    border-bottom-width: 3px;
+    border-radius: 8px;
+    background: #173346 !important;
+    color: #fff7ce;
+    font-size: 11px !important;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  body.resort-session #tiltNotice {
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 170px);
+    left: 12px;
+    right: 12px;
+  }
+  body.resort-session #saveStatus {
+    position: absolute;
+    top: calc(max(8px, env(safe-area-inset-top, 0px)) + 178px);
+    left: 12px;
+    right: 12px;
+    z-index: 46;
+    border-radius: 5px;
+  }
+  body.resort-session .overlay-panel {
+    max-height: calc(100% - max(16px, env(safe-area-inset-top, 0px)) - max(16px, env(safe-area-inset-bottom, 0px)));
+  }
+  body.resort-session .overlay-panel button { min-height: 44px; touch-action: manipulation; }
+  body.resort-session .pause-curtain {
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: rgba(3, 16, 28, .88);
+  }
+  body.resort-session .pause-card {
+    width: min(420px, 100%);
+    max-width: 420px;
+    max-height: 100%;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    border: 1px solid #84adc4;
+    border-top: 3px solid #f5d766;
+    border-radius: 14px;
+    background: #0b2134;
+    color: #f8fafc;
+    text-align: left;
+    box-shadow: 0 12px 50px rgba(0, 0, 0, .35);
+  }
+  body.resort-session #pauseTitle { letter-spacing: 2px; margin-bottom: 6px !important; color: #fff2b0; }
+  body.resort-session #pauseReason { color: #b9d1df; margin: 0 0 12px; }
+  body.resort-session .resort-pause-content { display: block; }
+  .resort-pause-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 0 0 12px; }
+  .resort-pause-stat { border: 1px solid #24465e; border-radius: 6px; padding: 6px; font-size: 10px; color: #aac3d3; }
+  .resort-pause-stat strong { display: block; margin-top: 2px; color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .resort-pause-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  body.resort-session .pause-card .win-btn {
+    min-height: 44px;
+    padding: 8px 9px;
+    border: 1px solid #456d86;
+    border-bottom-width: 3px;
+    border-radius: 7px;
+    background: #16364d;
+    color: #f1f5f9;
+    font-size: 12px;
+    text-align: center;
+    touch-action: manipulation;
+  }
+  body.resort-session .pause-card .win-btn:active { background: #23526a; }
+  body.resort-session .pause-card .win-btn:disabled { opacity: .5; cursor: default; }
+  .resort-pause-status { margin: 9px 0; color: #b7d2df; font-size: 10px; line-height: 1.5; }
+  .resort-pause-pack { margin: 12px 0; padding-top: 10px; border-top: 1px solid #315067; }
+  .resort-pause-pack h3 { margin: 0 0 7px; font-size: 11px; color: #d9e8f1; }
+  .resort-pause-pack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .resort-pause-pack .pause-pack-item { min-height: 48px; padding: 5px 2px; font-size: 19px; }
+  .resort-pause-pack .pause-pack-item span { display: block; margin-top: 3px; font-size: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .resort-pause-exit { margin-top: 12px; }
+  body.resort-session #btnPauseNewRun,
+  body.resort-session #btnPauseModes { background: #193044; color: #c9dce7; }
+  body.resort-session #btnResumeGame {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    margin-top: 14px;
+    border-color: #86efac;
+    background: #16654e;
+    color: #f0fdf4;
+    font-size: 14px;
+    box-shadow: 0 -8px 14px #0b2134;
+  }
+  body.resort-session.pause-subview .overlay-panel { z-index: 50; }
+  @media (pointer: coarse), (max-width: 900px) {
+    body.resort-session .win-frame {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+    }
+  }
+  @media (max-width: 360px) {
+    body.resort-session .mini-map-wrap { width: 104px; height: 104px; }
+    body.resort-session .hud-box { width: 108px; max-width: 108px; padding: 6px; font-size: 9.5px; }
+    body.resort-session .pause-card { padding: 13px; }
+    body.resort-session .touch-btn { min-width: 48px; padding-inline: 5px; font-size: 10px; }
+    body.resort-session .touch-btn-wide { min-width: 70px; }
+  }
+  @media (max-width: 640px) and (max-height: 539px) {
+    body.resort-session .mini-map-wrap,
+    body.resort-session .mini-map-wrap.map-small {
+      top: max(8px, env(safe-area-inset-top, 0px));
+      width: 96px;
+      height: 80px;
+    }
+    body.resort-session .hud-box {
+      top: calc(max(14px, env(safe-area-inset-top, 0px)) + 32px);
+      right: 50%;
+      transform: translateX(50%);
+      width: 96px;
+      max-width: 96px;
+      padding: 4px 5px;
+    }
+    body.resort-session #hudRow5,
+    body.resort-session #hudRowMoney,
+    body.resort-session .hud-energy-wrap { display: none !important; }
+  }
+  @media (max-height: 430px) and (orientation: landscape) {
+    body.resort-session .mini-map-wrap { width: 90px; height: 90px; }
+    body.resort-session .hud-box { display: none; }
+    body.resort-session .resort-pause-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    body.resort-session .pause-card { width: min(620px, 100%); max-width: 620px; }
+  }
+  /* Settings remain easy to operate with a thumb, including from the title. */
+  #rngSfxVol, #rngMusicVol, #btnSetSoundToggle, #btnSetMusicToggle,
+  #btnSetHaptics, #btnResetPassport, #btnCloseSettings, .set-touch-opt {
+    min-height: 44px;
+  }
+  #btnSetSoundToggle, #btnSetMusicToggle, #btnSetHaptics { min-width: 44px; }
 </style>
 </head>
 <body>
@@ -1194,9 +1517,28 @@
   </div>
 
   <div id="pauseCurtain" class="pause-curtain hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" aria-describedby="pauseReason">
-    <div class="rotate-card">
+    <div class="rotate-card pause-card">
       <h2 id="pauseTitle" style="font-size:16px; margin:0 0 10px;">GAME PAUSED</h2>
       <p id="pauseReason" style="font-size:12px; line-height:1.5;">Your activity is paused.</p>
+      <div class="resort-pause-content">
+        <div id="resortPauseStats" class="resort-pause-stats" aria-label="Your skier's condition"></div>
+        <div class="resort-pause-grid">
+          <button type="button" class="win-btn" id="btnPauseMap">Map &amp; route</button>
+          <button type="button" class="win-btn" id="btnPauseJobs">Jobs &amp; missions</button>
+          <button type="button" class="win-btn" id="btnPausePassport">Ski passport</button>
+          <button type="button" class="win-btn" id="btnPauseSettings">Settings</button>
+          <button type="button" class="win-btn" id="btnPauseTilt" aria-pressed="false">Enable tilt</button>
+          <button type="button" class="win-btn" id="btnPauseCentre" disabled>Centre tilt</button>
+          <button type="button" class="win-btn" id="btnPauseSound">Sound on</button>
+          <button type="button" class="win-btn" id="btnPauseRadar">Radar: Nearby</button>
+        </div>
+        <p id="pauseTiltStatus" class="resort-pause-status" role="status" aria-live="polite"></p>
+        <div id="resortPausePack" class="resort-pause-pack"></div>
+        <div class="resort-pause-grid resort-pause-exit">
+          <button type="button" class="win-btn" id="btnPauseNewRun">New resort day</button>
+          <button type="button" class="win-btn" id="btnPauseModes">Mode menu</button>
+        </div>
+      </div>
       <button type="button" class="win-btn" id="btnResumeGame" style="min-height:44px; padding:8px 22px;">Resume</button>
     </div>
   </div>
@@ -1317,6 +1659,7 @@
   let overlayReturnFocus = null;
   let overlayReturnTitle = 'modes';
   let pauseSnapshot = null;
+  let pauseOverlayBase = null;
   let appInactive = false;
   let lastInputMode = null;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1337,7 +1680,9 @@
   }
 
   function revealOverlay() {
+    if (state && state.mode !== 'title') overlayPanel.classList.remove('launch-panel');
     releaseAllKeys();
+    syncResortInterface();
     overlayPanel.classList.remove('hidden');
     const first = dialogFocusables()[0];
     (first || overlayPanel).focus({ preventScroll: true });
@@ -1350,6 +1695,11 @@
   }
 
   function restoreOverlayReturn() {
+    stopAudioPreview();
+    if (pauseOverlayBase && isGamePaused()) {
+      returnToResortPause();
+      return;
+    }
     const previous = state.preMapMode || 'playing';
     overlayPanel.classList.remove('map-wide', 'mission-celebrate');
     overlayPanel.classList.add('hidden');
@@ -1357,6 +1707,8 @@
     releaseAllKeys();
     if (previous === 'title') {
       if (overlayReturnTitle === 'resorts') showResortSelectOverlay();
+      else if (overlayReturnTitle === 'arcade' && typeof showArcadeTitleOverlay === 'function') showArcadeTitleOverlay();
+      else if (overlayReturnTitle === 'info' && typeof showModeInfoOverlay === 'function') showModeInfoOverlay(selectedGameMode);
       else showTitleOverlay();
     } else if (previous === 'day_end') showDayEndOverlay();
     else if (previous === 'eaten') showGameOverOverlay(Math.max(0, Math.floor(state.worldY / PX_PER_METER)));
@@ -1370,10 +1722,158 @@
 
   function clearGamePause() {
     pauseSnapshot = null;
+    pauseOverlayBase = null;
     releaseAllKeys();
     pauseCurtain.classList.add('hidden');
-    document.body.classList.remove('game-paused');
+    document.body.classList.remove('game-paused', 'pause-subview');
     btnPause.textContent = 'Pause';
+    btnPause.setAttribute('aria-expanded', 'false');
+  }
+
+  function syncResortInterface() {
+    if (!state) return;
+    const underlying = checkpointUnderlyingMode();
+    const active = state.gameMode === 'resort' && !['title', 'day_end', 'eaten', 'finished'].includes(underlying);
+    if (document.body.classList.contains('resort-session') !== active) {
+      document.body.classList.toggle('resort-session', active);
+      resizeCanvas();
+    }
+    btnPause.setAttribute('aria-controls', 'pauseCurtain');
+    btnPause.setAttribute('aria-expanded', String(isGamePaused()));
+    if (active) btnPause.textContent = pauseOverlayBase ? 'Menu' : 'Pause';
+    const touchHud = document.getElementById('touchHud');
+    const touchStyle = touchHud ? getComputedStyle(touchHud) : null;
+    document.body.classList.toggle('resort-touch-controls', Boolean(active && touchStyle && touchStyle.display !== 'none'));
+  }
+
+  function resortHudLayout(width, height, { touchControls = false, tilt = false, activityHeight = 0, safeBottom = 10, hasAlert = false, moodUrgent = false, hasWaypoint = true } = {}) {
+    const bottom = Math.max(10, safeBottom);
+    const controls = touchControls ? (tilt ? 156 : 102) : 0;
+    const actionBottom = bottom + (controls ? controls + 10 : 0);
+    const floor = height - actionBottom - (activityHeight ? activityHeight + 12 : 12);
+    const compact = width <= 640 && height < 540;
+    const showMood = !compact || moodUrgent;
+    // A contextual action takes priority on a short phone. Guidance remains on
+    // the snow and radar; urgent condition advice takes priority over a discovery toast.
+    const showAlert = hasAlert && (!compact || !moodUrgent);
+    const showCompass = hasWaypoint && (!compact || !activityHeight);
+    let nextBottom = floor;
+    const alertY = nextBottom - 10;
+    if (showAlert) nextBottom -= 28;
+    const moodY = nextBottom - 11;
+    if (showMood) nextBottom -= 32;
+    const compassY = nextBottom - 14;
+    return { alertY, moodY, compassY, showMood, showAlert, showCompass,
+      maxWidth: Math.max(120, width - 24), controlsTop: height - bottom - controls };
+  }
+
+  function currentResortHudLayout(hasAlert, bottomActionVisible, moodUrgent = false) {
+    const touchControls = document.body.classList.contains('resort-touch-controls');
+    const cluster = document.querySelectorAll('.touch-cluster-left')[0];
+    const bottom = cluster ? parseFloat(getComputedStyle(cluster).bottom) : 10;
+    return resortHudLayout(viewW * hdScaleX, viewH * hdScaleY, {
+      touchControls, tilt: usesTiltActionLayout(), safeBottom: Number.isFinite(bottom) ? bottom : 10,
+      activityHeight: bottomActionVisible ? Math.max(44, btnStopActivity.offsetHeight || 44) : 0,
+      hasAlert, moodUrgent, hasWaypoint: Boolean(state.waypoint)
+    });
+  }
+
+  function fitHudText(text, maxWidth) {
+    let fitted = String(text || '');
+    if (hctx.measureText(fitted).width <= maxWidth) return fitted;
+    while (fitted.length && hctx.measureText(fitted + '…').width > maxWidth) fitted = fitted.slice(0, -1);
+    return fitted + '…';
+  }
+
+  function isResortPauseSubview() {
+    return Boolean(pauseOverlayBase && isGamePaused() && state.gameMode === 'resort');
+  }
+
+  function updateResortPauseMenu() {
+    if (!state || state.gameMode !== 'resort') return;
+    const stats = document.getElementById('resortPauseStats');
+    if (stats) {
+      const pct = v => Math.max(0, Math.min(100, Math.round(v || 0))) + '%';
+      const values = [['Energy', pct(state.energy)], ['Warmth', pct(state.warmth)], ['Mood', pct(state.happiness)],
+        ['Intoxication', pct(state.intoxication)], ['Coins', getAlpineBalance() + ' C'], ['Day XP', state.styleScore || 0]];
+      stats.innerHTML = values.map(([label, value]) => `<div class="resort-pause-stat">${label}<strong>${value}</strong></div>`).join('');
+    }
+    const soundButton = document.getElementById('btnPauseSound');
+    if (soundButton) {
+      soundButton.textContent = soundEnabled ? 'Sound on' : 'Sound off';
+      soundButton.setAttribute('aria-pressed', String(soundEnabled));
+    }
+    const radarButton = document.getElementById('btnPauseRadar');
+    if (radarButton) radarButton.textContent = cornerRadarView === 'radar' ? 'Radar: Nearby' : 'Radar: Mountain';
+    const packEl = document.getElementById('resortPausePack');
+    if (packEl) {
+      const pack = normalizeBackpack(state.backpack || loadPassport().backpack);
+      const canUse = ['playing', 'driving_basher', 'lifting', 'lift_queue', 'lift_unload'].includes(state.mode);
+      let packHtml = `<h3>BACKPACK · ${pack.length}/${BACKPACK_CAPACITY}${pack.length && !canUse ? ' · Use when back on the slopes' : ''}</h3><div class="resort-pause-pack-grid">`;
+      for (let i = 0; i < BACKPACK_CAPACITY; i++) {
+        const item = BACKPACK_ITEMS[pack[i]];
+        packHtml += `<button type="button" class="win-btn pause-pack-item" data-slot="${i}" ${!item || !canUse ? 'disabled' : ''} aria-label="${item ? `Use ${item.name}: ${item.desc}` : `Backpack slot ${i + 1} empty`}">${item ? item.icon : '·'}<span>${item ? item.short : 'Empty'}</span></button>`;
+      }
+      packEl.innerHTML = packHtml + '</div>';
+      packEl.querySelectorAll('.pause-pack-item').forEach(button => button.addEventListener('click', () => {
+        const slot = Number(button.getAttribute('data-slot'));
+        if (useBackpackSlot(slot)) {
+          if (pauseSnapshot) pauseSnapshot.status = statusText.textContent;
+          updateResortPauseMenu();
+          const next = packEl.querySelector('.pause-pack-item:not([disabled])');
+          (next || btnResumeGame).focus({ preventScroll: true });
+        }
+      }));
+    }
+    updateTiltUi();
+  }
+
+  function openResortPauseOverlay(open) {
+    if (!isGamePaused() || !state || state.gameMode !== 'resort' || pauseOverlayBase) return;
+    // Keep the actual nodes: venue, lift and battle controls retain their event handlers.
+    pauseOverlayBase = {
+      state, mode: state.mode, preMapMode: state.preMapMode,
+      nodes: Array.from(overlayBody.childNodes || overlayBody.children),
+      title: overlayTitle.textContent,
+      hidden: overlayPanel.classList.contains('hidden'),
+      wide: overlayPanel.classList.contains('map-wide'),
+      celebrate: overlayPanel.classList.contains('mission-celebrate'),
+      focus: document.activeElement,
+      returnFocus: overlayReturnFocus, returnTitle: overlayReturnTitle
+    };
+    overlayBody.replaceChildren();
+    pauseCurtain.classList.add('hidden');
+    document.body.classList.add('pause-subview');
+    open();
+    syncResortInterface();
+    if (state.mode === pauseOverlayBase?.mode && overlayPanel.classList.contains('hidden')) returnToResortPause();
+  }
+
+  function returnToResortPause() {
+    stopAudioPreview();
+    const base = pauseOverlayBase;
+    if (!base || base.state !== state) return;
+    // A mission chosen from Jobs can be previewed while paused; closing it never starts the clock.
+    if (state.mode === 'mission_brief' && state.missionDialogueCtl) {
+      state.missionDialogueCtl.declineNow();
+    }
+    pauseOverlayBase = null;
+    state.mode = base.mode;
+    state.preMapMode = base.preMapMode;
+    overlayReturnFocus = base.returnFocus;
+    overlayReturnTitle = base.returnTitle;
+    overlayBody.replaceChildren(...base.nodes);
+    overlayTitle.textContent = base.title;
+    overlayPanel.classList.toggle('hidden', base.hidden);
+    overlayPanel.classList.toggle('map-wide', base.wide);
+    overlayPanel.classList.toggle('mission-celebrate', base.celebrate);
+    document.body.classList.remove('pause-subview');
+    pauseCurtain.classList.remove('hidden');
+    releaseAllKeys();
+    updateHud();
+    updateResortPauseMenu();
+    const target = base.focus && base.focus.isConnected ? base.focus : btnResumeGame;
+    target.focus({ preventScroll: true });
   }
 
   function setGamePaused(paused, reason = 'Your activity and timers are paused.') {
@@ -1383,14 +1883,17 @@
       pauseSnapshot = { state, focus: document.activeElement, status: statusText.textContent };
       releaseAllKeys();
       stopAllBarMusic();
-      if (audioCtx && typeof audioCtx.suspend === 'function') audioCtx.suspend().catch(() => {});
+      suspendGameAudio();
       pauseReason.textContent = reason;
       pauseCurtain.classList.remove('hidden');
       document.body.classList.add('game-paused');
       btnPause.textContent = 'Resume';
+      syncResortInterface();
+      updateResortPauseMenu();
       btnResumeGame.focus({ preventScroll: true });
     } else {
       if (appInactive || document.hidden) return;
+      if (pauseOverlayBase) { returnToResortPause(); return; }
       const previous = pauseSnapshot;
       clearGamePause();
       if (!tiltControl.enabled && !tiltControl.requesting) {
@@ -1415,7 +1918,7 @@
       if (typeof flushSessionCheckpoint === 'function') flushSessionCheckpoint('suspend');
       setGamePaused(true, 'Paused while the app was inactive. Resume when you are ready.');
       stopAllBarMusic();
-      if (audioCtx && typeof audioCtx.suspend === 'function') audioCtx.suspend().catch(() => {});
+      suspendGameAudio();
     }
     // Returning to the app intentionally waits for Resume; no hidden time catch-up.
   }
@@ -1485,6 +1988,13 @@
   let hapticsEnabled = readSavedValue('skiretro_haptics') !== '0';
   let audioCtx = null;
   let audioUnlocked = false;
+  let audioUnlockSource = null;
+  let audioResumeAttempt = 0;
+  let audioSuspendingContext = null;
+  let audioStartFeedbackUntil = 0;
+  let audioPreview = null;
+  let audioTestFeedback = '';
+  const activeEffectVoices = new Set();
   if (btnSound) btnSound.textContent = soundEnabled ? '🔊' : '🔇';
   function hapticPulse(ms = 12) {
     if (!hapticsEnabled) return;
@@ -1498,35 +2008,288 @@
     try { if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') navigator.vibrate(ms); } catch (_) {}
   }
 
-  function ensureAudio(fromGesture = false) {
-    if (!soundEnabled || appInactive || isGamePaused()) return null;
+  function canPlayGameAudio() {
+    return soundEnabled && !appInactive && !document.hidden && !isGamePaused();
+  }
+
+  function canPreviewAudio() {
+    return Boolean(audioPreview && soundEnabled && sfxVolume > 0 && !appInactive && !document.hidden &&
+      state.mode === 'settings' && performance.now() <= audioPreview.deadline &&
+      audioPreview.button.isConnected && document.getElementById('btnSetTestSound') === audioPreview.button);
+  }
+
+  function canRunAudioContext() {
+    return canPlayGameAudio() || canPreviewAudio();
+  }
+
+  function getAudioStatus() {
+    return {
+      enabled: soundEnabled,
+      available: Boolean(window.AudioContext || window.webkitAudioContext),
+      state: audioCtx ? audioCtx.state : 'locked',
+      unlocked: Boolean(audioUnlocked && audioCtx && audioCtx.state === 'running'),
+      sfxVolume, musicEnabled, musicVolume
+    };
+  }
+
+  function updateSettingsAudioStatus() {
+    const label = document.getElementById('setAudioStatus');
+    if (!label || state.mode !== 'settings') return;
+    const status = getAudioStatus();
+    label.textContent = !status.enabled ? 'Sound is off. Turn Sound Effects ON to test.'
+      : status.sfxVolume <= 0 ? 'Effects volume is 0%. Raise it to hear a test.'
+      : !status.available ? 'Web audio is unavailable in this browser.'
+      : audioTestFeedback === 'sent' ? 'Test tone sent. If silent, check phone volume, silent mode and audio output.'
+      : audioTestFeedback === 'blocked' ? 'Audio did not start. Tap Test Sound to retry.'
+      : audioPreview?.pending ? 'Starting audio…'
+      : isGamePaused() ? 'Game paused. Test Sound plays one short tone without resuming your run.'
+      : status.state === 'running' ? 'Audio engine running. Test Sound checks your output.'
+      : status.state === 'suspended' || status.state === 'interrupted' ? 'Audio is suspended. Tap Test Sound to retry.'
+      : 'Tap Test Sound to activate audio.';
+  }
+
+  function stopAudioPreview(restorePause = true) {
+    const preview = audioPreview;
+    audioPreview = null;
+    if (preview) {
+      clearTimeout(preview.timer);
+      if (preview.voice) {
+        preview.voice.osc.onended = null;
+        try { preview.voice.osc.stop(0); } catch (_) {}
+        try { preview.voice.osc.disconnect(); preview.voice.gain.disconnect(); } catch (_) {}
+      }
+    }
+    if (restorePause && !canPlayGameAudio() && audioCtx?.state === 'running') suspendGameAudio();
+    updateSettingsAudioStatus();
+  }
+
+  function playPendingAudioPreview() {
+    const preview = audioPreview;
+    if (!preview) return;
+    if (!canPreviewAudio()) { stopAudioPreview(); return; }
+    if (!preview.pending || audioCtx?.state !== 'running') return;
+    preview.pending = false;
+    try {
+      const ac = audioCtx, now = ac.currentTime;
+      const osc = ac.createOscillator(), gain = ac.createGain();
+      preview.voice = { osc, gain };
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+      gain.gain.setValueAtTime(0.055 * sfxVolume, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.connect(gain); gain.connect(ac.destination);
+      osc.onended = () => { if (audioPreview === preview) stopAudioPreview(); };
+      osc.start(now); osc.stop(now + 0.16);
+      audioTestFeedback = 'sent';
+    } catch (_) {
+      audioTestFeedback = 'blocked';
+      stopAudioPreview();
+    }
+    updateSettingsAudioStatus();
+  }
+
+  function playSettingsTestSound(button = document.getElementById('btnSetTestSound')) {
+    if (!button?.isConnected || document.getElementById('btnSetTestSound') !== button || state.mode !== 'settings') return false;
+    stopAudioPreview(false);
+    audioTestFeedback = '';
+    if (!soundEnabled || sfxVolume <= 0 || appInactive || document.hidden) { updateSettingsAudioStatus(); return false; }
+    // This allowance belongs only to one short preview. Gameplay effects and
+    // music still use canPlayGameAudio(), so the simulation stays paused.
+    const preview = { button, pending: true, deadline: performance.now() + 1000, timer: null, voice: null };
+    audioPreview = preview;
+    preview.timer = setTimeout(() => {
+      if (audioPreview !== preview) return;
+      if (preview.pending) audioTestFeedback = 'blocked';
+      stopAudioPreview();
+    }, 1000);
+    audioStartFeedbackUntil = 0;
+    const ac = ensureAudio(true, true);
+    if (!ac) { audioTestFeedback = 'blocked'; stopAudioPreview(); return false; }
+    playPendingAudioPreview();
+    updateSettingsAudioStatus();
+    return true;
+  }
+
+  function discardAudioUnlock() {
+    const source = audioUnlockSource;
+    audioUnlockSource = null;
+    if (!source) return;
+    source.onended = null;
+    try { source.stop(0); } catch (_) {}
+    try { source.disconnect(); } catch (_) {}
+  }
+
+  function trackSoundEffect(source, nodes) {
+    const voice = { source, nodes };
+    activeEffectVoices.add(voice);
+    source.onended = () => {
+      activeEffectVoices.delete(voice);
+      nodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+    };
+  }
+
+  function stopAllSoundEffects() {
+    for (const voice of activeEffectVoices) {
+      voice.source.onended = null;
+      try { voice.source.stop(0); } catch (_) {}
+      voice.nodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+    }
+    activeEffectVoices.clear();
+  }
+
+  function suspendGameAudio() {
+    stopAudioPreview(false);
+    audioStartFeedbackUntil = 0;
+    audioUnlocked = false;
+    discardAudioUnlock();
+    stopAllSoundEffects();
+    const ac = audioCtx;
+    if (!ac || ac.state === 'closed' || ac.state === 'suspended') return;
+    if (audioSuspendingContext === ac) return;
+    audioSuspendingContext = ac;
+    const finished = succeeded => {
+      if (audioSuspendingContext !== ac) return;
+      audioSuspendingContext = null;
+      if (succeeded && ac === audioCtx && ac.state === 'running' && !canRunAudioContext()) suspendGameAudio();
+    };
+    try { Promise.resolve(ac.suspend()).then(() => finished(true), () => finished(false)); } catch (_) { finished(false); }
+  }
+
+  function playPendingStartAudio() {
+    if (!audioStartFeedbackUntil) return;
+    if (performance.now() > audioStartFeedbackUntil || !canPlayGameAudio()) {
+      audioStartFeedbackUntil = 0;
+      return;
+    }
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    audioStartFeedbackUntil = 0;
+    playTone(660, 0.10, 'triangle', 0.04, 990);
+  }
+
+  // Call synchronously in START / sound-on handlers, before any awaited work.
+  // A delayed or rejected unlock never queues a backlog of gameplay sounds.
+  function playStartAudio() {
+    if (!canPlayGameAudio()) return false;
+    audioStartFeedbackUntil = performance.now() + 1000;
+    const ac = ensureAudio(true);
+    if (!ac) audioStartFeedbackUntil = 0;
+    playPendingStartAudio();
+    return Boolean(ac);
+  }
+
+  function setSoundEnabled(enabled, preview = true) {
+    audioTestFeedback = '';
+    soundEnabled = Boolean(enabled);
+    writeSavedValue('skiretro_sound_on', soundEnabled ? '1' : '0');
+    if (btnSound) {
+      btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+      btnSound.setAttribute('aria-label', soundEnabled ? 'Turn sound off' : 'Turn sound on');
+      btnSound.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+    }
+    if (soundEnabled) {
+      if (preview) playStartAudio();
+      else ensureAudio(true);
+    } else {
+      stopAllBarMusic();
+      suspendGameAudio();
+    }
+    updateSettingsAudioStatus();
+  }
+
+  function ensureAudio(fromGesture = false, forPreview = false) {
+    if (!(forPreview ? canPreviewAudio() : canPlayGameAudio())) return null;
+    if (audioCtx && audioCtx.state === 'closed') {
+      // A closed context cannot resume. Recreate only on a new player gesture.
+      if (!fromGesture) return null;
+      stopAllBarMusic();
+      stopAllSoundEffects();
+      discardAudioUnlock();
+      audioCtx = null;
+      audioUnlocked = false;
+    }
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+      if (!AC) return null;
+      try { audioCtx = new AC(); } catch (_) { return null; }
+      const ac = audioCtx;
+      const onAudioStateChange = () => {
+        if (ac !== audioCtx) return;
+        if (ac.state !== 'running') {
+          if (audioPreview?.voice || ac.state === 'closed' || ac.state === 'interrupted') {
+            audioTestFeedback = '';
+            stopAudioPreview(false);
+          }
+          audioUnlocked = false;
+          discardAudioUnlock();
+          stopAllSoundEffects();
+          stopAllBarMusic();
+        } else if (!canRunAudioContext()) {
+          // An outstanding resume may finish after a lock, pause or mute.
+          suspendGameAudio();
+        } else {
+          playPendingStartAudio();
+          playPendingAudioPreview();
+        }
+        updateSettingsAudioStatus();
+      };
+      if (typeof ac.addEventListener === 'function') ac.addEventListener('statechange', onAudioStateChange);
+      else ac.onstatechange = onAudioStateChange;
     }
-    if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
-      audioCtx.resume().catch(() => {});
+    const ac = audioCtx;
+    if (fromGesture) {
+      // The one-sample buffer and resume must both start in the input handler.
+      // Only onended proves the silent buffer played; scheduling it does not.
+      if (!audioUnlocked && (!audioUnlockSource || ac.state !== 'running')) {
+        discardAudioUnlock();
+        try {
+          const source = ac.createBufferSource();
+          source.buffer = ac.createBuffer(1, 1, ac.sampleRate || 44100);
+          source.connect(ac.destination);
+          source.onended = () => {
+            try { source.disconnect(); } catch (_) {}
+            if (ac !== audioCtx || source !== audioUnlockSource) return;
+            audioUnlockSource = null;
+            audioUnlocked = ac.state === 'running' && canRunAudioContext();
+            playPendingStartAudio();
+            playPendingAudioPreview();
+            updateSettingsAudioStatus();
+          };
+          audioUnlockSource = source;
+          source.start(0);
+        } catch (_) { discardAudioUnlock(); }
+      }
+      // Queue resume after an in-flight suspend too (rapid Pause → Resume).
+      if (ac.state === 'suspended' || ac.state === 'interrupted' || audioSuspendingContext === ac) {
+        const attempt = ++audioResumeAttempt;
+        try {
+          Promise.resolve(ac.resume()).then(() => {
+            if (ac !== audioCtx) return;
+            if (!canRunAudioContext()) suspendGameAudio();
+            else { playPendingStartAudio(); playPendingAudioPreview(); }
+          }).catch(() => {
+            // A previous pointer attempt can reject after a later tap succeeded.
+            if (ac !== audioCtx || attempt !== audioResumeAttempt || ac.state === 'running') return;
+            audioUnlocked = false;
+            discardAudioUnlock();
+            if (audioPreview?.pending) { audioTestFeedback = 'blocked'; stopAudioPreview(); }
+          });
+        } catch (_) {
+          if (ac === audioCtx && attempt === audioResumeAttempt && ac.state !== 'running') {
+            audioUnlocked = false;
+            discardAudioUnlock();
+            if (audioPreview?.pending) { audioTestFeedback = 'blocked'; stopAudioPreview(); }
+          }
+        }
+      }
     }
-    // Safari/WebKit requires a silent buffer start inside a user gesture to permanently unlock audio output
-    if (audioCtx && fromGesture && !audioUnlocked) {
-      try {
-        const b = audioCtx.createBuffer(1, 1, 22050);
-        const s = audioCtx.createBufferSource();
-        s.buffer = b;
-        s.connect(audioCtx.destination);
-        s.start(0);
-        audioUnlocked = true;
-      } catch (_) {}
-    }
-    return audioCtx;
+    return ac;
   }
 
   function playTone(freq, dur, type = 'square', vol = 0.06, slideTo = null) {
+    if (sfxVolume <= 0 || vol <= 0) return;
     const ac = ensureAudio(false);
-    if (!ac) return;
-    if (ac.state === 'suspended' || ac.state === 'interrupted') {
-      ac.resume().catch(() => {});
-    }
+    if (!ac || ac.state !== 'running') return;
     const now = ac.currentTime;
     const osc = ac.createOscillator();
     const gain = ac.createGain();
@@ -1538,16 +2301,15 @@
     gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
     osc.connect(gain);
     gain.connect(ac.destination);
+    trackSoundEffect(osc, [osc, gain]);
     osc.start(now);
     osc.stop(now + dur);
   }
 
   function playFilteredNoise(dur, vol = 0.04, freq = 1400, filterType = 'bandpass', q = 1.0) {
+    if (sfxVolume <= 0 || vol <= 0) return;
     const ac = ensureAudio(false);
-    if (!ac) return;
-    if (ac.state === 'suspended' || ac.state === 'interrupted') {
-      ac.resume().catch(() => {});
-    }
+    if (!ac || ac.state !== 'running') return;
     const len = Math.max(64, Math.floor((ac.sampleRate || 44100) * dur));
     const buf = ac.createBuffer(1, len, ac.sampleRate || 44100);
     const data = buf.getChannelData(0);
@@ -1563,6 +2325,7 @@
     src.connect(filter);
     filter.connect(gain);
     gain.connect(ac.destination);
+    trackSoundEffect(src, [src, filter, gain]);
     src.start();
   }
 
@@ -1813,11 +2576,7 @@
   function playMusicStep(trackKey, step, volScale) {
     if (!soundEnabled || !musicEnabled || volScale <= 0.02) return;
     const ac = ensureAudio(false);
-    if (!ac) return;
-    if (ac.state === 'suspended' || ac.state === 'interrupted') {
-      ac.resume().catch(() => {});
-      return;
-    }
+    if (!ac || ac.state !== 'running') return;
     const tr = BAR_MUSIC_TRACKS[trackKey] || BAR_MUSIC_TRACKS.alpine;
     const idx = step % tr.lead.length;
     const now = ac.currentTime;
@@ -4261,6 +5020,7 @@
     if (typeof clearGamePause === 'function') clearGamePause();
     clearMissionTypewriter(); stopAllBarMusic(); releaseAllKeys();
     state = restored; selectedGameMode = state.gameMode; selectedResort = state.resortId || selectedResort;
+    endLaunchPresentation();
     state.missionDialogueCtl = null;
     overlayPanel.classList.remove('map-wide', 'mission-celebrate'); overlayPanel.classList.add('hidden');
     if (state.gameMode === 'resort') {
@@ -4752,7 +5512,7 @@
     const pending = tiltControl.requesting;
     const active = tiltControl.enabled;
     const label = pending ? 'Cancel tilt' : active ? (tiltControl.status === 'calibrating' ? 'Hold still' : 'Tilt on') : 'Enable tilt';
-    for (const id of ['btnTilt', 'btnSetTilt']) {
+    for (const id of ['btnTilt', 'btnSetTilt', 'btnPauseTilt']) {
       const button = document.getElementById(id);
       if (!button) continue;
       button.textContent = id === 'btnTilt' && !pending && !active ? 'Tilt' : label;
@@ -4760,7 +5520,7 @@
       button.title = pending ? 'Cancel motion permission request' : active ? 'Turn tilt steering off' : 'Enable tilt steering';
       button.setAttribute('aria-label', button.title);
     }
-    for (const id of ['btnTiltCentre', 'btnSetTiltCentre']) {
+    for (const id of ['btnTiltCentre', 'btnSetTiltCentre', 'btnPauseCentre']) {
       const button = document.getElementById(id);
       if (button) button.disabled = !active || !tiltControl.running;
     }
@@ -4771,6 +5531,8 @@
     }
     const settingStatus = document.getElementById('setTiltStatus');
     if (settingStatus) settingStatus.textContent = tiltControl.message;
+    const pauseStatus = document.getElementById('pauseTiltStatus');
+    if (pauseStatus) pauseStatus.textContent = tiltControl.message;
     const sensitivityLabel = document.getElementById('setTiltSensitivity');
     if (sensitivityLabel) sensitivityLabel.textContent = tiltControl.sensitivity + '%';
     document.body.classList.toggle('tilt-enabled', active);
@@ -5153,6 +5915,7 @@
   }
 
   function resetGame(autoStart = false, modeChoice = selectedGameMode, options = {}) {
+    if (autoStart) endLaunchPresentation();
     simulationAccumulator = 0;
     if (state && state.mode !== 'title' && !options.skipSave) {
       commitRunTelemetryToPassport();
@@ -5459,145 +6222,257 @@
     revealOverlay();
   }
 
-  function showTitleOverlay() {
-    titleScreen = 'modes';
-    overlayPanel.classList.remove('map-wide');
-    overlayTitle.textContent = 'SKI.EXE — Choose Mode';
-    const resumeInfo = checkpointSummary();
+  function setLaunchPresentation(screen) {
+    titleScreen = screen;
+    document.body.classList.add('launch-menu');
+    overlayPanel.classList.remove('map-wide', 'mission-celebrate');
+    overlayPanel.classList.add('launch-panel');
+    overlayPanel.setAttribute('data-launch-screen', screen);
+    overlayPanel.scrollTop = 0;
+    resizeCanvas();
+  }
+
+  function endLaunchPresentation() {
+    document.body.classList.remove('launch-menu');
+    overlayPanel.classList.remove('launch-panel');
+    resizeCanvas();
+  }
+
+  function launchSoundButton() {
+    return `<button type="button" class="launch-quiet" id="btnLaunchSound" aria-pressed="${soundEnabled}" aria-label="${soundEnabled ? 'Mute sound' : 'Enable sound'}">SOUND ${soundEnabled ? 'ON' : 'OFF'}</button>`;
+  }
+
+  function bindLaunchSoundButton() {
+    const button = document.getElementById('btnLaunchSound');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      if (!button.isConnected || state.mode !== 'title') return;
+      setSoundEnabled(!soundEnabled, true);
+      button.textContent = `SOUND ${soundEnabled ? 'ON' : 'OFF'}`;
+      button.setAttribute('aria-pressed', String(soundEnabled));
+      button.setAttribute('aria-label', soundEnabled ? 'Mute sound' : 'Enable sound');
+    });
+  }
+
+  function launchContinueMarkup() {
+    const saved = checkpointSummary();
+    if (!saved) return '';
+    return `<button type="button" class="launch-secondary" id="btnContinueSaved">CONTINUE ${saved.gameMode === 'resort' ? 'DAY' : 'RUN'}<small>${saved.label}</small></button>`;
+  }
+
+  function bindLaunchNavigation(id, screen, action) {
+    const button = document.getElementById(id);
+    button?.addEventListener('click', () => {
+      if (!button.isConnected || state.mode !== 'title' || titleScreen !== screen) return;
+      action();
+    });
+  }
+
+  function bindLaunchContinue() {
+    bindLaunchNavigation('btnContinueSaved', titleScreen, () => {
+      playStartAudio();
+      resumeSavedGame();
+    });
+  }
+
+  let arcadePreviewCanvas = null;
+  let arcadePreviewTime = -Infinity;
+  function renderArcadePreview(timestamp = 0) {
+    if (!state || state.mode !== 'title' || titleScreen !== 'arcade' || document.hidden || appInactive) return;
+    const scene = document.getElementById('arcadePreview');
+    if (!scene) return;
+    if (scene !== arcadePreviewCanvas) { arcadePreviewCanvas = scene; arcadePreviewTime = -Infinity; }
+    if ((reducedMotion && Number.isFinite(arcadePreviewTime)) || timestamp - arcadePreviewTime < 1000 / 30) return;
+    arcadePreviewTime = timestamp;
+    const g = scene.getContext('2d');
+    if (!g) return;
+    const t = reducedMotion ? 0 : timestamp / 1000;
+    const w = 320, h = 176;
+    g.imageSmoothingEnabled = false;
+    const sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#1d244f'); sky.addColorStop(.53, '#65769b'); sky.addColorStop(1, '#a7c4d4');
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    // A stepped sunset and separate mountain planes give the original sprites an arcade stage.
+    for (let y = -22; y <= 22; y += 2) {
+      const half = Math.floor(Math.sqrt(22 * 22 - y * y) / 2) * 2;
+      g.fillStyle = y < 0 ? '#ffe1a1' : '#f6b388';
+      g.fillRect(224 - half, 39 + y, half * 2, y > 7 ? 1 : 2);
+    }
+    const mountain = (points, fill, shift) => {
+      for (let copy = -1; copy <= 1; copy++) {
+        const offset = copy * 320 - shift;
+        g.fillStyle = fill; g.beginPath(); g.moveTo(offset, 137);
+        for (const point of points) g.lineTo(point[0] + offset, point[1]);
+        g.lineTo(offset + 320, 137); g.closePath(); g.fill();
+      }
+    };
+    mountain([[0,92],[23,75],[45,83],[76,39],[108,76],[127,68],[163,92],[190,57],[216,88],[251,66],[278,79],[320,92]], '#667698', (t * 2) % 320);
+    mountain([[0,117],[30,82],[51,97],[89,53],[128,99],[157,72],[178,91],[205,54],[252,104],[282,90],[320,117]], '#9ab7cc', (t * 4) % 320);
+    mountain([[0,139],[44,107],[79,121],[113,82],[142,110],[178,96],[218,128],[252,97],[286,114],[320,139]], '#d8e9ed', (t * 6) % 320);
+    g.fillStyle = '#e9f3f4'; g.beginPath(); g.moveTo(0,139); g.lineTo(96,112); g.lineTo(174,121); g.lineTo(241,109); g.lineTo(w,130); g.lineTo(w,h); g.lineTo(0,h); g.fill();
+    // Powder glints and diagonal tracks move independently of the gameplay random generator.
+    for (let i = 0; i < 20; i++) {
+      const x = (i * 37 + t * 21) % 340 - 10;
+      const y = 123 + ((i * 17 + t * 28) % 52);
+      g.fillStyle = i % 3 ? '#ccdee5' : '#fff'; g.fillRect(Math.floor(x), Math.floor(y), 7, 1);
+    }
+    for (const [baseX, baseY, scale] of [[15,102,1.4],[288,111,1.5],[42,147,2.2],[302,158,2.8]]) {
+      g.drawImage(SPR_TREE_SM, baseX, baseY - SPR_TREE_SM.height * scale, SPR_TREE_SM.width * scale, SPR_TREE_SM.height * scale);
+    }
+    const carve = Math.sin(t * 1.2), hero = carve < -.1 ? SPR_SKI_DIAG_L : SPR_SKI_DIAG_R;
+    const x = 149 + carve * 29, y = 139 + Math.sin(t * 2) * 2;
+    g.strokeStyle = '#b1cdd9'; g.lineWidth = 2;
+    for (const d of [-6, 5]) { g.beginPath(); g.moveTo(x + d, y + 4); g.quadraticCurveTo(x - carve * 24 + d, y + 17, x - carve * 43 + d, h + 8); g.stroke(); }
+    g.drawImage(hero, Math.round(x - hero.width * 1.8), Math.round(y - hero.height * 3.6), hero.width * 3.6, hero.height * 3.6);
+    for (let i = 0; i < 8; i++) { g.fillStyle = '#fff'; g.fillRect(Math.round(x + 16 + (i * 9 + t * 26) % 32), Math.round(y - 8 + (i * 5) % 15), 2, 2); }
+  }
+
+  function showArcadeTitleOverlay() {
+    setLaunchPresentation('arcade');
+    overlayTitle.textContent = "SkiRetro '91 — Start";
     overlayBody.innerHTML = `
-      ${resumeInfo ? `<div style="margin:0 0 8px; padding:7px; background:#ecfdf5; border:1px solid #15803d;"><button type="button" class="win-btn" id="btnContinueSaved" style="padding:6px 14px;">▶ Continue ${resumeInfo.gameMode === 'resort' ? 'Day' : 'Run'}</button><div style="font-size:11px; margin-top:4px;">${resumeInfo.label}</div></div>` : ''}
+      <span class="arcade-eyebrow">Alpine arcade edition</span>
+      <h1 class="arcade-logo">SKIRETRO<small>’91</small></h1>
+      <div class="arcade-scene"><canvas id="arcadePreview" width="320" height="176" aria-hidden="true"></canvas></div>
+      <div class="arcade-caption">One mountain. Your line.</div>
+      <button type="button" class="launch-primary" id="btnArcadeStart">START</button>
+      ${launchContinueMarkup()}
+      <div class="launch-footer">${launchSoundButton()}<span class="launch-hint">Portrait play · Tilt or touch</span></div>`;
+    bindLaunchNavigation('btnArcadeStart', 'arcade', () => {
+      // Keep Web Audio activation inside the physical START gesture on iPhone.
+      playStartAudio();
+      showTitleOverlay();
+    });
+    bindLaunchContinue(); bindLaunchSoundButton();
+    arcadePreviewCanvas = null;
+    renderArcadePreview(0);
+    revealOverlay();
+    document.getElementById('btnArcadeStart').focus({ preventScroll: true });
+  }
+
+  function modeArtwork(kind) {
+    const snow = '<path d="M0 44 19 14 30 28 43 8 64 42V64H0Z" fill="#c9e8ee"/><path d="m19 14 9 16-13-6ZM43 8l10 20-14-8Z" fill="#fff"/>';
+    const accent = kind === 'resort' ? '<path d="M12 30v25M49 19v36M8 31 53 18" fill="none" stroke="#e2b363" stroke-width="2"/><path d="M26 25v7h12v-9" fill="#e86d5b" stroke="#08182e" stroke-width="2"/>' : kind === 'slalom' ? '<path d="M13 36v19M38 29v19" stroke="#e86d5b" stroke-width="2"/><path d="M14 36h9v7h-9M39 29h9v7h-9" fill="#e86d5b"/><path d="m30 39-8 17m5-5 13 7" stroke="#25758a" stroke-width="2"/>' : '<path d="m18 41 7-14 7 14h-4l7 13H15l7-13Z" fill="#256b69"/><path d="m42 40 5-10 5 10h-3l5 9H40l5-9Z" fill="#367d78"/>';
+    return `<span class="mode-art" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path fill="#152c48" d="M0 0h64v64H0z"/>${snow}${accent}</svg></span>`;
+  }
+
+  function showTitleOverlay() {
+    setLaunchPresentation('modes');
+    overlayTitle.textContent = 'Choose Mode';
+    overlayBody.innerHTML = `
+      <h2 class="launch-heading">Pick your mountain day.</h2>
+      <p class="launch-lead">Explore a resort, chase a race time, or just point downhill.</p>
       <div class="mode-grid">
-        <button type="button" class="mode-card ${selectedGameMode === 'free' ? 'selected' : ''}" data-mode="free" aria-pressed="${selectedGameMode === 'free'}">
-          <span class="mode-card-title">FREE ROAM</span>
-          <span class="mode-card-desc">Open mountain, powder, half-pipes, snow parks &amp; Yeti @ 1200m</span>
-        </button>
         <button type="button" class="mode-card ${selectedGameMode === 'resort' ? 'selected' : ''}" data-mode="resort" aria-pressed="${selectedGameMode === 'resort'}">
-          <span class="mode-card-title">RESORT</span>
-          <span class="mode-card-desc">13 areas in four resort groups: Val Thorens, St. Anton, Steamboat &amp; Zell / Kaprun</span>
+          ${modeArtwork('resort')}<span><span class="mode-tag">EXPLORE · 13 AREAS</span><span class="mode-card-title">RESORT</span><span class="mode-card-desc">Lifts, mountain stops, missions and a full day on the slopes.</span></span>
+        </button>
+        <button type="button" class="mode-card ${selectedGameMode === 'free' ? 'selected' : ''}" data-mode="free" aria-pressed="${selectedGameMode === 'free'}">
+          ${modeArtwork('free')}<span><span class="mode-tag">ENDLESS DOWNHILL</span><span class="mode-card-title">FREE ROAM</span><span class="mode-card-desc">Find your line. Dodge the crowds. Stay ahead of the Yeti.</span></span>
         </button>
         <button type="button" class="mode-card ${selectedGameMode === 'slalom' ? 'selected' : ''}" data-mode="slalom" aria-pressed="${selectedGameMode === 'slalom'}">
-          <span class="mode-card-title">SLALOM</span>
-          <span class="mode-card-desc">World Cup timed race with start gate, netting &amp; flex poles</span>
+          ${modeArtwork('slalom')}<span><span class="mode-tag">RACE THE CLOCK</span><span class="mode-card-title">SLALOM</span><span class="mode-card-desc">Carve through the gates and set your best time.</span></span>
         </button>
       </div>
+      ${launchContinueMarkup()}
       <details class="quick-start" id="quickStartGuide" ${readSavedValue('skiretro_quickstart_seen') === '1' ? '' : 'open'}>
-        <summary tabindex="0">Quick start</summary>
-        <p><strong>On your phone:</strong> play upright. Tap Tilt to enable steering: Jump on the left; Brake, Plow and Tuck on the right. Switch Tilt off for the original turn buttons.</p>
-        <p><strong>Explore:</strong> tap the action button when a lift, hut, viewpoint or vehicle is nearby. Use Map to choose a destination.</p>
-        <p><strong>Resort day:</strong> XP is your score; Coins buy supplies and gear. Watch energy, warmth and the 17:00 closing time. Pause freezes your activity. Continue Day returns to your saved checkpoint.</p>
+        <summary tabindex="0">How to play on your phone</summary>
+        <p>Hold your phone upright. Enable <strong>Tilt</strong> in Settings to steer: Jump is on the left; Brake, Plow and Tuck are on the right. Touch arrows work when Tilt is off.</p>
       </details>
-      <details class="quick-start keyboard-guide"><summary>Keyboard controls</summary>
-      <div class="controls-grid">
-        <div><span class="kbd">←</span> / <span class="kbd">→</span> &nbsp;Carve (or 90° step when stopped)</div>
-        <div><span class="kbd">↑</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Slide stop / Tap to side-step up</div>
-        <div><span class="kbd">↓</span> / <span class="kbd">F</span> &nbsp;&nbsp;&nbsp;Drop in / Crouch tuck (faster!)</div>
-        <div><span class="kbd">X</span> / <span class="kbd">Space</span> &nbsp;Snowplow / Hop (1s cooldown)</div>
-        <div><span class="kbd">R</span> / <span class="kbd">M</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Restart run / Mode menu</div>
-      </div>
-      </details>
-      <div style="display:flex; gap:8px; justify-content:center;">
-        <button type="button" class="win-btn" id="btnStart" style="padding: 5px 22px; font-size: 13px;">${selectedGameMode === 'resort' ? 'Choose Resort' : 'New Run'}</button>
-        <button type="button" class="win-btn" id="btnTitlePassport" style="padding: 5px 12px;">🪪 Passport</button>
-      </div>
-    `;
-
-    document.getElementById('btnContinueSaved')?.addEventListener('click', () => { ensureAudio(true); resumeSavedGame(); });
-    document.getElementById('btnTitlePassport')?.addEventListener('click', () => { ensureAudio(true); showPassportOverlay(); });
-    const quickStartGuide = document.getElementById('quickStartGuide');
-    quickStartGuide?.addEventListener('toggle', () => {
-      if (!quickStartGuide.open) writeSavedValue('skiretro_quickstart_seen', '1');
-    });
-
+      <div class="launch-footer"><button type="button" class="launch-quiet" id="btnBackArcade">← Title</button><button type="button" class="launch-quiet" id="btnTitlePassport">Passport</button><button type="button" class="launch-quiet" id="btnLaunchSettings">Settings</button>${launchSoundButton()}</div>`;
     const cards = overlayBody.querySelectorAll('.mode-card');
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        selectedGameMode = card.getAttribute('data-mode');
-        cards.forEach(c => { c.classList.toggle('selected', c === card); c.setAttribute('aria-pressed', String(c === card)); });
-        document.getElementById('btnStart').textContent = selectedGameMode === 'resort' ? 'Choose Resort' : 'New Run';
-        if (selectedGameMode === 'resort') {
-          showResortSelectOverlay();
-        }
-      });
-    });
-
-    document.getElementById('btnStart').addEventListener('click', () => {
-      ensureAudio();
-      if (selectedGameMode === 'resort') {
-        showResortSelectOverlay();
-      } else {
-        resetGame(true, selectedGameMode);
-      }
-    });
+    cards.forEach(card => card.addEventListener('click', () => {
+      if (!card.isConnected || state.mode !== 'title' || titleScreen !== 'modes') return;
+      ensureAudio(true);
+      selectedGameMode = card.getAttribute('data-mode');
+      cards.forEach(c => { c.classList.toggle('selected', c === card); c.setAttribute('aria-pressed', String(c === card)); });
+      if (selectedGameMode === 'resort') showResortSelectOverlay();
+      else showModeInfoOverlay(selectedGameMode);
+    }));
+    bindLaunchNavigation('btnBackArcade', 'modes', showArcadeTitleOverlay);
+    bindLaunchNavigation('btnTitlePassport', 'modes', showPassportOverlay);
+    bindLaunchNavigation('btnLaunchSettings', 'modes', showSettingsOverlay);
+    const guide = document.getElementById('quickStartGuide');
+    guide.addEventListener('toggle', () => { if (!guide.open) writeSavedValue('skiretro_quickstart_seen', '1'); });
+    bindLaunchContinue(); bindLaunchSoundButton();
     revealOverlay();
   }
 
+  function showModeInfoOverlay(mode = selectedGameMode) {
+    if (mode === 'resort') { showResortSelectOverlay(); return; }
+    selectedGameMode = mode === 'slalom' ? 'slalom' : 'free';
+    const slalom = selectedGameMode === 'slalom';
+    setLaunchPresentation('info');
+    overlayTitle.textContent = slalom ? 'Slalom · Race briefing' : 'Free Roam · Mountain briefing';
+    overlayBody.innerHTML = `
+      <h2 class="launch-heading">${slalom ? 'Find the racing line.' : 'Make every turn count.'}</h2>
+      <p class="launch-lead">${slalom ? 'A timed World Cup run. Clean gates beat reckless speed.' : 'An open downhill run with parks, half-pipes and more than a few things in your way.'}</p>
+      <ul class="launch-facts">
+        <li><strong>${slalom ? 'Beat your best time' : 'Go the distance'}</strong>${slalom ? 'A three-second countdown starts the race. Pass every red and blue gate; each miss adds 2 seconds.' : 'Build speed, thread between obstacles and land jumps for XP. Watch out for the Yeti after 1,200 metres.'}</li>
+        <li><strong>Steer, tuck, brake</strong>Use the arrows or enable Tilt in Settings. Hold Tuck for speed, Brake to stop, and Plow to slow down.</li>
+        <li><strong>${slalom ? 'Ready at the gate' : 'Keep your skis moving'}</strong>${slalom ? 'You enter the start gate first. Tap Ready to Race when you want the countdown.' : 'Tap Jump to hop small obstacles. A new run begins skiing immediately.'}</li>
+      </ul>
+      <button type="button" class="launch-primary" id="btnStart">${slalom ? 'GO TO START GATE' : 'START FREE ROAM'}</button>
+      <details class="quick-start"><summary>Keyboard controls</summary><p>← / → steer · ↓ / F tuck · ↑ brake · X plow · Space jump · P pause</p></details>
+      <div class="launch-footer"><button type="button" class="launch-quiet" id="btnBackModes">← Modes</button><button type="button" class="launch-quiet" id="btnLaunchSettings">Settings</button>${launchSoundButton()}</div>`;
+    bindLaunchNavigation('btnStart', 'info', () => {
+      ensureAudio(true); resetGame(true, selectedGameMode);
+    });
+    bindLaunchNavigation('btnBackModes', 'info', showTitleOverlay);
+    bindLaunchNavigation('btnLaunchSettings', 'info', showSettingsOverlay);
+    bindLaunchSoundButton(); revealOverlay();
+    document.getElementById('btnStart').focus({ preventScroll: true });
+  }
+
   function showResortSelectOverlay() {
-    titleScreen = 'resorts';
-    overlayPanel.classList.remove('map-wide');
+    setLaunchPresentation('resorts');
+    selectedGameMode = 'resort';
     if (!RESORT_CONFIGS[selectedResort]) selectedResort = 'val_thorens';
-    const launchLabel = () => {
-      const cfg = RESORT_CONFIGS[selectedResort];
-      return `Ski ${cfg ? cfg.title : 'Val Thorens'} (08:00)`;
-    };
+    const launchLabel = () => `SKI ${(RESORT_CONFIGS[selectedResort]?.title || 'Val Thorens').toUpperCase()}`;
     const passport = loadPassport();
     const totalResorts = Object.keys(RESORT_CONFIGS).length;
     const stampedCount = Object.keys(passport.visitedAreas).filter(k => RESORT_CONFIGS[k]).length;
-    const stampChip = (id, label) => passport.visitedAreas[id]
-      ? `<span style="background:#dcfce7; color:#166534; border:1px solid #86efac; padding:0 3px; font-weight:bold;">✓ ${label}</span>`
-      : `<span style="color:#0369a1;">${label}</span>`;
     const resortCards = [
-      { id: 'val_thorens', title: 'VAL THORENS', meta: 'France • 2300–3002m', net: `${stampChip('val_thorens', 'Val T')} • ${stampChip('orelle', 'Orelle')} • ${stampChip('les_menuires', 'Menuires')}` },
-      { id: 'st_anton', title: 'ST. ANTON', meta: 'Austria • 1304–2811m', net: `${stampChip('st_anton', 'Anton')} • ${stampChip('st_christoph', 'Christoph')} • ${stampChip('lech', 'Lech')}` },
-      { id: 'steamboat_springs', title: 'STEAMBOAT', meta: 'USA • 2103–3221m', net: `${stampChip('steamboat_springs', 'Werner')} • ${stampChip('morningside', 'Morningside')} • ${stampChip('howelsen', 'Howelsen')}` },
-      { id: 'zell_am_see', title: 'ZELL AM SEE', meta: 'Austria • 757–2000m', net: `${stampChip('zell_am_see', 'Schmitten')} • ${stampChip('schuttdorf', 'Schüttdorf')} • ${stampChip('viehhofen', 'Viehhofen')} • ${stampChip('kaprun', 'Kaprun')}` }
+      { id: 'val_thorens', title: 'VAL THORENS', region: 'FRANCE', meta: '2300–3002m', net: 'Val Thorens · Orelle · Les Menuires', accent: '#75c6df' },
+      { id: 'st_anton', title: 'ST. ANTON', region: 'AUSTRIA', meta: '1304–2811m', net: 'St. Anton · St. Christoph · Lech', accent: '#e6b87b' },
+      { id: 'steamboat_springs', title: 'STEAMBOAT', region: 'COLORADO, USA', meta: '2103–3221m', net: 'Mt. Werner · Morningside · Howelsen', accent: '#b2a5e3' },
+      { id: 'zell_am_see', title: 'ZELL AM SEE', region: 'AUSTRIA', meta: '757–2000m', net: 'Schmitten · Schüttdorf · Viehhofen · Kaprun', accent: '#85cca9' }
     ];
-    overlayTitle.textContent = `RESORT SIM — 13-Mountain Ski Network (${stampedCount}/${totalResorts} Visited)`;
+    overlayTitle.textContent = `Resort Select · ${stampedCount}/${totalResorts} areas visited`;
     overlayBody.innerHTML = `
-      <div style="background:#eef4fc; border:1px solid #94a3b8; padding:5px 8px; margin-bottom:7px; font-size:11px; line-height:1.35; text-align:left;">
-        <strong>How Resort Day Works (08:00–17:00):</strong> Earn <strong>XP</strong> skiing &amp; landing jumps. Spend <strong>Coins</strong> on food, drinks &amp; equipment; earn Coins from jobs, battles and day rewards. Explore <strong>13 areas across four resort groups</strong> via their summit passes, ski buses &amp; Kaprun glacier tunnel. Press <strong>G</strong> or click Map for the full trail map.
+      <h2 class="launch-heading">Your day starts here.</h2>
+      <p class="launch-lead">Four resort groups. Thirteen connected areas. A whole day from 08:00 to 17:00.</p>
+      <div class="mode-grid resort-grid">
+        ${resortCards.map(rc => `<button type="button" class="mode-card ${selectedResort === rc.id ? 'selected' : ''}" data-resort="${rc.id}" aria-pressed="${selectedResort === rc.id}" style="--resort-accent:${rc.accent}"><span class="resort-region">${rc.region}${passport.visitedAreas[rc.id] ? ' · VISITED' : ''}</span><span class="mode-card-title">${rc.title}</span><span class="mode-card-desc">${rc.meta}</span><span class="resort-network">${rc.net}</span></button>`).join('')}
       </div>
-      <div class="mode-grid" style="grid-template-columns: repeat(2, 1fr); gap:6px;">
-        ${resortCards.map(rc => `
-        <button type="button" class="mode-card ${selectedResort === rc.id ? 'selected' : ''}" data-resort="${rc.id}" aria-pressed="${selectedResort === rc.id}" style="padding:7px 6px;">
-          <span class="mode-card-title">${passport.visitedAreas[rc.id] ? '✓ ' : ''}${rc.title}</span>
-          <span class="mode-card-desc">${rc.meta}<br>${rc.net}</span>
-        </button>`).join('')}
-      </div>
-      <div style="margin:6px 0 4px; font-size:11px;">
-        <button class="win-btn ${selectedResort === 'kaprun' ? 'selected' : ''}" id="btnSelectKaprunDirect" style="padding:3px 10px; background:${selectedResort === 'kaprun' ? '#e0f2fe' : '#e6e6e6'}; border-color:#0284c7; color:#0f172a;">🏔 Quick Launch: Kaprun Kitzsteinhorn (3029m Glacier + Tunnel)${passport.visitedAreas.kaprun ? ' ✓' : ''}</button>
-      </div>
-      <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
-        <button class="win-btn" id="btnLaunchResort" style="padding: 6px 20px; font-size: 13px;">${launchLabel()}</button>
-        <button type="button" class="win-btn" id="btnResortPassport" style="padding: 6px 12px;">🪪 Passport</button>
-        <button class="win-btn" id="btnBackModes" style="padding: 6px 14px;">Back</button>
-      </div>
-    `;
-    document.getElementById('btnResortPassport')?.addEventListener('click', () => { ensureAudio(true); showPassportOverlay(); });
-    const rCards = overlayBody.querySelectorAll('.mode-card:not(.disabled)');
-    const btnLaunch = document.getElementById('btnLaunchResort');
-    const btnKaprun = document.getElementById('btnSelectKaprunDirect');
-    rCards.forEach(card => {
-      card.addEventListener('click', () => {
-        selectedResort = card.getAttribute('data-resort');
-        rCards.forEach(c => { c.classList.toggle('selected', c === card); c.setAttribute('aria-pressed', String(c === card)); });
-        if (btnKaprun) btnKaprun.style.background = '#e6e6e6';
-        btnLaunch.textContent = launchLabel();
-      });
+      <button type="button" class="launch-secondary resort-kaprun" id="btnSelectKaprunDirect" aria-pressed="${selectedResort === 'kaprun'}">Or start at Kaprun · 3029m glacier</button>
+      <p class="resort-explainer">Earn <strong>XP</strong> as you ski. Spend <strong>Coins</strong> on supplies and gear. Use <strong>Pause</strong> for Map, Jobs, your pack and Settings.</p>
+      <button type="button" class="launch-primary" id="btnLaunchResort">${launchLabel()}</button>
+      <p class="launch-hint">You start stationary. Tap Tuck when you are ready to drop in.</p>
+      <details class="quick-start"><summary>First day on the mountain?</summary><p>Tap the action button near a lift, hut or activity. Pick a destination on Map or track a job to see green guidance on the snow. Food restores energy; shelter keeps you warm. Lifts close at 17:00.</p></details>
+      <div class="launch-footer"><button type="button" class="launch-quiet" id="btnBackModes">← Modes</button><button type="button" class="launch-quiet" id="btnResortPassport">Passport</button><button type="button" class="launch-quiet" id="btnLaunchSettings">Settings</button>${launchSoundButton()}</div>`;
+    const cards = overlayBody.querySelectorAll('.mode-card');
+    const launch = document.getElementById('btnLaunchResort');
+    const kaprun = document.getElementById('btnSelectKaprunDirect');
+    cards.forEach(card => card.addEventListener('click', () => {
+      if (!card.isConnected || state.mode !== 'title' || titleScreen !== 'resorts') return;
+      ensureAudio(true);
+      selectedResort = card.getAttribute('data-resort');
+      cards.forEach(c => { c.classList.toggle('selected', c === card); c.setAttribute('aria-pressed', String(c === card)); });
+      kaprun.setAttribute('aria-pressed', 'false');
+      launch.textContent = launchLabel();
+    }));
+    bindLaunchNavigation('btnSelectKaprunDirect', 'resorts', () => {
+      selectedResort = 'kaprun';
+      cards.forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
+      kaprun.setAttribute('aria-pressed', 'true'); launch.textContent = launchLabel();
     });
-    if (btnKaprun) {
-      btnKaprun.addEventListener('click', () => {
-        selectedResort = 'kaprun';
-        rCards.forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
-        btnKaprun.style.background = '#bae6fd';
-        btnLaunch.textContent = launchLabel();
-      });
-    }
-    btnLaunch.addEventListener('click', () => {
-      ensureAudio();
-      resetGame(true, 'resort');
+    bindLaunchNavigation('btnLaunchResort', 'resorts', () => {
+      ensureAudio(true); resetGame(true, 'resort');
     });
-    document.getElementById('btnBackModes').addEventListener('click', showTitleOverlay);
-    revealOverlay();
+    bindLaunchNavigation('btnBackModes', 'resorts', showTitleOverlay);
+    bindLaunchNavigation('btnResortPassport', 'resorts', showPassportOverlay);
+    bindLaunchNavigation('btnLaunchSettings', 'resorts', showSettingsOverlay);
+    bindLaunchSoundButton(); revealOverlay();
   }
 
   function formatResortClock(mins) {
@@ -6915,7 +7790,7 @@
       restoreOverlayReturn();
       return;
     }
-    if (state.mode !== 'playing' && state.mode !== 'paused' && state.mode !== 'lookout_walk') return;
+    if (state.mode !== 'playing' && state.mode !== 'paused' && state.mode !== 'lookout_walk' && !isResortPauseSubview()) return;
     rememberOverlayReturn();
     state.mode = 'piste_map';
     overlayPanel.classList.add('map-wide');
@@ -6942,7 +7817,7 @@
     ).join('');
 
     const routeBannerText = () => {
-      if (!state.waypoint) return 'Click anywhere on the map or pick a bar / chalet / lookout below to set a Waypoint (routes uphill >30 jumps via best chairlift!).';
+      if (!state.waypoint) return 'Tap the map or choose a destination below. Follow the green dots on the snow; uphill routes guide you to a lift.';
       const rt = computeWaypointRoute(state.waypoint);
       return rt ? `<strong>📍 ${state.waypoint.label}:</strong> ${rt.summary}` : `📍 Waypoint: ${state.waypoint.label}`;
     };
@@ -6968,7 +7843,7 @@
         ${poiList.map((p, i) => `<button type="button" class="map-chip poi" data-kind="poi" data-idx="${i}">${p.icon} ${p.label} ${p.visited ? '✓' : '★'}</button>`).join('')}
       </div>
       <div style="display:flex; gap:8px; justify-content:center; margin-top:6px;">
-        <button type="button" class="win-btn" id="btnCloseFullMap" style="padding: 5px 18px; font-weight:bold;">Back to Slopes (G / Esc)</button>
+        <button type="button" class="win-btn" id="btnCloseFullMap" style="padding: 5px 18px; font-weight:bold;">${isResortPauseSubview() ? 'Back to Pause' : 'Back to Slopes'}</button>
       </div>
     `;
 
@@ -7071,7 +7946,7 @@
       restoreOverlayReturn();
       return;
     }
-    if (!['playing', 'paused', 'title', 'lookout_walk', 'day_end', 'eaten', 'finished'].includes(state.mode)) return;
+    if (!['playing', 'paused', 'title', 'lookout_walk', 'day_end', 'eaten', 'finished'].includes(state.mode) && !isResortPauseSubview()) return;
     rememberOverlayReturn();
     state.mode = 'passport';
     overlayPanel.classList.add('map-wide');
@@ -7954,6 +8829,7 @@
     boxEl?.addEventListener('click', finishTyping);
     document.getElementById('btnMissionContinue')?.addEventListener('click', acceptNow);
     document.getElementById('btnMissionDecline')?.addEventListener('click', declineNow);
+    if (isResortPauseSubview()) finishTyping();
     revealOverlay();
   }
 
@@ -8539,7 +9415,7 @@
       }
       return;
     }
-    if (!['playing', 'paused', 'title', 'lookout_walk', 'piste_map', 'missions'].includes(state.mode)) return;
+    if (!['playing', 'paused', 'title', 'lookout_walk', 'piste_map', 'missions'].includes(state.mode) && !isResortPauseSubview()) return;
     if (state.mode !== 'piste_map' && state.mode !== 'missions') rememberOverlayReturn();
     else state.preMapMode = state.preMapMode || 'playing';
     state.mode = 'missions';
@@ -8554,6 +9430,7 @@
     const zellDoneCount = ZELL_MISSIONS.filter(m => doneMap[m.id]).length;
     const totalDone = vtDoneCount + zellDoneCount;
     const inSelectedCluster = curCluster === viewCluster && state.gameMode === 'resort';
+    const canAcceptJob = inSelectedCluster && (!isResortPauseSubview() || ['playing', 'lookout_walk'].includes(pauseOverlayBase.mode));
     const active = state.gta && state.gta.activeMission;
     const activeStep = currentMissionStep();
 
@@ -8603,7 +9480,7 @@
                   <span style="font-size:9.5px; color:#b45309; font-weight:bold;">${m.timeLimit ? `⏱${m.timeLimit}s • ` : ''}+${m.rewardXp} XP • +${coins} C</span>
                 </div>
                 <div style="font-size:9.5px; color:#334155; margin:2px 0 4px;">${m.brief}</div>
-                <button type="button" class="win-btn btn-accept-job" data-mid="${m.id}" style="padding:2px 8px; font-size:10px; ${!inSelectedCluster ? 'opacity:0.55;' : ''}" ${!inSelectedCluster ? 'disabled' : ''}>${isCur ? '▶ Track Target' : (isDone ? '↻ Replay Job' : '📟 Accept Job')}</button>
+                <button type="button" class="win-btn btn-accept-job" data-mid="${m.id}" style="padding:2px 8px; font-size:10px; ${!canAcceptJob ? 'opacity:0.55;' : ''}" ${!canAcceptJob ? 'disabled' : ''}>${!canAcceptJob && inSelectedCluster ? 'Available on the slopes' : (isCur ? '▶ Track Target' : (isDone ? '↻ Replay Job' : '📟 Accept Job'))}</button>
               </div>`;
             }).join('')}
           </div>
@@ -9409,9 +10286,11 @@
       restoreOverlayReturn();
       return;
     }
-    if (!['playing', 'paused', 'title', 'lookout_walk'].includes(state.mode)) return;
+    if (!['playing', 'paused', 'title', 'lookout_walk'].includes(state.mode) && !isResortPauseSubview()) return;
     rememberOverlayReturn();
     state.mode = 'settings';
+    stopAudioPreview(false);
+    audioTestFeedback = '';
     overlayPanel.classList.remove('map-wide');
     overlayTitle.textContent = '⚙ SETTINGS, CONTROLS & ABOUT';
     const touchModes = [
@@ -9435,6 +10314,10 @@
             <input type="range" id="rngMusicVol" aria-label="Music volume" min="0" max="100" value="${Math.round(musicVolume * 100)}" style="width:110px;">
             <button type="button" class="win-btn" id="btnSetMusicToggle" style="padding:2px 8px;">${musicEnabled ? 'ON' : 'OFF'}</button>
           </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:7px 0 9px;">
+          <button type="button" class="win-btn" id="btnSetTestSound" style="min-height:44px; padding:5px 12px;">Test Sound</button>
+          <span id="setAudioStatus" role="status" aria-live="polite" style="flex:1 1 150px; font-size:11px; line-height:1.4;"></span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <span><strong>📳 Haptic Vibration:</strong></span>
@@ -9477,6 +10360,12 @@
     const btnSnd = document.getElementById('btnSetSoundToggle');
     const btnMus = document.getElementById('btnSetMusicToggle');
     const btnHap = document.getElementById('btnSetHaptics');
+    const btnTestSound = document.getElementById('btnSetTestSound');
+    btnTestSound?.addEventListener('click', event => {
+      if (event.isTrusted === false) return;
+      playSettingsTestSound(btnTestSound);
+    });
+    updateSettingsAudioStatus();
     document.getElementById('btnSetTilt')?.addEventListener('click', toggleTiltSteering);
     document.getElementById('btnSetTiltCentre')?.addEventListener('click', centreTiltSteering);
     document.getElementById('rngTiltSensitivity')?.addEventListener('input', event => setTiltSensitivity(event.target.value));
@@ -9486,20 +10375,19 @@
       sfxVolume = Math.max(0, Math.min(1, Number(rngSfx.value) / 100));
       writeSavedValue('skiretro_sfx_vol', String(sfxVolume));
       if (sfxVolume > 0 && !soundEnabled) {
-        soundEnabled = true;
-        writeSavedValue('skiretro_sound_on', '1');
-        if (btnSound) btnSound.textContent = '🔊';
+        setSoundEnabled(true, false);
         if (btnSnd) btnSnd.textContent = 'ON';
       }
       if (lblSfx) lblSfx.textContent = soundEnabled ? `${Math.round(sfxVolume * 100)}%` : 'Muted';
+      if (sfxVolume > 0) ensureAudio(true);
+      else { stopAllSoundEffects(); stopAudioPreview(); }
+      audioTestFeedback = '';
+      updateSettingsAudioStatus();
     });
     btnSnd?.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      writeSavedValue('skiretro_sound_on', soundEnabled ? '1' : '0');
-      if (btnSound) btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+      setSoundEnabled(!soundEnabled);
       btnSnd.textContent = soundEnabled ? 'ON' : 'OFF';
       if (lblSfx) lblSfx.textContent = soundEnabled ? `${Math.round(sfxVolume * 100)}%` : 'Muted';
-      if (soundEnabled) { ensureAudio(true); SFX.bonus(); } else stopAllBarMusic();
     });
 
     rngMus?.addEventListener('input', () => {
@@ -9561,6 +10449,8 @@
     });
 
     document.getElementById('btnCloseSettings').addEventListener('click', restoreOverlayReturn);
+    overlayPanel.scrollTop = 0;
+    overlayBody.scrollTop = 0;
     revealOverlay();
   }
 
@@ -14487,6 +15377,11 @@
   }
 
   function updateHud() {
+    if (pauseOverlayBase && isGamePaused() && overlayPanel.classList.contains('hidden')) {
+      returnToResortPause();
+      return;
+    }
+    syncResortInterface();
     if (lastInputMode !== state.mode) {
       releaseAllKeys();
       lastInputMode = state.mode;
@@ -14566,10 +15461,12 @@
         bestResortPts = state.styleScore;
         writeSavedValue('skiretro_resort_best', String(bestResortPts));
       }
-      // Elev & Speed live in Mini-Map; Clock lives Top-Middle -> keep Top-Right HUD streamlined!
+      // Compact Resort radar prioritises navigation; keep mission-critical speed readable here.
       if (hudRow1) hudRow1.style.display = 'none';
       if (hudRow2) hudRow2.style.display = 'none';
-      if (hudRow3) hudRow3.style.display = 'none';
+      if (hudRow3) hudRow3.style.display = 'flex';
+      hudRow3Label.textContent = 'Speed:';
+      hudSpeed.textContent = `${(state.speed / PX_PER_METER).toFixed(1)} m/s`;
       if (hudRowBest) hudRowBest.style.display = 'none';
       if (hudRow5) hudRow5.style.display = 'flex';
       hudRow5Label.textContent = 'XP:';
@@ -17504,34 +18401,118 @@
     ctx.restore();
   }
 
+  // Rendering camera only: simulation, controls and world generation retain the
+  // original viewW/viewH. A second, unscaled pass draws the screen-space HUD.
+  let resortCameraState = { run: null, zoom: 1, time: 0 };
+  let lastRenderedWorldView = null;
+  function resortRenderCamera() {
+    const now = performance.now();
+    if (state.gameMode !== 'resort') {
+      resortCameraState = { run: null, zoom: 1, time: now };
+      return { zoom: 1, width: viewW, height: viewH,
+        x: Math.round(state.worldX - viewW / 2), y: Math.round(state.worldY - viewH * 0.32) };
+    }
+    const skiing = state.mode === 'playing';
+    const speedMs = skiing && !state.stopped ? Math.max(0, state.speed / PX_PER_METER) : 0;
+    const speedFraction = Math.max(0, Math.min(1, (speedMs - 5) / 23));
+    const easedSpeed = speedFraction * speedFraction * (3 - 2 * speedFraction);
+    const target = reducedMotion ? 1 : (skiing ? 1.14 - easedSpeed * 0.24 : 1);
+    if (resortCameraState.run !== state) {
+      resortCameraState = { run: state, zoom: target, time: now };
+    } else {
+      const dt = Math.max(0, Math.min(0.05, (now - resortCameraState.time) / 1000));
+      // Time-based easing behaves equally on 60 Hz and 120 Hz phone screens.
+      if (state.mode !== 'paused' && !isGamePaused()) resortCameraState.zoom += (target - resortCameraState.zoom) * (1 - Math.exp(-dt * 3.5));
+      resortCameraState.time = now;
+    }
+    const zoom = resortCameraState.zoom;
+    const width = viewW / zoom, height = viewH / zoom;
+    return { zoom, width, height,
+      x: state.worldX - width / 2, y: state.worldY - height * 0.32 };
+  }
+
+  function projectResortWorldPoint(x, y, camera) {
+    return { x: (x - camera.x) * camera.zoom, y: (y - camera.y) * camera.zoom };
+  }
+
+  function canvasPointToWorld(x, y) {
+    // Input must invert the frame the player actually saw. Advancing the zoom
+    // again at tap time would move small targets between display and hit test.
+    const drawn = lastRenderedWorldView;
+    const camera = drawn && drawn.state === state && drawn.viewW === viewW && drawn.viewH === viewH
+      ? drawn.camera : resortRenderCamera();
+    return { x: camera.x + x / camera.zoom, y: camera.y + y / camera.zoom };
+  }
+
+  function resortGuidanceLeg() {
+    if (state.gameMode !== 'resort' || !state.waypoint) return null;
+    const route = waypointRouteForFrame();
+    if (!route || !route.steps || route.steps.length < 2) return null;
+    const a = route.steps[0], b = route.steps[1];
+    if (![a.x, a.y, b.x, b.y].every(Number.isFinite)) return null;
+    // Only the first ski leg is a snow guide. Subsequent transport links stay
+    // on the full map; the guide must never suggest skiing up a lift cable.
+    if (b.kind === 'lift' || b.y < a.y - 390) return null;
+    return { from: a, to: b, kind: b.kind === 'tunnel' ? 'tunnel' :
+      (route.targetLift && Math.hypot(b.x - route.targetLift.xBot, b.y - route.targetLift.yEnd) < 1 ? 'lift' : 'goal') };
+  }
+
+  function drawResortSnowGuidance(camera) {
+    if (!['playing', 'paused', 'driving_basher', 'lookout_walk'].includes(state.mode)) return;
+    const leg = resortGuidanceLeg();
+    if (!leg) return;
+    const dx = leg.to.x - leg.from.x, dy = leg.to.y - leg.from.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 10) return;
+    // A directional guide, not obstacle avoidance. Bound work to the visible
+    // first leg, with fixed screen spacing so dots stay legible at every zoom.
+    const length = Math.min(distance, Math.hypot(camera.width, camera.height));
+    const gap = 9 / camera.zoom;
+    ctx.save();
+    ctx.fillStyle = 'rgba(34, 155, 89, 0.36)';
+    for (let d = 15 / camera.zoom, n = 0; d < length && n < 100; d += gap, n++) {
+      const x = leg.from.x + dx * d / distance - camera.x;
+      const y = leg.from.y + dy * d / distance - camera.y;
+      if (x < -2 || x > camera.width + 2 || y < -2 || y > camera.height + 2) continue;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.35 / camera.zoom, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function render() {
     renderRouteCache = null;
     // Classic bright snowfield
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, viewW, viewH);
 
-    const camX = Math.round(state.worldX - viewW / 2);
-    const camY = Math.round(state.worldY - viewH * 0.32);
+    const camera = resortRenderCamera();
+    lastRenderedWorldView = { state, viewW, viewH, camera };
+    const sceneW = camera.width, sceneH = camera.height;
+    const camX = camera.x, camY = camera.y;
     const hdLabels = []; // Crisp HD vector labels drawn onto hdTextCanvas
+    ctx.save();
+    ctx.scale(camera.zoom, camera.zoom);
 
     // Mode-aware sculpted piste shading + subtle groomed corduroy lines
     if (state.gameMode === 'free') {
       ctx.fillStyle = '#f5faff';
-      for (let sy = 0; sy < viewH; sy += 16) {
+      for (let sy = 0; sy < sceneH; sy += 16) {
         const wy = camY + sy;
         const cx = pisteCenterX(wy) - camX;
         const hw = pisteHalfWidth(wy);
         ctx.fillRect(Math.round(cx - hw), sy, Math.round(hw * 2), 16);
       }
       ctx.fillStyle = '#ebf3fb';
-      for (let sy = 0; sy < viewH; sy += 16) {
+      for (let sy = 0; sy < sceneH; sy += 16) {
         const wy = camY + sy;
         const cx = pisteCenterX(wy) - camX;
         ctx.fillRect(Math.round(cx - 28), sy, 2, 16);
         ctx.fillRect(Math.round(cx + 26), sy, 2, 16);
       }
     } else if (state.gameMode === 'resort') {
-      for (let sy = 0; sy < viewH; sy += 16) {
+      for (let sy = 0; sy < sceneH; sy += 16) {
         const wy = camY + sy;
         const runs = resortCorridorsAtY(wy);
         for (let r = 0; r < runs.length; r++) {
@@ -17549,7 +18530,7 @@
         if (!tr.isRouteConnector || !tr.pts || tr.pts.length < 2) continue;
         const pStart = tr.pts[0];
         const pEnd = tr.pts[tr.pts.length - 1];
-        if (Math.max(pStart[1], pEnd[1]) < camY - 60 || Math.min(pStart[1], pEnd[1]) > camY + viewH + 60) continue;
+        if (Math.max(pStart[1], pEnd[1]) < camY - 60 || Math.min(pStart[1], pEnd[1]) > camY + sceneH + 60) continue;
         const dir = tr.arrowDir === 'left' ? -1 : 1;
         // Clean frosted ice-blue traverse track guide band + subtle upper edge rail
         ctx.strokeStyle = 'rgba(14, 165, 233, 0.14)';
@@ -17585,7 +18566,7 @@
             const frac = s / steps;
             const cx = Math.round(ax + (bx - ax) * frac - camX);
             const cy = Math.round(ay + (by - ay) * frac - camY);
-            if (cx < -20 || cx > viewW + 20 || cy < -20 || cy > viewH + 20) continue;
+            if (cx < -20 || cx > sceneW + 20 || cy < -20 || cy > sceneH + 20) continue;
             ctx.strokeStyle = 'rgba(2, 132, 199, 0.72)';
             ctx.lineWidth = 1.6;
             ctx.beginPath();
@@ -17622,7 +18603,7 @@
         const vd = state.venueDecks[i];
         const vx = Math.round(vd.x - camX);
         const vy = Math.round(vd.y - camY);
-        if (vy < -vd.h - 24 || vy > viewH + vd.h + 24 || vx < -vd.w - 24 || vx > viewW + vd.w + 24) continue;
+        if (vy < -vd.h - 24 || vy > sceneH + vd.h + 24 || vx < -vd.w - 24 || vx > sceneW + vd.w + 24) continue;
         const x0 = vx - Math.floor(vd.w / 2);
         const y0 = vy - Math.floor(vd.h / 2);
         const th = DECK_THEMES[vd.style] || DECK_THEMES.wood;
@@ -17798,7 +18779,7 @@
         const bz = state.boardZones[i];
         const bx = Math.round(bz.x - camX);
         const by = Math.round(bz.y - camY);
-        if (by < -bz.h - 24 || by > viewH + bz.h + 24 || bx < -bz.w - 24 || bx > viewW + bz.w + 24) continue;
+        if (by < -bz.h - 24 || by > sceneH + bz.h + 24 || bx < -bz.w - 24 || bx > sceneW + bz.w + 24) continue;
         const x0 = bx - Math.floor(bz.w / 2);
         const y0 = by - Math.floor(bz.h / 2);
         const isRecLift = Boolean(recommendedLiftWorld && bz.lift === recommendedLiftWorld);
@@ -17839,7 +18820,7 @@
         const tz = state.travelZones[i];
         const tx = Math.round(tz.x - camX);
         const ty = Math.round(tz.y - camY);
-        if (ty < -tz.h - 45 || ty > viewH + tz.h + 45 || tx < -tz.w - 45 || tx > viewW + tz.w + 45) continue;
+        if (ty < -tz.h - 45 || ty > sceneH + tz.h + 45 || tx < -tz.w - 45 || tx > sceneW + tz.w + 45) continue;
         const x0 = tx - Math.floor(tz.w / 2);
         const y0 = ty - Math.floor(tz.h / 2);
         const isBus = tz.kind === 'bus';
@@ -17884,7 +18865,7 @@
         const lk = state.lookouts[i];
         const lx = Math.round(lk.x - camX);
         const ly = Math.round(lk.y - camY);
-        if (ly < -80 || ly > viewH + 80 || lx < -120 || lx > viewW + 120) continue;
+        if (ly < -80 || ly > sceneH + 80 || lx < -120 || lx > sceneW + 120) continue;
         const x0 = lx - Math.round(lk.w * 0.5);
         const y0 = ly - Math.round(lk.h * 0.5);
         // Cantilevered steel girders jutting north over cliff abyss
@@ -17943,7 +18924,7 @@
           const mt = mouths[m];
           const tx = Math.round(mt.x - camX);
           const ty = Math.round(mt.y - camY);
-          if (ty < -80 || ty > viewH + 80 || tx < -120 || tx > viewW + 120) continue;
+          if (ty < -80 || ty > sceneH + 80 || tx < -120 || tx > sceneW + 120) continue;
           // Crushed-stone tunnel forecourt apron
           ctx.fillStyle = 'rgba(100, 116, 139, 0.28)';
           ctx.fillRect(tx - 24, ty + 2, 48, 16);
@@ -17986,7 +18967,7 @@
         const rs = state.rusticSigns[i];
         const sx = Math.round(rs.x - camX);
         const sy = Math.round(rs.y - camY);
-        if (sy < -70 || sy > viewH + 70 || sx < -90 || sx > viewW + 90) continue;
+        if (sy < -70 || sy > sceneH + 70 || sx < -90 || sx > sceneW + 90) continue;
         // Sturdy weathered oak pole + snow shadow
         ctx.fillStyle = 'rgba(110, 145, 185, 0.34)';
         ctx.fillRect(sx - 6, sy + 1, 12, 3);
@@ -18006,7 +18987,7 @@
 
     if (state.gameMode === 'resort') {
       // Val Thorens 2300m Village Streets, Snowbanks & Promenade (behind the bottom ski fence!)
-      if (camY + viewH > RESORT_BOTTOM_FENCE_Y && camY < RESORT_BOTTOM_FENCE_Y + 260) {
+      if (camY + sceneH > RESORT_BOTTOM_FENCE_Y && camY < RESORT_BOTTOM_FENCE_Y + 260) {
         // Snow-dusted cobblestone pedestrian promenade
         const promY = Math.round(14578 - camY);
         ctx.fillStyle = '#dde5ee';
@@ -18057,9 +19038,9 @@
       const rFence = rCfgDraw.rightFence || RESORT_RIGHT_FENCE;
       const ridgeMinY = Math.min(...topRidge.map(p => p[1]));
       const ridgeMaxY = Math.max(...topRidge.map(p => p[1]));
-      if (camY < ridgeMaxY + 120 && camY + viewH > ridgeMinY - 320) {
+      if (camY < ridgeMaxY + 120 && camY + sceneH > ridgeMinY - 320) {
         const leftSkyX = -40;
-        const rightSkyX = viewW + 40;
+        const rightSkyX = sceneW + 40;
         const crestYAtScreenX = (sx) => {
           const wx = camX + sx;
           if (wx < topRidge[0][0]) {
@@ -18092,7 +19073,7 @@
         ctx.fillStyle = 'rgba(241, 247, 255, 0.62)';
         ctx.beginPath();
         ctx.moveTo(leftSkyX, crestYAtScreenX(leftSkyX) + 4);
-        for (let wx = Math.floor((camX - 40) / 115) * 115; wx <= camX + viewW + 150; wx += 115) {
+        for (let wx = Math.floor((camX - 40) / 115) * 115; wx <= camX + sceneW + 150; wx += 115) {
           const sx = Math.round(wx - camX);
           const baseSY = crestYAtScreenX(sx);
           const pkH = 38 + (Math.abs(wx * 17) % 34);
@@ -18125,8 +19106,8 @@
             const sxA = Math.round(xA - camX), syA = Math.round(yA - camY);
             const sxB = Math.round(xB - camX), syB = Math.round(yB - camY);
             const sxM = Math.round(mx - camX), syM = Math.round(my - camY);
-            if (Math.max(sxA, sxB, sxM) < -30 || Math.min(sxA, sxB, sxM) > viewW + 30) continue;
-            if (Math.max(syA, syB, syM) < -30 || Math.min(syA, syB, syM) > viewH + 30) continue;
+            if (Math.max(sxA, sxB, sxM) < -30 || Math.min(sxA, sxB, sxM) > sceneW + 30) continue;
+            if (Math.max(syA, syB, syM) < -30 || Math.min(syA, syB, syM) > sceneH + 30) continue;
 
             // Shaded west slate granite facet
             ctx.fillStyle = '#475569';
@@ -18170,8 +19151,8 @@
 
       // Outer Boundary Barriers: Natural Cliff Hazard Posts + Rope on Top Ridges; B-Net on Flanks/Base (Carved ONLY at Passes!)
       const drawFenceSegmentRaw = (x1, y1, x2, y2, isCliffRidge = false) => {
-        if (Math.max(y1, y2) < camY - 40 || Math.min(y1, y2) > camY + viewH + 40) return;
-        if (Math.max(x1, x2) < camX - 40 || Math.min(x1, x2) > camX + viewW + 40) return;
+        if (Math.max(y1, y2) < camY - 40 || Math.min(y1, y2) > camY + sceneH + 40) return;
+        if (Math.max(x1, x2) < camX - 40 || Math.min(x1, x2) > camX + sceneW + 40) return;
         const dist = Math.hypot(x2 - x1, y2 - y1);
         if (dist < 4) return;
         const steps = Math.max(2, Math.round(dist / (isCliffRidge ? 22 : 16)));
@@ -18203,7 +19184,7 @@
             const t = s / steps;
             const px = Math.round(x1 + (x2 - x1) * t - camX);
             const py = Math.round(y1 + (y2 - y1) * t - camY);
-            if (px < -15 || px > viewW + 15 || py < -15 || py > viewH + 15) continue;
+            if (px < -15 || px > sceneW + 15 || py < -15 || py > sceneH + 15) continue;
             ctx.fillStyle = '#451a03';
             ctx.fillRect(px - 1, py - 10, 3, 11);
             ctx.fillStyle = (s % 2 === 0) ? '#ef4444' : '#f8fafc';
@@ -18244,7 +19225,7 @@
           const t = s / steps;
           const px = Math.round(x1 + (x2 - x1) * t - camX);
           const py = Math.round(y1 + (y2 - y1) * t - camY);
-          if (px < -15 || px > viewW + 15 || py < -15 || py > viewH + 15) continue;
+          if (px < -15 || px > sceneW + 15 || py < -15 || py > sceneH + 15) continue;
           ctx.fillStyle = '#3d220e';
           ctx.fillRect(px - 1, py - 11, 2, 12);
           ctx.fillStyle = '#ffdd00';
@@ -18267,7 +19248,7 @@
         if (tB < 0.98) drawFenceSegmentRaw(gx2, gy2, x2, y2, isCliffRidge);
         for (const [gpX, gpY] of [[gx1, gy1], [gx2, gy2]]) {
           const sx = Math.round(gpX - camX), sy = Math.round(gpY - camY);
-          if (sx >= -12 && sx <= viewW + 12 && sy >= -12 && sy <= viewH + 12) {
+          if (sx >= -12 && sx <= sceneW + 12 && sy >= -12 && sy <= sceneH + 12) {
             ctx.fillStyle = '#5c3518';
             ctx.fillRect(sx - 2, sy - 16, 4, 16);
             ctx.fillStyle = '#0ea5e9';
@@ -18294,8 +19275,8 @@
       ctx.fillStyle = '#f3f8fe';
       for (let i = 0; i < state.sideTrails.length; i++) {
         const st = state.sideTrails[i];
-        if (st.yEnd < camY - 20 || st.yStart > camY + viewH + 20) continue;
-        for (let sy = 0; sy < viewH; sy += 16) {
+        if (st.yEnd < camY - 20 || st.yStart > camY + sceneH + 20) continue;
+        for (let sy = 0; sy < sceneH; sy += 16) {
           const wy = camY + sy;
           if (wy < st.yStart || wy > st.yEnd) continue;
           const tcx = slalomCenterX(wy) + st.offsetX - camX;
@@ -18305,7 +19286,7 @@
 
       // Slalom Race Corridor + iconic World Cup Blue Dye Guide Lines & cross-bars
       ctx.fillStyle = '#f2f8ff';
-      for (let sy = 0; sy < viewH; sy += 12) {
+      for (let sy = 0; sy < sceneH; sy += 12) {
         const wy = camY + sy;
         const cx = slalomCenterX(wy) - camX;
         const hw = wy >= state.slalomFinishY ? 118 : SLALOM_HALF_W;
@@ -18347,14 +19328,14 @@
       ctx.lineWidth = 2;
       ctx.beginPath();
       let startedBlue = false;
-      for (let sy = 0; sy <= viewH; sy += 8) {
+      for (let sy = 0; sy <= sceneH; sy += 8) {
         const wy = camY + sy;
         if (wy < 95 || wy > state.slalomFinishY) continue;
         const lx = Math.round(raceLineX(wy) - blueRibbonHW - camX);
         if (!startedBlue) { ctx.moveTo(lx, sy); startedBlue = true; } else { ctx.lineTo(lx, sy); }
       }
       startedBlue = false;
-      for (let sy = 0; sy <= viewH; sy += 8) {
+      for (let sy = 0; sy <= sceneH; sy += 8) {
         const wy = camY + sy;
         if (wy < 95 || wy > state.slalomFinishY) continue;
         const rx = Math.round(raceLineX(wy) + blueRibbonHW - camX);
@@ -18365,7 +19346,7 @@
       // Faint horizontal blue cross-bars every 54px + extra depth-cue bars approaching dips/rollers
       ctx.fillStyle = 'rgba(42, 162, 238, 0.17)';
       const firstBlueBar = Math.max(108, Math.floor(camY / 54) * 54);
-      for (let wy = firstBlueBar; wy <= camY + viewH + 54; wy += 54) {
+      for (let wy = firstBlueBar; wy <= camY + sceneH + 54; wy += 54) {
         if (wy > state.slalomFinishY) break;
         const sy = Math.round(wy - camY);
         const rx = Math.round(raceLineX(wy) - camX);
@@ -18375,14 +19356,14 @@
       for (let i = 0; i < state.dips.length; i++) {
         const d = state.dips[i];
         const sy = Math.round(d.y - camY);
-        if (sy < -20 || sy > viewH + 30) continue;
+        if (sy < -20 || sy > sceneH + 30) continue;
         const rx = Math.round(raceLineX(d.y) - camX);
         ctx.fillRect(rx - blueRibbonHW, sy - 14, blueRibbonHW * 2, 2);
         ctx.fillRect(rx - blueRibbonHW, sy - 6, blueRibbonHW * 2, 2);
       }
 
       // Safety netting (B-Net) along left & right edges down to the Finish Line
-      for (let sy = 0; sy < viewH; sy += 12) {
+      for (let sy = 0; sy < sceneH; sy += 12) {
         const wy = camY + sy;
         if (wy < 60 || wy > state.slalomFinishY) continue;
         const cx = slalomCenterX(wy) - camX;
@@ -18403,7 +19384,7 @@
       const finTopY = Math.round(state.slalomFinishY - camY);
       const finBotY = Math.round(state.slalomFinishY + 178 - camY);
       const finHW = 118;
-      if (finBotY > -20 && finTopY < viewH + 40) {
+      if (finBotY > -20 && finTopY < sceneH + 40) {
         // Left & right arena barriers
         for (let y = finTopY; y <= finBotY; y += 10) {
           const isRed = Math.floor((y - finTopY) / 10) % 2 === 0;
@@ -18428,7 +19409,7 @@
 
       // World Cup Start Gate House + Start Wand (closed during ready/countdown, open on GO!)
       const stY = Math.round(92 - camY);
-      if (stY > -40 && stY < viewH + 40) {
+      if (stY > -40 && stY < sceneH + 40) {
         const stX = Math.round(slalomCenterX(92) - camX);
         ctx.fillStyle = 'rgba(130,165,195,0.35)';
         ctx.fillRect(stX - 18, stY + 2, 36, 4);
@@ -18444,7 +19425,7 @@
       }
 
       // World Cup Overhead FINISH Gantry Arch (crisp HD banner text)
-      if (finTopY > -30 && finTopY < viewH + 30) {
+      if (finTopY > -30 && finTopY < sceneH + 30) {
         ctx.fillStyle = '#222222';
         ctx.fillRect(finCx - 72, finTopY - 22, 4, 24);
         ctx.fillRect(finCx + 68, finTopY - 22, 4, 24);
@@ -18466,8 +19447,8 @@
     const grid = 48;
     const startGx = Math.floor(camX / grid) * grid;
     const startGy = Math.floor(camY / grid) * grid;
-    for (let gy = startGy; gy < camY + viewH + grid; gy += grid) {
-      for (let gx = startGx; gx < camX + viewW + grid; gx += grid) {
+    for (let gy = startGy; gy < camY + sceneH + grid; gy += grid) {
+      for (let gx = startGx; gx < camX + sceneW + grid; gx += grid) {
         const h = Math.abs(Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453);
         const fx = gx + Math.floor((h % 1) * grid);
         const fy = gy + Math.floor(((h * 7) % 1) * grid);
@@ -18480,7 +19461,7 @@
       const pz = state.powderZones[i];
       const sx = Math.round(pz.x - camX);
       const sy = Math.round(pz.y - camY);
-      if (sx < -pz.rx - 20 || sx > viewW + pz.rx + 20 || sy < -pz.ry - 20 || sy > viewH + pz.ry + 20) continue;
+      if (sx < -pz.rx - 20 || sx > sceneW + pz.rx + 20 || sy < -pz.ry - 20 || sy > sceneH + pz.ry + 20) continue;
       ctx.fillStyle = '#dff0ff';
       ctx.beginPath();
       ctx.ellipse(sx, sy, pz.rx, pz.ry, 0, 0, Math.PI * 2);
@@ -18507,7 +19488,7 @@
       const d = state.dips[i];
       const sx = Math.round(d.x - camX);
       const sy = Math.round(d.y - camY);
-      if (sy < -20 || sy > viewH + 20 || sx < -d.halfW - 20 || sx > viewW + d.halfW + 20) continue;
+      if (sy < -20 || sy > sceneH + 20 || sx < -d.halfW - 20 || sx > sceneW + d.halfW + 20) continue;
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(sx - d.halfW, sy - 3, d.halfW * 2, 3);
       ctx.fillStyle = '#c9ddef';
@@ -18524,7 +19505,7 @@
     // Distance markers every 200m on left margin (classic mini wooden trail post + HD label!)
     ctx.fillStyle = '#78350f';
     const firstMark = Math.max(200, Math.floor((camY / PX_PER_METER) / 200) * 200);
-    for (let m = firstMark; m <= (camY + viewH) / PX_PER_METER + 200; m += 200) {
+    for (let m = firstMark; m <= (camY + sceneH) / PX_PER_METER + 200; m += 200) {
       const sy = Math.round(m * PX_PER_METER - camY);
       ctx.fillRect(6, sy - 1, 10, 2);
       hdLabels.push({ kind: 'pill', sx: 27, sy, text: `${m}m`, bg: '#78350f', border: '#d97706', color: '#fef3c7' });
@@ -18536,7 +19517,7 @@
       const sx = Math.round(p.x - camX);
       const sy1 = Math.round(p.yStart - camY);
       const sy2 = Math.round(p.yEnd - camY);
-      if (sy2 < -24 || sy1 > viewH + 24 || sx < -p.halfW - 36 || sx > viewW + p.halfW + 36) continue;
+      if (sy2 < -24 || sy1 > sceneH + 24 || sx < -p.halfW - 36 || sx > sceneW + p.halfW + 36) continue;
       const h = sy2 - sy1;
       const hw = p.halfW;
       // Elevated outer snow decks flanking the half-pipe
@@ -18560,7 +19541,7 @@
       // Curved 3D U-profile depth ribs & painted wall height stripes every 28px
       ctx.strokeStyle = 'rgba(79, 124, 168, 0.28)';
       for (let ry = sy1 + 14; ry < sy2 - 10; ry += 28) {
-        if (ry < -12 || ry > viewH + 12) continue;
+        if (ry < -12 || ry > sceneH + 12) continue;
         ctx.beginPath();
         ctx.moveTo(sx - hw, ry - 5);
         ctx.quadraticCurveTo(sx, ry + 7, sx + hw, ry - 5);
@@ -18597,7 +19578,7 @@
       const sx = Math.round(sp.x - camX);
       const sy1 = Math.round(sp.yStart - camY);
       const sy2 = Math.round(sp.yEnd - camY);
-      if (sy2 < -20 || sy1 > viewH + 20 || sx < -sp.halfW - 30 || sx > viewW + sp.halfW + 30) continue;
+      if (sy2 < -20 || sy1 > sceneH + 20 || sx < -sp.halfW - 30 || sx > sceneW + sp.halfW + 30) continue;
       const h = sy2 - sy1;
       ctx.fillStyle = '#eef5fc';
       ctx.fillRect(sx - sp.halfW, sy1, sp.halfW * 2, h);
@@ -18677,6 +19658,8 @@
     }
     ctx.lineWidth = 1;
 
+    drawResortSnowGuidance(camera);
+
     // Sort drawables by Y for clean 2.5D overlap
     const drawList = [];
 
@@ -18684,7 +19667,7 @@
       const o = state.obstacles[i];
       const sx = Math.round(o.x - camX);
       const sy = Math.round(o.y - camY);
-      if (sx < -60 || sx > viewW + 60 || sy < -40 || sy > viewH + 40) continue;
+      if (sx < -60 || sx > sceneW + 60 || sy < -40 || sy > sceneH + 40) continue;
       drawList.push({ y: o.y, kind: 'obs', o, sx, sy });
     }
 
@@ -18694,7 +19677,7 @@
       // Park boundary flags
       for (let fy = sp.yStart; fy <= sp.yEnd; fy += 65) {
         const sy = Math.round(fy - camY);
-        if (sy < -20 || sy > viewH + 20) continue;
+        if (sy < -20 || sy > sceneH + 20) continue;
         drawList.push({ y: fy, kind: 'parkFlag', sx: sx - sp.halfW, sy });
         drawList.push({ y: fy, kind: 'parkFlag', sx: sx + sp.halfW, sy });
       }
@@ -18702,7 +19685,7 @@
         const feat = sp.features[f];
         const fsx = Math.round(feat.x - camX);
         const fsy = Math.round(feat.y - camY);
-        if (fsx < -40 || fsx > viewW + 40 || fsy < -40 || fsy > viewH + 40) continue;
+        if (fsx < -40 || fsx > sceneW + 40 || fsy < -40 || fsy > sceneH + 40) continue;
         drawList.push({ y: feat.y, kind: 'parkFeat', feat, sx: fsx, sy: fsy });
       }
     }
@@ -18711,7 +19694,7 @@
       const b = state.buildings[i];
       const sx = Math.round(b.x - camX);
       const sy = Math.round(b.y - camY);
-      if (sx < -80 || sx > viewW + 80 || sy < -60 || sy > viewH + 60) continue;
+      if (sx < -80 || sx > sceneW + 80 || sy < -60 || sy > sceneH + 60) continue;
       drawList.push({ y: b.y, kind: 'building', b, sx, sy });
     }
 
@@ -18720,12 +19703,12 @@
       // Top & bottom station huts
       const topSx = Math.round(lift.xTop - camX);
       const topSy = Math.round(lift.yStart - camY);
-      if (topSx > -70 && topSx < viewW + 70 && topSy > -40 && topSy < viewH + 40) {
+      if (topSx > -70 && topSx < sceneW + 70 && topSy > -40 && topSy < sceneH + 40) {
         drawList.push({ y: lift.yStart, kind: 'stationTop', lift, sx: topSx, sy: topSy });
       }
       const botSx = Math.round(lift.xBot - camX);
       const botSy = Math.round(lift.yEnd - camY);
-      if (botSx > -70 && botSx < viewW + 70 && botSy > -50 && botSy < viewH + 60) {
+      if (botSx > -70 && botSx < sceneW + 70 && botSy > -50 && botSy < sceneH + 60) {
         drawList.push({ y: lift.yEnd, kind: 'stationBot', lift, sx: botSx, sy: botSy });
       }
       // Queued skiers in corral
@@ -18734,7 +19717,7 @@
           const qp = lift.queue[q];
           const qsx = Math.round(lift.xBot + qp.dx - camX);
           const qsy = Math.round(lift.yEnd + qp.dy - camY);
-          if (qsx > -30 && qsx < viewW + 30 && qsy > -30 && qsy < viewH + 30) {
+          if (qsx > -30 && qsx < sceneW + 30 && qsy > -30 && qsy < sceneH + 30) {
             drawList.push({ y: lift.yEnd + qp.dy, kind: 'queuePerson', spr: qp.spr, sx: qsx, sy: qsy });
           }
         }
@@ -18744,7 +19727,7 @@
         const tw = lift.towers[t];
         const tsx = Math.round(tw.x - camX);
         const tsy = Math.round(tw.y - camY);
-        if (tsx < -50 || tsx > viewW + 50 || tsy < -40 || tsy > viewH + 40) continue;
+        if (tsx < -50 || tsx > sceneW + 50 || tsy < -40 || tsy > sceneH + 40) continue;
         drawList.push({ y: tw.y, kind: 'tower', liftKind: lift.kind, liftStyle: lift.style, sx: tsx, sy: tsy });
       }
       // Button lift uphill surface riders
@@ -18754,7 +19737,7 @@
           const r = lift.btnRiders[rIdx];
           const rsx = Math.round(liftXAtY(lift, r.y) - 6 - camX);
           const rsy = Math.round(r.y - camY);
-          if (rsx < -30 || rsx > viewW + 30 || rsy < -30 || rsy > viewH + 30) continue;
+          if (rsx < -30 || rsx > sceneW + 30 || rsy < -30 || rsy > sceneH + 30) continue;
           drawList.push({ y: r.y, kind: 'btnRider', knockedOff: r.knockedOff, sx: rsx, sy: rsy });
         }
       }
@@ -18764,7 +19747,7 @@
       const n = state.npcs[i];
       const sx = Math.round(n.x - camX);
       const sy = Math.round(n.y - camY);
-      if (sx < -40 || sx > viewW + 40 || sy < -30 || sy > viewH + 30) continue;
+      if (sx < -40 || sx > sceneW + 40 || sy < -30 || sy > sceneH + 30) continue;
       drawList.push({ y: n.y, kind: 'npc', n, sx, sy });
     }
 
@@ -18772,7 +19755,7 @@
       const sp = state.spectators[i];
       const sx = Math.round(sp.x - camX);
       const sy = Math.round(sp.y - camY);
-      if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+      if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
       drawList.push({ y: sp.y, kind: 'spectator', sp, sx, sy });
     }
 
@@ -18818,7 +19801,7 @@
       const pb = state.pistebashers[i];
       const sx = Math.round(pb.x - camX);
       const sy = Math.round(pb.y - camY);
-      if (sx < -40 || sx > viewW + 40 || sy < -40 || sy > viewH + 40) continue;
+      if (sx < -40 || sx > sceneW + 40 || sy < -40 || sy > sceneH + 40) continue;
       drawList.push({ y: pb.y, kind: 'pistebasher', pb, sx, sy });
     }
 
@@ -18826,28 +19809,28 @@
       const tt = state.terraceTables[i];
       const sx = Math.round(tt.x - camX);
       const sy = Math.round(tt.y - camY);
-      if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+      if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
       drawList.push({ y: tt.y, kind: 'terraceTable', sx, sy });
     }
     for (let i = 0; i < state.djBooths.length; i++) {
       const dj = state.djBooths[i];
       const sx = Math.round(dj.x - camX);
       const sy = Math.round(dj.y - camY);
-      if (sx < -40 || sx > viewW + 40 || sy < -40 || sy > viewH + 40) continue;
+      if (sx < -40 || sx > sceneW + 40 || sy < -40 || sy > sceneH + 40) continue;
       drawList.push({ y: dj.y, kind: 'djBooth', dj, sx, sy });
     }
     for (let i = 0; i < state.skiRacks.length; i++) {
       const sr = state.skiRacks[i];
       const sx = Math.round(sr.x - camX);
       const sy = Math.round(sr.y - camY);
-      if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+      if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
       drawList.push({ y: sr.y, kind: 'skiRack', sx, sy });
     }
     for (let i = 0; i < state.venueProps.length; i++) {
       const vp = state.venueProps[i];
       const sx = Math.round(vp.x - camX);
       const sy = Math.round(vp.y - camY);
-      if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+      if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
       drawList.push({ y: vp.y, kind: 'venueProp', vp, sx, sy });
     }
 
@@ -18856,70 +19839,70 @@
         const ts = state.trailSigns[i];
         const sx = Math.round(ts.x - camX);
         const sy = Math.round(ts.y - camY);
-        if (sx < -80 || sx > viewW + 80 || sy < -30 || sy > viewH + 30) continue;
+        if (sx < -80 || sx > sceneW + 80 || sy < -30 || sy > sceneH + 30) continue;
         drawList.push({ y: ts.y, kind: 'trailSign', ts, sx, sy });
       }
       for (let i = 0; i < state.pisteMarkers.length; i++) {
         const pm = state.pisteMarkers[i];
         const sx = Math.round(pm.x - camX);
         const sy = Math.round(pm.y - camY);
-        if (sx < -20 || sx > viewW + 20 || sy < -20 || sy > viewH + 20) continue;
+        if (sx < -20 || sx > sceneW + 20 || sy < -20 || sy > sceneH + 20) continue;
         drawList.push({ y: pm.y, kind: 'pisteMarker', pm, sx, sy });
       }
       for (let i = 0; i < state.rescueSleds.length; i++) {
         const rs = state.rescueSleds[i];
         const sx = Math.round(rs.x - camX);
         const sy = Math.round(rs.y - camY);
-        if (sx < -40 || sx > viewW + 40 || sy < -40 || sy > viewH + 40) continue;
+        if (sx < -40 || sx > sceneW + 40 || sy < -40 || sy > sceneH + 40) continue;
         drawList.push({ y: rs.y, kind: 'rescueSled', rs, sx, sy });
       }
       for (let i = 0; i < state.langlaufers.length; i++) {
         const ll = state.langlaufers[i];
         const sx = Math.round(ll.x - camX);
         const sy = Math.round(ll.y - camY);
-        if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+        if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
         drawList.push({ y: ll.y, kind: 'langlaufer', ll, sx, sy });
       }
       for (let i = 0; i < state.snowmen.length; i++) {
         const sm = state.snowmen[i];
         const sx = Math.round(sm.x - camX);
         const sy = Math.round(sm.y - camY);
-        if (sx < -40 || sx > viewW + 40 || sy < -45 || sy > viewH + 45) continue;
+        if (sx < -40 || sx > sceneW + 40 || sy < -45 || sy > sceneH + 45) continue;
         drawList.push({ y: sm.y, kind: 'snowman', sx, sy });
       }
       for (let i = 0; i < state.snowballFighters.length; i++) {
         const sf = state.snowballFighters[i];
         const sx = Math.round(sf.x - camX);
         const sy = Math.round(sf.y - camY);
-        if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+        if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
         drawList.push({ y: sf.y, kind: 'sbFighter', sf, sx, sy });
       }
       for (let i = 0; i < state.villageBuildings.length; i++) {
         const vb = state.villageBuildings[i];
         const sx = Math.round(vb.x - camX);
         const sy = Math.round(vb.y - camY);
-        if (sx < -90 || sx > viewW + 90 || sy < -70 || sy > viewH + 70) continue;
+        if (sx < -90 || sx > sceneW + 90 || sy < -70 || sy > sceneH + 70) continue;
         drawList.push({ y: vb.y, kind: 'villageBldg', vb, sx, sy });
       }
       for (let i = 0; i < state.villageProps.length; i++) {
         const vp = state.villageProps[i];
         const sx = Math.round(vp.x - camX);
         const sy = Math.round(vp.y - camY);
-        if (sx < -60 || sx > viewW + 60 || sy < -40 || sy > viewH + 40) continue;
+        if (sx < -60 || sx > sceneW + 60 || sy < -40 || sy > sceneH + 40) continue;
         drawList.push({ y: vp.y, kind: 'villageProp', vp, sx, sy });
       }
       for (let i = 0; i < state.villageLamps.length; i++) {
         const vl = state.villageLamps[i];
         const sx = Math.round(vl.x - camX);
         const sy = Math.round(vl.y - camY);
-        if (sx < -40 || sx > viewW + 40 || sy < -40 || sy > viewH + 40) continue;
+        if (sx < -40 || sx > sceneW + 40 || sy < -40 || sy > sceneH + 40) continue;
         drawList.push({ y: vl.y, kind: 'villageLamp', vl, sx, sy });
       }
       for (let i = 0; i < state.pisteMapBoards.length; i++) {
         const mb = state.pisteMapBoards[i];
         const sx = Math.round(mb.x - camX);
         const sy = Math.round(mb.y - camY);
-        if (sx < -30 || sx > viewW + 30 || sy < -30 || sy > viewH + 30) continue;
+        if (sx < -30 || sx > sceneW + 30 || sy < -30 || sy > sceneH + 30) continue;
         drawList.push({ y: mb.y, kind: 'pisteMapBoard', sx, sy });
       }
     }
@@ -18928,7 +19911,7 @@
       for (let i = 0; i < state.slalomGates.length; i++) {
         const g = state.slalomGates[i];
         const sy = Math.round(g.y - camY);
-        if (sy < -30 || sy > viewH + 30) continue;
+        if (sy < -30 || sy > sceneH + 30) continue;
         drawList.push({ y: g.y, kind: 'slalomGate', g, sy });
       }
     }
@@ -19479,7 +20462,7 @@
       const syTop = Math.round(lift.yStart - camY) - cableH;
       const sxBot = Math.round(lift.xBot - camX);
       const syBot = Math.round(lift.yEnd - camY) - cableH;
-      if (syBot < -35 || syTop > viewH + 35) continue;
+      if (syBot < -35 || syTop > sceneH + 35) continue;
 
       const spanOffset = isFunitel ? 13 : (isBubble ? 11 : (isGondola ? 10 : (lift.kind === 'chair' ? 9 : 6)));
       ctx.strokeStyle = '#333333';
@@ -19504,7 +20487,7 @@
         const halfDn = Math.floor(dnSpr.width / 2);
         for (let y = lift.yEnd - lift.phase; y >= lift.yStart; y -= lift.carrierSpacing) {
           const sy = Math.round(y - camY);
-          if (sy < -24 || sy > viewH + 24) continue;
+          if (sy < -24 || sy > sceneH + 24) continue;
           const cx = Math.round(liftXAtY(lift, y) - camX) - spanOffset + (isFunitel ? 1 : 0);
           ctx.fillStyle = 'rgba(0,0,0,0.14)';
           ctx.fillRect(cx - halfUp + 2, sy + 2, upSpr.width - 4, 2);
@@ -19512,7 +20495,7 @@
         }
         for (let y = lift.yStart + lift.phase; y <= lift.yEnd; y += lift.carrierSpacing) {
           const sy = Math.round(y - camY);
-          if (sy < -24 || sy > viewH + 24) continue;
+          if (sy < -24 || sy > sceneH + 24) continue;
           const cx = Math.round(liftXAtY(lift, y) - camX) + spanOffset - (isFunitel ? 1 : 0);
           ctx.fillStyle = 'rgba(0,0,0,0.11)';
           ctx.fillRect(cx - halfDn + 2, sy + 2, dnSpr.width - 4, 2);
@@ -19521,7 +20504,7 @@
       } else {
         for (let y = lift.yEnd - lift.phase; y >= lift.yStart; y -= lift.carrierSpacing) {
           const sy = Math.round(y - camY);
-          if (sy < -20 || sy > viewH + 20) continue;
+          if (sy < -20 || sy > sceneH + 20) continue;
           const cx = Math.round(liftXAtY(lift, y) - camX) - spanOffset;
           ctx.strokeStyle = '#555555';
           ctx.beginPath();
@@ -19531,7 +20514,7 @@
         }
         for (let y = lift.yStart + lift.phase; y <= lift.yEnd; y += lift.carrierSpacing) {
           const sy = Math.round(y - camY);
-          if (sy < -20 || sy > viewH + 20) continue;
+          if (sy < -20 || sy > sceneH + 20) continue;
           const cx = Math.round(liftXAtY(lift, y) - camX) + spanOffset;
           ctx.fillStyle = '#000000';
           ctx.fillRect(cx, sy - 9, 1, 5);
@@ -19547,7 +20530,7 @@
       const arcZ = Math.sin(sb.t * Math.PI) * 14;
       const sx = Math.round(sb.x - camX);
       const sy = Math.round(sb.y - camY);
-      if (sx < -10 || sx > viewW + 10 || sy < -20 || sy > viewH + 20) continue;
+      if (sx < -10 || sx > sceneW + 10 || sy < -20 || sy > sceneH + 20) continue;
       ctx.fillStyle = 'rgba(120,150,185,0.28)';
       ctx.fillRect(sx - 1, sy + 2, 3, 1);
       ctx.fillStyle = '#000000';
@@ -19560,7 +20543,7 @@
     if (state.gameMode === 'resort' && state.mode !== 'tunnel_ride') {
       for (const ph of (state.payphones || [])) {
         const px = Math.round(ph.x - camX), py = Math.round(ph.y - camY);
-        if (px < -35 || px > viewW + 35 || py < -35 || py > viewH + 35) continue;
+        if (px < -35 || px > sceneW + 35 || py < -35 || py > sceneH + 35) continue;
         const ring = Math.sin(state.time * 11) > 0;
         const phSpr = ring ? SPR_PAYPHONE_2 : SPR_PAYPHONE_1;
         // Ground snow shadow & emerald beacon circle around pixel-art phone cabin
@@ -19581,7 +20564,7 @@
       }
       for (const ent of (state.missionEntities || [])) {
         const ex = Math.round(ent.x - camX), ey = Math.round(ent.y - camY);
-        if (ex < -60 || ex > viewW + 60 || ey < -60 || ey > viewH + 60) continue;
+        if (ex < -60 || ex > sceneW + 60 || ey < -60 || ey > sceneH + 60) continue;
         if (ent.kind === 'party_gate') {
           const neon = Math.floor(state.time * 8 + ent.id) % 2 === 0 ? '#ec4899' : '#06b6d4';
           // Spotlight snow pool between neon party poles
@@ -19724,7 +20707,7 @@
       }
       for (const pt of (state.patrols || [])) {
         const px = Math.round(pt.x - camX), py = Math.round(pt.y - camY);
-        if (px < -30 || px > viewW + 30 || py < -30 || py > viewH + 30) continue;
+        if (px < -30 || px > sceneW + 30 || py < -30 || py > sceneH + 30) continue;
         if (pt.dazedTimer > 0) {
           ctx.fillStyle = 'rgba(250, 204, 21, 0.25)';
           ctx.beginPath(); ctx.ellipse(px, py + 2, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
@@ -19826,7 +20809,7 @@
         const c = state.highClouds[ci];
         const sx = Math.round(c.x - camX);
         const sy = Math.round(c.y - camY);
-        if (sx + c.w < -40 || sx - c.w > viewW + 40 || sy + c.h < -40 || sy - c.h > viewH + 40) continue;
+        if (sx + c.w < -40 || sx - c.w > sceneW + 40 || sy + c.h < -40 || sy - c.h > sceneH + 40) continue;
         ctx.save();
         ctx.globalAlpha = c.alpha;
         ctx.fillStyle = '#e0f2fe';
@@ -19841,6 +20824,15 @@
         ctx.fill();
         ctx.restore();
       }
+    }
+
+    ctx.restore();
+    // HD text anchors share the world transform, while type stays crisp at its
+    // original CSS size. Labels added after this point belong to the fixed HUD.
+    for (const label of hdLabels) {
+      label.sx *= camera.zoom;
+      label.sy *= camera.zoom;
+      if (Number.isFinite(label.padBottomY)) label.padBottomY *= camera.zoom;
     }
 
     // Scenic Observation Deck Alpine Panorama Skyline card when standing at glass rail / telescope!
@@ -20057,7 +21049,10 @@
       });
     }
 
-    drawAtmosphere(ctx, camX, camY, viewW, viewH);
+    ctx.save();
+    ctx.scale(camera.zoom, camera.zoom);
+    drawAtmosphere(ctx, camX, camY, sceneW, sceneH);
+    ctx.restore();
 
     if (state.gameMode === 'resort') {
       // Crisp snow lighting across the day: gentle horizon sky glow + light shadow tint (keeps foreground pistes crisp!)
@@ -20109,10 +21104,10 @@
         else if (target === 'nearbyTravel') ctxAction = `${state.nearbyTravel.kind === 'bus' ? '🚌' : '▸'} [E/Enter] ${state.nearbyTravel.label}`;
         if (ctxAction) {
           hdLabels.push({
-            kind: 'pill',
-            sx: Math.round(state.worldX - camX),
-            sy: Math.round(state.worldY - camY - (state.jumpZ || 0) - 24),
-            text: ctxAction,
+            kind: 'contextPill',
+            sx: (state.worldX - camX) * camera.zoom,
+            sy: (state.worldY - camY - (state.jumpZ || 0) - 24) * camera.zoom,
+            text: document.body.classList.contains('resort-touch-controls') ? ctxAction.replace('[E/Enter] ', '') : ctxAction,
             bg: '#0f172a',
             border: '#fde047',
             color: '#fef9c3'
@@ -20122,10 +21117,6 @@
 
       const bottomActionVisible = Boolean(activityStopWrap && activityStopWrap.style && activityStopWrap.style.display === 'block');
       const hasAlert = Boolean(state.discoveryBanner && state.mode !== 'tunnel_ride' && state.mode !== 'day_end');
-      // Strict bottom-middle vertical stack order (top -> bottom): GAME / DIRECTION BAR > MOOD BAR > ALERTS
-      const floorY = bottomActionVisible ? Math.max(70, viewH - 34) : (viewH - 10);
-      const alertY = floorY;
-      const moodY = hasAlert ? (floorY - 13) : (floorY - 2);
       const getMoodPill = () => {
         const wPct = Math.round(state.warmth || 0);
         const ePct = Math.round(state.energy || 0);
@@ -20137,8 +21128,12 @@
         if (iPct >= 55) return { bad: true, text: '🍺 TIPSY — FIX: EAT FOOD', bg: 'rgba(112, 26, 117, 0.93)', border: '#020617', ring: 'rgba(232, 121, 249, 0.85)', color: '#fdf4ff' };
         return { bad: false, text: '😊 MOOD: GREAT • WARM & READY', bg: 'rgba(15, 23, 42, 0.90)', border: '#020617', ring: 'rgba(56, 189, 248, 0.30)', color: '#38bdf8' };
       };
-      if (state.mode !== 'tunnel_ride' && state.mode !== 'day_end') {
-        const mp = getMoodPill();
+      const mp = getMoodPill();
+      // Fixed HUD cards occupy a separate lane above thumb controls and any contextual action.
+      const bottomHud = currentResortHudLayout(hasAlert, bottomActionVisible, mp.bad);
+      const alertY = bottomHud.alertY / hdScaleY;
+      const moodY = bottomHud.moodY / hdScaleY;
+      if (bottomHud.showMood && state.mode !== 'tunnel_ride' && state.mode !== 'day_end') {
         hdLabels.push({
           kind: 'moodCard',
           sx: viewW * 0.5,
@@ -20178,8 +21173,8 @@
           navText = wp.label;
           distStr = `${Math.round(dPx / PX_PER_METER)}m`;
         }
-        const compassY = moodY - 15;
-        hdLabels.push({
+        const compassY = bottomHud.compassY / hdScaleY;
+        if (bottomHud.showCompass) hdLabels.push({
           kind: 'compassCard',
           sx: viewW * 0.5,
           sy: compassY,
@@ -20193,8 +21188,8 @@
           ring: 'rgba(52, 211, 153, 0.42)',
           color: '#ecfdf5'
         });
-        const wsx = Math.round(wp.x - camX);
-        const wsy = Math.round(wp.y - camY);
+        const waypointPoint = projectResortWorldPoint(wp.x, wp.y, camera);
+        const wsx = waypointPoint.x, wsy = waypointPoint.y;
         if (wsx > -24 && wsx < viewW + 24 && wsy > -24 && wsy < viewH + 24) {
           const pr = 8 + Math.sin(state.time * 6) * 2.5;
           ctx.save();
@@ -20209,7 +21204,7 @@
         }
       }
 
-      if (hasAlert) {
+      if (bottomHud.showAlert) {
         const db = state.discoveryBanner;
         hdLabels.push({
           kind: 'alertCard',
@@ -20348,34 +21343,38 @@
     for (let i = 0; i < hdLabels.length; i++) {
       const lbl = hdLabels[i];
       const { x: hx, y: hy } = worldToHdPoint(lbl.sx, lbl.sy);
-      if (lbl.kind === 'pill') {
+      if (lbl.kind === 'pill' || lbl.kind === 'contextPill') {
         hctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        const tw = hctx.measureText(lbl.text).width + 12;
+        const text = lbl.kind === 'contextPill' ? fitHudText(lbl.text, viewW * hdScaleX - 32) : lbl.text;
+        const tw = hctx.measureText(text).width + 12;
         const th = 16;
+        const px = lbl.kind === 'contextPill' ? Math.max(tw * .5 + 6, Math.min(viewW * hdScaleX - tw * .5 - 6, hx)) : hx;
         hctx.fillStyle = lbl.bg;
-        hctx.fillRect(hx - tw * 0.5, hy - th * 0.5, tw, th);
+        hctx.fillRect(px - tw * 0.5, hy - th * 0.5, tw, th);
         hctx.strokeStyle = lbl.border;
         hctx.lineWidth = 1.2;
-        hctx.strokeRect(hx - tw * 0.5, hy - th * 0.5, tw, th);
+        hctx.strokeRect(px - tw * 0.5, hy - th * 0.5, tw, th);
         hctx.fillStyle = lbl.color;
-        hctx.fillText(lbl.text, hx, hy + 0.5);
+        hctx.fillText(text, px, hy + 0.5);
       } else if (lbl.kind === 'alertCard') {
         hctx.save();
         hctx.font = HUD_MONO_FONT(11, 800);
-        const tw = hctx.measureText(lbl.text).width + 20;
+        const fittedText = fitHudText(lbl.text, viewW * hdScaleX - 44);
+        const tw = hctx.measureText(fittedText).width + 20;
         const th = 20;
         drawHudPillFrame(hctx, hx - tw * 0.5, hy - th * 0.5, tw, th, 5, lbl.bg, lbl.border || '#020617', lbl.ring, 1.8);
         hctx.fillStyle = lbl.color;
-        hctx.fillText(lbl.text, hx, hy + 0.5);
+        hctx.fillText(fittedText, hx, hy + 0.5);
         hctx.restore();
       } else if (lbl.kind === 'moodCard') {
-        const pulse = lbl.bad ? (0.5 + 0.5 * Math.sin(state.time * 8.5)) : 0;
-        const scale = lbl.bad ? (1.0 + pulse * 0.04) : 1.0;
+        const pulse = lbl.bad && !reducedMotion ? (0.5 + 0.5 * Math.sin(state.time * 8.5)) : 0;
+        const scale = lbl.bad && !reducedMotion ? (1.0 + pulse * 0.04) : 1.0;
         hctx.save();
         hctx.translate(hx, hy);
         hctx.scale(scale, scale);
         hctx.font = HUD_MONO_FONT(lbl.bad ? 11.5 : 11, 900);
-        const tw = hctx.measureText(lbl.text).width + 20;
+        const fittedText = fitHudText(lbl.text, (viewW * hdScaleX - 48) / scale);
+        const tw = hctx.measureText(fittedText).width + 20;
         const th = lbl.bad ? 22 : 21;
         if (lbl.bad) {
           hctx.fillStyle = `rgba(248, 113, 113, ${(0.18 + pulse * 0.30).toFixed(2)})`;
@@ -20385,14 +21384,14 @@
         const ringCol = lbl.bad && pulse > 0.55 ? '#ffffff' : lbl.ring;
         drawHudPillFrame(hctx, -tw * 0.5, -th * 0.5, tw, th, 5, lbl.bg, lbl.border || '#020617', ringCol, 2.0);
         hctx.fillStyle = lbl.color;
-        hctx.fillText(lbl.text, 0, 0.5);
+        hctx.fillText(fittedText, 0, 0.5);
         hctx.restore();
       } else if (lbl.kind === 'compassCard') {
-        const maxCardW = Math.max(220, viewW * PIXEL_SCALE - 24);
+        const maxCardW = Math.max(160, viewW * hdScaleX - 24);
         hctx.save();
         hctx.font = HUD_MONO_FONT(12, 800);
         let cleanTxt = String(lbl.text || '');
-        const maxTxtW = Math.max(120, maxCardW - (lbl.timerText ? 165 : 100));
+        const maxTxtW = Math.max(50, maxCardW - (lbl.timerText ? 165 : 100));
         while (cleanTxt.length > 10 && hctx.measureText(cleanTxt).width > maxTxtW) {
           cleanTxt = cleanTxt.slice(0, -2) + '…';
         }
@@ -20723,8 +21722,8 @@
     if (cornerMapMode === 'hidden') return;
     const rawW = (miniMapWrap && miniMapWrap.clientWidth) || miniMapCanvas.clientWidth || (cornerMapMode === 'small' ? 158 : 196);
     const rawH = (miniMapWrap && miniMapWrap.clientHeight) || miniMapCanvas.clientHeight || (cornerMapMode === 'small' ? 138 : 176);
-    const cssW = Math.max(120, Math.round(rawW));
-    const cssH = Math.max(100, Math.round(rawH));
+    const cssW = Math.max(state.gameMode === 'resort' ? 64 : 120, Math.round(rawW));
+    const cssH = Math.max(state.gameMode === 'resort' ? 64 : 100, Math.round(rawH));
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     const needW = Math.round(cssW * dpr);
     const needH = Math.round(cssH * dpr);
@@ -21079,7 +22078,169 @@
     gctx.restore();
   }
 
+  function compactResortRadarScene(cssW, cssH) {
+    const bounds = { left: 6, top: 19, right: cssW - 6, bottom: cssH - 17 };
+    const mapW = Math.max(1, bounds.right - bounds.left), mapH = Math.max(1, bounds.bottom - bounds.top);
+    const overview = cornerRadarView === 'overview';
+    const speed = Math.max(0, Math.min(1, state.speed / (28 * PX_PER_METER)));
+    const span = 1500 + speed * 600;
+    const scaleX = overview ? mapW / 3000 : mapW / span;
+    const scaleY = overview ? mapH / (RESORT_BASE_Y + 380) : scaleX;
+    const left = overview ? -1500 : state.worldX - span * 0.5;
+    const top = overview ? -120 : state.worldY - mapH / scaleY * 0.32;
+    const point = (x, y) => ({ x: bounds.left + (x - left) * scaleX, y: bounds.top + (y - top) * scaleY });
+    const player = point(state.worldX, state.worldY);
+    const inside = (p, pad = 5) => p.x >= bounds.left + pad && p.x <= bounds.right - pad && p.y >= bounds.top + pad && p.y <= bounds.bottom - pad;
+    const rim = (p) => {
+      const origin = { x: Math.max(bounds.left + 6, Math.min(bounds.right - 6, player.x)),
+        y: Math.max(bounds.top + 6, Math.min(bounds.bottom - 6, player.y)) };
+      const dx = p.x - origin.x, dy = p.y - origin.y;
+      const tx = dx > 0 ? (bounds.right - 6 - origin.x) / dx : (dx < 0 ? (bounds.left + 6 - origin.x) / dx : Infinity);
+      const ty = dy > 0 ? (bounds.bottom - 6 - origin.y) / dy : (dy < 0 ? (bounds.top + 6 - origin.y) / dy : Infinity);
+      const t = Math.max(0, Math.min(1, tx, ty));
+      return { x: origin.x + dx * t, y: origin.y + dy * t };
+    };
+    const leg = resortGuidanceLeg();
+    let target = state.waypoint ? { ...(leg ? leg.to : state.waypoint), kind: leg ? leg.kind : 'goal' } : null;
+    const lift = state.mode === 'lifting' && ((state.liftRide && state.liftRide.lift) || state.activeLift);
+    if (lift) target = { x: lift.xTop, y: lift.yStart, kind: 'riding' };
+    const markers = [], occupied = [{ x: player.x, y: player.y, radius: 9 }];
+    let targetMarker = null;
+    if (target) {
+      const raw = point(target.x, target.y), offscreen = !inside(raw, 6);
+      const p = offscreen ? rim(raw) : raw;
+      targetMarker = { ...p, role: 'target', kind: target.kind, offscreen,
+        angle: Math.atan2(raw.y - player.y, raw.x - player.x),
+        distance: Math.round(Math.hypot(target.x - state.worldX, target.y - state.worldY) / PX_PER_METER), target };
+      if (Math.hypot(p.x - player.x, p.y - player.y) >= 12) {
+        markers.push(targetMarker);
+        occupied.push({ ...p, radius: 8 });
+      }
+    }
+    const candidates = [];
+    const add = (role, x, y, priority, data) => {
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      const p = point(x, y);
+      if (!inside(p, 7)) return;
+      candidates.push({ ...p, role, priority, data, distance: Math.hypot(x - state.worldX, y - state.worldY) });
+    };
+    for (const l of state.lifts || []) add('lift', l.xBot, l.yEnd, 50, l);
+    const needFood = state.energy < 25;
+    const needBar = !needFood && (state.warmth < 25 || state.happiness < 25);
+    for (const f of state.foodZones || []) add(f.kind === 'bar' ? 'bar' : 'food', f.x, f.y,
+      (needFood && f.kind !== 'bar') || (needBar && f.kind === 'bar') ? 75 : 35, f);
+    if (!(state.gta && state.gta.activeMission)) {
+      for (const p of state.payphones || []) add('job', p.x, p.y, 45, p);
+    }
+    for (const p of state.patrols || []) {
+      if ((p.dazedTimer || 0) <= 0 && Math.hypot(p.x - state.worldX, p.y - state.worldY) < 780) add('patrol', p.x, p.y, 85, p);
+    }
+    candidates.sort((a, b) => b.priority - a.priority || a.distance - b.distance);
+    const perRole = {}, markerLimit = cssW < 130 ? 4 : 5;
+    for (const item of candidates) {
+      if (markers.length >= markerLimit) break;
+      if ((perRole[item.role] || 0) >= (item.role === 'lift' || item.role === 'patrol' ? 2 : 1)) continue;
+      if (occupied.some(o => Math.hypot(item.x - o.x, item.y - o.y) < o.radius + 7)) continue;
+      markers.push(item); occupied.push({ ...item, radius: 7 });
+      perRole[item.role] = (perRole[item.role] || 0) + 1;
+    }
+    return { bounds, overview, point, scaleX, scaleY, player, targetMarker, markers };
+  }
+
+  function drawCompactResortRadar(mctx, cssW, cssH) {
+    const scene = compactResortRadarScene(cssW, cssH), b = scene.bounds;
+    mctx.save();
+    mctx.fillStyle = '#0d1c2c';
+    mctx.fillRect(0, 0, cssW, cssH);
+    mctx.save();
+    mctx.beginPath();
+    mctx.rect(b.left - 4, b.top - 3, b.right - b.left + 8, b.bottom - b.top + 6);
+    mctx.clip();
+    mctx.lineCap = 'round';
+    mctx.lineJoin = 'round';
+    // Pistes remain geographic context. Facilities are selected below by
+    // usefulness and spacing rather than painting every icon on every frame.
+    for (const tr of state.resortTrails || []) {
+      if (tr.kind === 'plaza' || !tr.pts || tr.pts.length < 2) continue;
+      mctx.strokeStyle = tr.isRouteConnector ? '#7399ac' :
+        (tr.kind === 'red' ? '#bb7283' : (tr.kind === 'black' ? '#b0bac6' : (tr.kind === 'green' ? '#74a590' : '#5c9fc7')));
+      mctx.lineWidth = scene.overview ? 1.25 : 2;
+      mctx.beginPath();
+      tr.pts.forEach((v, i) => { const p = scene.point(v[0], v[1]); if (i === 0) mctx.moveTo(p.x, p.y); else mctx.lineTo(p.x, p.y); });
+      mctx.stroke();
+    }
+    // Draw only relevant lift links, kept secondary to the active objective.
+    mctx.strokeStyle = 'rgba(178, 202, 217, 0.34)';
+    mctx.lineWidth = 1;
+    mctx.setLineDash([2, 3]);
+    const radarLifts = scene.markers.filter(m => m.role === 'lift').map(m => m.data);
+    const route = state.waypoint ? waypointRouteForFrame() : null;
+    if (route && route.targetLift && !radarLifts.includes(route.targetLift)) radarLifts.push(route.targetLift);
+    for (const l of radarLifts) {
+      const a = scene.point(l.xBot, l.yEnd), z = scene.point(l.xTop, l.yStart);
+      mctx.beginPath(); mctx.moveTo(a.x, a.y); mctx.lineTo(z.x, z.y); mctx.stroke();
+    }
+    mctx.setLineDash([]);
+    if (scene.targetMarker) {
+      const p = scene.point(scene.targetMarker.target.x, scene.targetMarker.target.y);
+      mctx.strokeStyle = '#65d698'; mctx.lineWidth = 1.6; mctx.setLineDash([2, 4]);
+      mctx.beginPath(); mctx.moveTo(scene.player.x, scene.player.y); mctx.lineTo(p.x, p.y); mctx.stroke();
+      mctx.setLineDash([]);
+    }
+    for (const marker of scene.markers) {
+      const { x, y, role } = marker;
+      mctx.strokeStyle = '#f2f7fb'; mctx.lineWidth = 1.1;
+      if (role === 'target') {
+        mctx.save(); mctx.translate(x, y);
+        if (marker.offscreen) mctx.rotate(marker.angle);
+        mctx.fillStyle = '#62e39c'; mctx.beginPath();
+        if (marker.offscreen) {
+          mctx.moveTo(5, 0); mctx.lineTo(-3.5, -4); mctx.lineTo(-2, 0); mctx.lineTo(-3.5, 4);
+        } else {
+          mctx.moveTo(0, -4.5); mctx.lineTo(4.5, 0); mctx.lineTo(0, 4.5); mctx.lineTo(-4.5, 0);
+        }
+        mctx.closePath(); mctx.fill(); mctx.stroke(); mctx.restore();
+      } else if (role === 'lift' || role === 'patrol') {
+        mctx.fillStyle = role === 'patrol' ? '#f27178' : '#a3d6ec';
+        mctx.beginPath(); mctx.moveTo(x, y - 4.5); mctx.lineTo(x + 4, y + 3.5); mctx.lineTo(x - 4, y + 3.5); mctx.closePath(); mctx.fill(); mctx.stroke();
+        if (role === 'patrol') { mctx.fillStyle = '#152332'; mctx.fillRect(x - 0.6, y - 2, 1.2, 3); }
+      } else if (role === 'job') {
+        mctx.fillStyle = '#f3cc62'; mctx.beginPath(); mctx.arc(x, y, 4.5, 0, Math.PI * 2); mctx.fill();
+        mctx.font = 'bold 7px -apple-system, sans-serif'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle'; mctx.fillStyle = '#152332'; mctx.fillText('J', x, y + 0.2);
+      } else {
+        mctx.fillStyle = role === 'bar' ? '#db8ebd' : '#eeb26c';
+        mctx.beginPath();
+        if (role === 'bar') {
+          mctx.moveTo(x, y - 4.5); mctx.lineTo(x + 4.5, y); mctx.lineTo(x, y + 4.5); mctx.lineTo(x - 4.5, y);
+        } else {
+          mctx.moveTo(x - 4, y - 0.5); mctx.lineTo(x, y - 4.5); mctx.lineTo(x + 4, y - 0.5); mctx.lineTo(x + 3.5, y + 4); mctx.lineTo(x - 3.5, y + 4);
+        }
+        mctx.closePath(); mctx.fill(); mctx.stroke();
+      }
+    }
+    let heading = Math.PI * 0.5;
+    if (state.mode === 'lifting') heading = -Math.PI * 0.5;
+    else if (state.mode === 'driving_basher' && state.basherRide) heading = Math.atan2(Number.isFinite(state.basherRide.dirY) ? state.basherRide.dirY : 1, state.basherRide.dirX || 0);
+    else { const profile = ANGLE_PROFILES[String(state.angle)] || ANGLE_PROFILES['0']; heading = Math.atan2(profile.vyFactor, profile.vxFactor); }
+    mctx.save(); mctx.translate(scene.player.x, scene.player.y); mctx.rotate(heading);
+    mctx.fillStyle = '#ffffff'; mctx.strokeStyle = '#0d1c2c'; mctx.lineWidth = 2;
+    mctx.beginPath(); mctx.moveTo(6.5, 0); mctx.lineTo(-4.5, -4.5); mctx.lineTo(-2.5, 0); mctx.lineTo(-4.5, 4.5); mctx.closePath(); mctx.stroke(); mctx.fill(); mctx.restore();
+    mctx.restore();
+    mctx.fillStyle = '#0d1c2c'; mctx.fillRect(0, 0, cssW, 17); mctx.fillRect(0, cssH - 15, cssW, 15);
+    mctx.textAlign = 'left'; mctx.textBaseline = 'middle'; mctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    mctx.fillStyle = '#c1d4e1'; mctx.fillText(scene.overview ? 'MOUNTAIN' : 'NEARBY', 7, 9);
+    mctx.fillStyle = scene.targetMarker ? '#8bedb6' : '#a8c2d5';
+    mctx.font = '600 9px -apple-system, BlinkMacSystemFont, sans-serif';
+    const footer = scene.targetMarker ? `${scene.targetMarker.kind.toUpperCase()} · ${scene.targetMarker.distance}m` : 'Tap for full map';
+    mctx.fillText(footer, 7, cssH - 7.5);
+    mctx.restore();
+  }
+
   function drawResortMapToCtx(mctx, cssW, cssH, detailed = false) {
+    if (!detailed && ((window.innerWidth || 0) <= 600 || cssW < 160)) {
+      drawCompactResortRadar(mctx, cssW, cssH);
+      return;
+    }
     mctx.save();
     const rCfg = activeResortConfig();
     const isTacticalRadar = !detailed && cornerRadarView === 'radar';
@@ -21748,6 +22909,7 @@
     }
     simulationAccumulator = Math.max(0, simulationAccumulator);
     render();
+    renderArcadePreview(ts);
     if (state && state.mode === 'battle' && state.battle) renderBattleScene();
     requestAnimationFrame(loop);
   }
@@ -21780,8 +22942,21 @@
   window.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (isGamePaused()) {
-      if (e.code === 'Tab') { e.preventDefault(); btnResumeGame.focus(); }
-      else if (!e.repeat && (e.code === 'KeyP' || e.code === 'Escape')) { e.preventDefault(); togglePause(); }
+      if (e.code === 'Tab') {
+        const controls = pauseOverlayBase ? dialogFocusables()
+          : state.gameMode === 'resort' ? dialogFocusables(pauseCurtain) : [btnResumeGame];
+        const first = controls[0] || btnResumeGame;
+        const last = controls[controls.length - 1] || first;
+        if (e.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))) {
+          e.preventDefault(); last.focus({ preventScroll: true });
+        } else if (!e.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) {
+          e.preventDefault(); first.focus({ preventScroll: true });
+        }
+      } else if (!e.repeat && (e.code === 'KeyP' || e.code === 'Escape')) {
+        e.preventDefault();
+        if (pauseOverlayBase) returnToResortPause();
+        else togglePause();
+      }
       return;
     }
     if (e.code === 'Tab') {
@@ -21809,6 +22984,22 @@
     if (e.repeat && e.code === 'Space' && !movementMode) return;
     if ((movementMode && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) || (e.code === 'Space' && spaceActionMode)) e.preventDefault();
     ensureAudio(true);
+
+    if (state.mode === 'title' && e.code === 'Escape') {
+      if (titleScreen === 'modes') showArcadeTitleOverlay();
+      else if (titleScreen !== 'arcade') showTitleOverlay();
+      return;
+    }
+    if (state.mode === 'title' && (e.code === 'Space' || e.code === 'Enter')) {
+      if (titleScreen === 'arcade') document.getElementById('btnArcadeStart')?.click();
+      else if (titleScreen === 'resorts') document.getElementById('btnLaunchResort')?.click();
+      else if (titleScreen === 'info') document.getElementById('btnStart')?.click();
+      else if (selectedGameMode === 'resort') showResortSelectOverlay();
+      else showModeInfoOverlay(selectedGameMode);
+      return;
+    }
+
+    if (state.mode === 'title') return;
 
     if (e.code === 'KeyG') {
       showFullPisteMapOverlay();
@@ -21957,12 +23148,6 @@
       return;
     }
 
-    if (state.mode === 'title' && (e.code === 'Space' || e.code === 'Enter')) {
-      if (selectedGameMode === 'resort' && titleScreen === 'resorts') document.getElementById('btnLaunchResort')?.click();
-      else if (selectedGameMode === 'resort') showResortSelectOverlay();
-      else resetGame(true, selectedGameMode);
-      return;
-    }
 
     setKey(e.code, true, e.repeat);
   });
@@ -22108,6 +23293,16 @@
   btnNewRun.addEventListener('click', () => { ensureAudio(); resetGame(true, selectedGameMode); });
   btnPause.addEventListener('click', togglePause);
   btnResumeGame.addEventListener('click', () => setGamePaused(false));
+  document.getElementById('btnPauseMap')?.addEventListener('click', () => openResortPauseOverlay(showFullPisteMapOverlay));
+  document.getElementById('btnPauseJobs')?.addEventListener('click', () => openResortPauseOverlay(showMissionsOverlay));
+  document.getElementById('btnPausePassport')?.addEventListener('click', () => openResortPauseOverlay(showPassportOverlay));
+  document.getElementById('btnPauseSettings')?.addEventListener('click', () => openResortPauseOverlay(showSettingsOverlay));
+  document.getElementById('btnPauseTilt')?.addEventListener('click', toggleTiltSteering);
+  document.getElementById('btnPauseCentre')?.addEventListener('click', centreTiltSteering);
+  document.getElementById('btnPauseSound')?.addEventListener('click', () => { btnSound.click(); updateResortPauseMenu(); });
+  document.getElementById('btnPauseRadar')?.addEventListener('click', () => { btnRadarZoomToggle.click(); updateResortPauseMenu(); });
+  document.getElementById('btnPauseNewRun')?.addEventListener('click', () => { btnNewRun.click(); });
+  document.getElementById('btnPauseModes')?.addEventListener('click', () => { btnMenu.click(); });
   if (btnMap) btnMap.addEventListener('click', () => { ensureAudio(); showFullPisteMapOverlay(); });
   if (miniMapCanvas) miniMapCanvas.addEventListener('click', () => { ensureAudio(); showFullPisteMapOverlay(); });
   if (backpackDock) {
@@ -22140,15 +23335,7 @@
   document.getElementById('btnTiltCentre')?.addEventListener('click', centreTiltSteering);
   updateTiltUi();
   btnSound.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    writeSavedValue('skiretro_sound_on', soundEnabled ? '1' : '0');
-    btnSound.textContent = soundEnabled ? '🔊' : '🔇';
-    if (soundEnabled) {
-      ensureAudio(true);
-      SFX.bonus();
-    } else {
-      stopAllBarMusic();
-    }
+    setSoundEnabled(!soundEnabled);
   });
   let rawTouchMode = readSavedValue('skiretro_touch') || 'auto';
   let touchUiMode = rawTouchMode === 'on' ? 'buttons' : rawTouchMode;
@@ -22160,10 +23347,15 @@
   applyTouchUiMode();
   window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 
-  // Unlock Web Audio on any first mouse/touch interaction (prevents silent Safari/Chrome sessions)
-  window.addEventListener('pointerdown', () => ensureAudio(true), { passive: true });
-  window.addEventListener('mousedown', () => ensureAudio(true), { passive: true });
-  window.addEventListener('touchstart', () => ensureAudio(true), { passive: true });
+  // Capture also reaches controls that stop bubbling. Safari may reject an early
+  // touch/pointer down; touchend and click provide a fresh activation to retry.
+  const unlockAudioFromInput = event => {
+    if (event.isTrusted === false) return;
+    ensureAudio(true);
+  };
+  window.addEventListener('pointerdown', unlockAudioFromInput, { passive: true, capture: true });
+  window.addEventListener('touchend', unlockAudioFromInput, { passive: true, capture: true });
+  window.addEventListener('click', unlockAudioFromInput, { passive: true, capture: true });
 
   // Multi-touch ergonomic thumb controls (supports simultaneous turn + tuck/hop/plow!)
   function releaseAllKeys() {
@@ -22308,15 +23500,13 @@
 
   // Click/tap directly on a nearby Piste Basher (or its pill) to board it!
   canvas.addEventListener('click', (e) => {
-    if (!state || state.mode !== 'playing' || state.crashTimer > 0 || !state.pistebashers.length) return;
+    if (!state || state.mode !== 'playing' || isGamePaused() || appInactive || document.hidden || state.crashTimer > 0 || !state.pistebashers.length) return;
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const sx = ((e.clientX - rect.left) / rect.width) * viewW;
     const sy = ((e.clientY - rect.top) / rect.height) * viewH;
-    const camX = Math.round(state.worldX - viewW / 2);
-    const camY = Math.round(state.worldY - viewH * 0.32);
-    const wx = camX + sx;
-    const wy = camY + sy;
+    const worldPoint = canvasPointToWorld(sx, sy);
+    const wx = worldPoint.x, wy = worldPoint.y;
     let clickedPb = null;
     let bestClickD = 1e9;
     for (let i = 0; i < state.pistebashers.length; i++) {
@@ -22382,6 +23572,7 @@
   }, 5000);
 
   resetGame(false);
+  showArcadeTitleOverlay();
   requestAnimationFrame(loop);
 })();
 </script>

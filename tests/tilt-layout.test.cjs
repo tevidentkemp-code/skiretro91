@@ -14,7 +14,7 @@ async function ready() {
   return h;
 }
 function layout(h) { return h.document.body.classList.contains('tilt-action-layout'); }
-test('classic full HUD and menu restored, no rotate gate',()=>{
+test('tilt action CSS retains four controls without a forced landscape gate',()=>{
   const source=fs.readFileSync(SOURCE,'utf8');
   assert.doesNotMatch(source, /grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(source, /id="btnHudDetails"|id="rotatePrompt"/);

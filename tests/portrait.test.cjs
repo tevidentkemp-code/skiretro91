@@ -50,8 +50,8 @@ test('a transient zero-size viewport never corrupts canvas dimensions', () => {
   h.api.resizeCanvas();
   assert.deepEqual([h.api.viewW,h.api.viewH,canvas.width,canvas.height],before);
 });
-test('classic portrait HUD shows full stats without an expander', () => {
-  const h=makeHarness({width:375,height:480});h.api.resetGame(true,'resort');
+test('original HUD data elements remain available for non-Resort play', () => {
+  const h=makeHarness({width:375,height:480});h.api.resetGame(true,'free');
   assert.equal(h.elements.get('btnHudDetails'),undefined);
   assert.equal(h.elements.get('hudDetailRows'),undefined);
   for(const id of ['hudRowBest','hudRowMoney','hudWarmthWrap','hudHappyWrap','backpackDock']) assert.ok(h.elements.get(id));
@@ -63,7 +63,9 @@ test('portrait launch has no orientation gate and retains every steering/action 
   for(const id of ['tLeft','tRight','tUp','tDown','tPlow','tJump','btnPause','btnMap','btnSettings','btnTilt','btnTiltCentre']) {
     assert.equal(h.elements.get(id)?.tagName,'BUTTON',`${id} remains an accessible button`);
   }
-  assert.match(h.elements.get('overlayBody').innerHTML,/play upright/);
+  assert.match(h.elements.get('overlayBody').innerHTML,/Portrait play/);
+  h.api.showTitleOverlay();
+  assert.match(h.elements.get('overlayBody').innerHTML,/Hold your phone upright/);
   assert.doesNotMatch(h.elements.get('overlayBody').innerHTML,/play sideways/);
 });
 console.log(JSON.stringify({suite:'portrait',passed,failed:failures.length,failures,

@@ -1,22 +1,38 @@
 {
   "date": "2026-12-08",
   "status": "source_checks_and_public_browser_review_passed_native_release_unverified",
-  "regressionFilesPassed": 11,
-  "regressionFilesTotal": 11,
-  "regressionChecksPassed": 176,
+  "candidateVersion": "1.0.0-rc.3",
+  "regressionFilesPassed": 17,
+  "regressionFilesTotal": 17,
+  "regressionChecksPassed": 259,
   "regressionChecksFailed": 0,
-  "checksByArea": {
-    "content": 17,
-    "integration": 4,
-    "interface": 58,
-    "nativeBridge": 8,
-    "nativeMotion": 7,
-    "physics": 17,
-    "portrait": 12,
-    "progression": 22,
-    "release": 2,
-    "tilt": 29
+  "checksByFile": {
+    "content.test.cjs": 17,
+    "integration.test.cjs": 4,
+    "interface.test.cjs": 58,
+    "mobile-audio.test.cjs": 22,
+    "native-bridge.test.cjs": 8,
+    "native-motion.test.cjs": 7,
+    "offline.test.cjs": 5,
+    "physics.test.cjs": 17,
+    "portrait.test.cjs": 12,
+    "progression.test.cjs": 22,
+    "release.test.cjs": 2,
+    "resort-camera-navigation.test.cjs": 18,
+    "resort-interface.test.cjs": 20,
+    "startup.test.cjs": 14,
+    "tilt-layout.test.cjs": 4,
+    "tilt.test.cjs": 29
   },
+  "testCommand": "npm test",
+  "testCommandExitCode": 0,
+  "runtimeInputsUnchangedDuringTestRun": true,
+  "gameSHA256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666",
+  "gameBytes": 1098734,
+  "buildInputsSHA256": "6fbc9881d451017c3c6584e75d4b8909fbf54d855ffb63d94e1dae82d90f9b0a",
+  "buildInputFiles": 23,
+  "verificationOutputSHA256": "0e7b35d5e14171907c5f58d9e0e33a4ee0e5d8d2262deb8f16d00a4b664f2060",
+  "baselineSHA256": "e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f",
   "content": {
     "protectedDeclarations": 157,
     "modes": 3,
@@ -30,17 +46,133 @@
   },
   "environment": {
     "platform": "linux",
-    "architecture": "x64",
+    "architecture": "x86_64",
     "node": "v24.22.3",
-    "harness": "Node VM with DOM/canvas/audio/storage doubles and synthetic motion samples; native embedded JavaScript/configuration checks"
+    "harness": "Production inline JavaScript in Node VM with DOM/canvas/audio/storage doubles and synthetic motion; native embedded JavaScript/configuration checks"
   },
-  "gameSHA256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a",
-  "baselineSHA256": "e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f",
-  "buildInputsSHA256": "b3398915db0902f72df916d91e451cc72e13794fc121d9610677e2e41a182ac9",
-  "verificationOutputSHA256": "d52e6e1f3465ce9952cd21e36e97418422ce65cbe15bf53fdc59677303cfb726",
+  "browserReview": {
+    "date": "2026-12-08",
+    "environment": "Cloud desktop Chrome with exact-size same-origin game iframe; no iOS/sensor/touch hardware emulation",
+    "candidateGameSHA256": "834bb1fc4404b1b1de14d006c0fbf98f291e39c88ab8c5148e5697ec43bbdbf0",
+    "candidateCommit": "8239292c1297e0cfc5761ca8c41fd8e46ce78b11",
+    "candidatePagesRun": 48124472592,
+    "candidatePagesConclusion": "success",
+    "viewports": [
+      {
+        "width": 320,
+        "height": 430,
+        "observations": [
+          "Arcade title and START visible; Continue and sound available.",
+          "Mode and briefing screens scroll; Free Roam launch and Slalom start gate/Ready/countdown operate.",
+          "Resort map, clock, speed, route/notification and controls fit; bottom thumb buttons do not overlap route or discovery toast.",
+          "Pause has a reachable sticky Resume button and scrollable details."
+        ]
+      },
+      {
+        "width": 390,
+        "height": 664,
+        "observations": [
+          "Game canvas covers x0/y0/390x664, compared with prior x4/y58/382x573: 91 more CSS pixels of game height.",
+          "Single Pause button at x302.78/y8/79.22x44; compact map116x116 at x8/y58.",
+          "Manual controls are48px high; upper controls y553..601 and lower controls y606..654.",
+          "Mode cards form one readable column. Resort cards form two columns; primary ski action ends at y599.77 within viewport.",
+          "Pause Settings and Map return to Pause; the clock stayed08:16 across those subviews.",
+          "Selecting LA MARINE on Map then resuming visibly draws faint green dots on snow to the destination.",
+          "Held Tuck advances the skier and visible speed reached21.4m/s.",
+          "No-sensor tilt setup times out to an actionable touch fallback; manual control state returns."
+        ]
+      },
+      {
+        "width": 430,
+        "height": 739,
+        "observations": [
+          "Resort selection cards, instructions and primary launch fit legibly.",
+          "Kaprun direct selection launches a stationary day at08:00.",
+          "Game canvas covers x0/y0/430x739; document scrollWidth430.",
+          "Manual controls48px high; upper controls y628..676 and lower controls y681..729.",
+          "Mood and touch controls remain separated."
+        ]
+      },
+      {
+        "width": 844,
+        "height": 320,
+        "observations": [
+          "Resort fills the landscape viewport without forced rotation overlay.",
+          "Pause, clock, nearby radar, mood and manual controls remain accessible.",
+          "Pause/resume preserves the current day while resizing."
+        ]
+      },
+      {
+        "width": 1200,
+        "height": 800,
+        "observations": [
+          "Resort retains the centered desktop window with the consolidated Pause presentation.",
+          "World, compact map, live stats and bottom controls remain visible.",
+          "Explicit Buttons + Touch setting used for viewport review, so controls remain visible with a mouse."
+        ]
+      }
+    ],
+    "consoleReview": "Bounded error query filtered to skiretro91 returned no game-origin errors. Unrelated browser-extension metadata errors appeared in the unfiltered log.",
+    "limits": [
+      "No physical iPhone Safari or WKWebView rendering observed.",
+      "No actual audible output, silent switch, calls, Bluetooth, multitouch or hardware motion verified.",
+      "This is a focused UI and gameplay smoke review, not an exhaustive playthrough."
+    ],
+    "audioCandidateReview": {
+      "gameSHA256": "bec4d2c3133a3ce032844a38f7fb03b20bcfefdf5dbf8b6e8ba89f3dcb9e8bbe",
+      "viewports": [
+        "320x430",
+        "390x664"
+      ],
+      "observations": [
+        "START showed running audio engine.",
+        "Test Sound reported a sent tone from launch Settings and paused Resort Settings.",
+        "Muted Test Sound remained muted.",
+        "Back returned to Pause with the clock unchanged at08:33.",
+        "Continue after reload restored Kaprun at08:29."
+      ],
+      "physicalOutputVerified": false
+    },
+    "finalCandidateRecheck": {
+      "status": "passed",
+      "gameSHA256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666",
+      "candidateCommit": "790bd4273a2b39d2fafac2d3536fb458de446b3d",
+      "pagesRunId": 48128749251,
+      "pagesConclusion": "success",
+      "viewports": [
+        "320x430",
+        "390x664"
+      ],
+      "observations": [
+        "Versioned preview confirmed exact final stylesheet.",
+        "320px Settings opens with panel scrollTop0; SFX slider y53..97 and Test Sound y162.03..206.03; both44px high.",
+        "Audio toggles, sliders, touch-mode choices and Back measure44px high; no horizontal document overflow.",
+        "Test Sound reported a sent tone from launch Settings and paused Resort Settings.",
+        "390x664 Resort canvas covers the entire viewport; document scrollWidth390.",
+        "Resort launch remained stationary at08:00; Pause→Settings→Test Sound→Back preserved08:00 and skier stats.",
+        "Bounded game-origin error query returned no errors."
+      ],
+      "physicalOutputVerified": false
+    },
+    "publicSmoke": {
+      "status": "passed",
+      "gameSHA256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666",
+      "commit": "6661c4af8c3b2528fc7cec253fd0519ad0ffcc36",
+      "url": "https://tevidentkemp-code.github.io/skiretro91/index.html?v=resort-ux-3",
+      "observations": [
+        "Arcade title and START→Mode Select render.",
+        "Continue restores the pre-update Val Thorens day at08:36 with wallet120C.",
+        "Resort displays one Pause menu.",
+        "Pause→Settings→Test Sound reports a sent tone; Back returns to Pause with08:36 unchanged.",
+        "Mode Menu→Title preserves Continue.",
+        "Bounded game-origin console query returned no errors.",
+        "Live tab left at arcade title for review."
+      ],
+      "physicalOutputVerified": false
+    }
+  },
   "notRun": [
     "swift_compilation",
-    "ios_filesystem_execution",
     "physical_iphone",
     "actual_iphone_webkit_rendering",
     "physical_iphone_motion_permission_and_steering",
@@ -51,91 +183,10 @@
     "app_store_submission"
   ],
   "readyForSubmission": false,
-  "candidateVersion": "1.0.0-rc.2",
-  "testCommand": "npm test",
-  "testCommandExitCode": 0,
-  "runtimeInputsUnchangedDuringTestRun": true,
-  "checksByFile": {
-    "content.test.cjs": 17,
-    "integration.test.cjs": 4,
-    "interface.test.cjs": 58,
-    "native-bridge.test.cjs": 8,
-    "native-motion.test.cjs": 7,
-    "physics.test.cjs": 17,
-    "portrait.test.cjs": 12,
-    "progression.test.cjs": 22,
-    "release.test.cjs": 2,
-    "tilt.test.cjs": 29
-  },
-  "buildInputFiles": 23,
-  "browserReview": {
-    "status": "passed_for_published_candidate",
-    "reportedBy": "root agent direct public Chrome browser observations",
-    "date": "2026-12-08",
-    "testedFinalGameSHA256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a",
-    "publicCommit": "c4ca32115be07a7b46ae4c7118f64412d221e6d7",
-    "liveURL": "https://tevidentkemp-code.github.io/skiretro91/",
-    "pagesRunId": 47951508550,
-    "pagesRunStatus": "completed",
-    "pagesRunConclusion": "success",
-    "finalCandidateRecheck": "passed",
-    "finalViewports": [
-      {
-        "width": 320,
-        "height": 430,
-        "orientation": "portrait",
-        "observations": [
-          "Sticky New Run rectangle top345/bottom389 stayed inside panel top129/bottom399.",
-          "Map/HUD bottom276 and Brake/Hop top284 retained8px clearance.",
-          "Scroll width matched the viewport."
-        ]
-      },
-      {
-        "width": 390,
-        "height": 664,
-        "orientation": "portrait",
-        "observations": [
-          "Settings Back remained reachable at top568/bottom612.",
-          "Unavailable sensor timeout showed actionable pause guidance.",
-          "Resume hid tiltNotice and removed the pause curtain from the accessibility tree.",
-          "48px touch controls remained available.",
-          "Scroll width matched the viewport."
-        ]
-      },
-      {
-        "width": 1200,
-        "height": 800,
-        "orientation": "desktop",
-        "observations": [
-          "Tilt toolbar controls hidden; original eight toolbar buttons fit one22/23px row.",
-          "Keyboard hint did not overlap the toolbar.",
-          "Scroll width matched the viewport."
-        ]
-      }
-    ],
-    "earlierCandidateViewports": [
-      {
-        "width": 375,
-        "orientation": "portrait"
-      },
-      {
-        "width": 430,
-        "orientation": "portrait"
-      },
-      {
-        "width": 844,
-        "height": 320,
-        "orientation": "landscape"
-      }
-    ],
-    "earlierCandidateScope": "These additional viewports passed before the final cosmetic refinements; the exact final hash is asserted only for finalViewports above.",
-    "consoleReview": "The most recent100 browser error entries, filtered to the game origin, contained no observed game-origin errors.",
-    "limits": "Real desktop Chrome rendering and no-sensor fallback; not physical iPhone Safari, actual iOS permission prompts, hardware steering, multitouch, native rendering, Swift compilation or an exhaustive gameplay playthrough."
-  },
   "releaseGate": {
     "readyForSubmission": false,
-    "gameSHA256": "79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a",
-    "buildInputsSHA256": "b3398915db0902f72df916d91e451cc72e13794fc121d9610677e2e41a182ac9",
+    "gameSHA256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666",
+    "buildInputsSHA256": "6fbc9881d451017c3c6584e75d4b8909fbf54d855ffb63d94e1dae82d90f9b0a",
     "outstanding": [
       "Complete bundleIdentifier.",
       "Complete appleDeveloperTeamId.",
@@ -162,15 +213,40 @@
       "testFlight: Install the processed TestFlight build and repeat the release smoke checklist."
     ]
   },
-  "supersededBy": {
-    "date": "2026-12-08",
-    "webCommit": "a1dc9c239804a2375cf8569f1d6afa9dc80275f0",
-    "pagesRun": "47955497259",
-    "gameSHA256": "01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279",
-    "buildInputsSHA256": "e24d2fdf8b50e0eebabaaa47d254ec6d04ad90d454a58be6e25fbcc26fb1c043",
-    "targetedChecksPassed": 45,
-    "targetedChecksFailed": 0,
-    "testEnvironment": "Repository JS harness run through a JS-isolate Node-module adapter; not a fresh full npm test or browser/device run",
-    "layout": "classic + four-button tilt"
+  "publicWeb": {
+    "commit": "6661c4af8c3b2528fc7cec253fd0519ad0ffcc36",
+    "url": "https://tevidentkemp-code.github.io/skiretro91/",
+    "gameGitBlob": "efe285f22eb24a84995ee8772e0681cf5e157e65",
+    "status": "published_and_verified",
+    "pagesRunId": 48129207212,
+    "pagesStatus": "completed",
+    "pagesConclusion": "success",
+    "verifiedPlayURL": "https://tevidentkemp-code.github.io/skiretro91/index.html?v=resort-ux-3",
+    "http": [
+      {
+        "url": "https://tevidentkemp-code.github.io/skiretro91/",
+        "status": 200,
+        "bytes": 1098734,
+        "sha256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666"
+      },
+      {
+        "url": "https://tevidentkemp-code.github.io/skiretro91/index.html?v=resort-ux-3",
+        "status": 200,
+        "bytes": 1098734,
+        "sha256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666"
+      },
+      {
+        "url": "https://tevidentkemp-code.github.io/skiretro91/sw.js",
+        "status": 200,
+        "bytes": 1813,
+        "sha256": "eab9021cdc7b17f84de791fe56bbbd27c7d1ca2d59a4e516b14bb6f6cae89735"
+      },
+      {
+        "url": "https://tevidentkemp-code.github.io/skiretro91/manifest.webmanifest",
+        "status": 200,
+        "bytes": 585,
+        "sha256": "e811e978cec61660775b093bf9be4721f84ae9336d04be2746529cf866487c36"
+      }
+    ]
   }
 }

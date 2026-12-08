@@ -48,7 +48,7 @@ function prepareActivity(h, mode) {
 
 for(const [open,close] of [['showSettingsOverlay','btnCloseSettings'],['showMissionsOverlay','btnCloseMissions']]) {
   for(const how of ['button','toggle','escape']) test(`title restored after ${open}/${how}`,()=>{
-    const h=makeHarness();h.api[open]();
+    const h=makeHarness();h.api.showTitleOverlay();h.api[open]();
     if(how==='button')h.elements.get(close).click();
     else if(how==='toggle')h.api[open]();
     else h.dispatch('keydown',{code:'Escape',target:h.document.activeElement});
@@ -60,7 +60,7 @@ test('resort selector is restored after Passport',()=>{
   const h=makeHarness();h.api.selectedGameMode='resort';h.api.showResortSelectOverlay();
   h.api.showPassportOverlay();h.elements.get('btnClosePassport').click();
   assert.equal(h.api.state.mode,'title');assert.ok(visible(h));
-  assert.match(h.elements.get('overlayTitle').textContent,/13-Mountain Ski Network/);
+  assert.match(h.elements.get('overlayTitle').textContent,/Resort Select/);
 });
 for(const mode of ['finished','day_end','eaten'])for(const how of ['button','toggle','escape']) {
   test(`${mode} result restored after Passport/${how}`,()=>{
@@ -126,7 +126,7 @@ test('dialog Tab traversal wraps only at the ends, no map shortcut interception'
   assert.equal(h.document.activeElement,controls.at(-1));
 });
 test('mode/resort choices are semantic buttons with pressed state',()=>{
-  const h=makeHarness();let cards=h.elements.get('overlayBody').querySelectorAll('.mode-card');
+  const h=makeHarness();h.api.showTitleOverlay();let cards=h.elements.get('overlayBody').querySelectorAll('.mode-card');
   assert.equal(cards.length,3);assert.ok(cards.every(c=>c.tagName==='BUTTON'));
   cards.find(c=>c.getAttribute('data-mode')==='slalom').click();
   assert.equal(h.api.selectedGameMode,'slalom');

@@ -1,5 +1,5 @@
 {
-  "buildInputsSHA256": "e24d2fdf8b50e0eebabaaa47d254ec6d04ad90d454a58be6e25fbcc26fb1c043",
+  "buildInputsSHA256": "6fbc9881d451017c3c6584e75d4b8909fbf54d855ffb63d94e1dae82d90f9b0a",
   "files": [
     {
       "file": "ios/SkiRetro.xcodeproj/project.pbxproj",
@@ -79,11 +79,11 @@
     },
     {
       "file": "www/index.html",
-      "sha256": "01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279"
+      "sha256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666"
     },
     {
       "file": "www/manifest.webmanifest",
-      "sha256": "2e9da0dc0027f0216561481cb26bb392c720d8fddbbf3f6adf6a11ec821a0393"
+      "sha256": "e811e978cec61660775b093bf9be4721f84ae9336d04be2746529cf866487c36"
     },
     {
       "file": "www/qa/portrait.html",
@@ -91,7 +91,7 @@
     },
     {
       "file": "www/sw.js",
-      "sha256": "8da586836a2ee8d07e8e3a147d5356f13d47e0e6467f81f72635ae626f3a9923"
+      "sha256": "eab9021cdc7b17f84de791fe56bbbd27c7d1ca2d59a4e516b14bb6f6cae89735"
     }
   ]
 }

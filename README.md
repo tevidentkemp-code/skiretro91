@@ -1,6 +1,6 @@
 # SkiRetro ’91
 
-Repaired game source and an offline iPhone release candidate, updated on 8 December 2026 for portrait play and optional tilt steering.
+SkiRetro ’91 with an animated arcade launch, full-height Resort phone UX and optional tilt steering, updated 8 December 2026. The offline iPhone project is included as a release candidate.
 
 [Play SkiRetro ’91 online](https://tevidentkemp-code.github.io/skiretro91/) · [Public web repository](https://github.com/tevidentkemp-code/skiretro91)
 
@@ -12,15 +12,18 @@ The `iphone-source` branch contains this complete development project, including
 - `baseline/RetroSki91.original.html` is the unchanged uploaded source.
 - `ios/SkiRetro.xcodeproj` is the iPhone app project. It bundles `www` directly; there is no separate native copy of the game to keep in sync.
 - `docs/HOW_TO_USE.md` explains play, saves and controls.
+- `docs/RESORT_UX.md` describes the camera, pause, navigation, audio and startup contracts.
 - `docs/HANDOVER.md` explains the implementation, tests and remaining release work.
 - `docs/RELEASE_CHECKLIST.md` defines the device and App Store checks.
 - `docs/PORTRAIT_TILT.md` documents portrait layout, motion permission, calibration, sensitivity, native/browser contracts and the device test matrix.
 
 ## Play on iPhone
 
-Open the live link in Safari and hold the phone upright. Tap **Tilt**, allow Motion & Orientation if asked, then hold still briefly in your comfortable playing position. Tip left or right to carve; return to the calibrated centre to ski straight. **Centre** recalibrates; Settings adjusts sensitivity. If you enable or recentre Tilt while skiing, tap **Resume** after setup.
+Open the live link in Safari and hold the phone upright. Tap **START**, choose **Resort**, choose a mountain and tap **Ski**. In **Pause → Tilt**, allow Motion & Orientation if asked, then hold still briefly in your comfortable playing position. Tip left or right to carve; return to the calibrated centre to ski straight. **Centre** recalibrates; Settings adjusts sensitivity. If you enable or recentre Tilt while skiing, tap **Resume** after setup.
 
-The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard. Tilt remains optional and sensitivity is saved.
+Resort uses the full phone viewport with one Pause menu. Map, Jobs, Passport, backpack, sound, tilt and Settings are all there. The camera is closer at low speed and eases out at speed. The small radar is simplified; faint green dots on the snow point toward your tracked target or next lift/tunnel entrance. They are directional guidance, not obstacle-avoiding pathfinding.
+
+Calibrated tilt skiing puts Jump at bottom left and Brake, Plow and Tuck down the right edge. Turning Tilt off, unavailable motion or non-ski activities restores direction controls. Stopped sidesteps require Tilt off or a keyboard. The startup screens include Continue Day/Run and sound controls; START activates audio from your tap. Saved mute and volume choices remain respected. Free Roam and Slalom retain their gameplay HUD and mechanics.
 
 ## Run the web version
 
@@ -42,7 +45,7 @@ npm test
 
 The test harness executes the real game logic with lightweight substitutes for DOM, canvas, audio and storage. These checks establish logic results, not actual browser rendering, sound quality, native compilation or iPhone performance.
 
-8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open. See `docs/TEST_RESULTS.md`.
+The current Resort update has a complete Node regression run and a separate rendered Chrome review. See `docs/TEST_RESULTS.md` for exact checks, build fingerprints, viewport observations and publication receipts. Native compilation, physical iPhone motion/audio/touch and device performance remain separate open checks.
 
 ## Build for iPhone
 

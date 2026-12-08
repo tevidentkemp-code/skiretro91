@@ -1,6 +1,6 @@
 # SKI GAME — HOW TO USE
 
-SkiRetro ’91 portrait and tilt release candidate, 8 December 2026.
+SkiRetro ’91 Resort mobile UX release candidate, 8 December 2026.
 
 ## Open the game
 
@@ -16,6 +16,12 @@ Open http://127.0.0.1:8767/index.html in your browser. Keep using the same brows
 
 The iPhone project is included for Xcode. A compiled, signed iPhone/TestFlight build has not yet been produced in this environment. The native build instructions are in ios/README.md.
 
+## Start playing
+
+Tap **START** on the animated title, then choose a mode. Resort opens its resort selector. Free Roam and Slalom show a short briefing before launch; Slalom then waits at the start gate for Ready to Race. Back returns one step. Settings and Passport return to the screen you opened them from.
+
+Tap **SOUND ON/OFF** on the launch screens to change audio. START activates sound in your tap. A saved muted preference stays muted. If you hear nothing, open Settings, check the effects/music volumes, and tap **Test Sound**. After leaving another app, Resume allows the audio context to recover. Physical iPhone sound output remains a release check.
+
 ## Choose your game
 
 - Free Roam: ski an open mountain, use parks and lifts, and see how far you can travel. The Yeti appears after 1,200 metres.
@@ -25,16 +31,18 @@ The iPhone project is included for Xcode. A compiled, signed iPhone/TestFlight b
 
 ## iPhone and touch controls
 
-The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
+Resort fills the phone viewport. **Pause** is the single menu button: it contains Map, Jobs, Passport, your backpack, Settings, Sound, Tilt and Centre, New Run and Mode Menu. Open a detail screen, close it to return to Pause, then tap Resume to continue the same activity. Free Roam and Slalom keep their existing in-game controls.
+
+While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack on the right. Manual turn buttons and canvas steering are disabled in this layout. Turning Tilt off, unavailable motion, walking or vehicle activities restore direction controls. Stopped side steps require Tilt off or a keyboard.
 
 ### Enable tilt steering
 
-1. Hold your phone comfortably in portrait and tap **Tilt** in the top toolbar, or **Enable tilt** in Settings.
+1. Hold your phone comfortably in portrait and open **Pause → Tilt**, or **Pause → Settings → Enable tilt**. Before a run, use Settings on the launch screens.
 2. Allow **Motion & Orientation** if Safari asks. Hold still briefly until the status says Tilt is ready.
 3. Tip the phone left or right to carve. Return to the position you calibrated to ski straight; larger movements make sharper turns.
 4. If you enabled Tilt during a run, tap **Resume** after calibration.
 
-Tap **Centre** whenever you change your grip or resting position. Recentring during skiing pauses the run; hold still, then Resume. Settings → Tilt steering has a **Sensitivity** slider from 60% to 160%; higher values need less movement. The default is 100%.
+Tap **Pause → Centre** in Resort whenever you change your grip or resting position. Recentring during skiing pauses the run; hold still, then Resume. Settings → Tilt steering has a **Sensitivity** slider from 60% to 160%; higher values need less movement. The default is 100%.
 
 Tilt changes skiing direction only. Use **Jump** on the left; **Brake**, **Plow** and **Tuck** on the right. Keyboard turns still take priority. Tap Tilt off for manual steering and stopped side steps; the original direction pad returns for walking and Basher driving.
 
@@ -77,6 +85,10 @@ The 13 areas form four travel groups:
 - St. Anton, St. Christoph and Lech.
 - Steamboat Springs, Morningside and Howelsen.
 - Zell am See, Schüttdorf, Viehhofen and Kaprun.
+
+Open **Pause → Map** to choose a destination. The small radar prioritizes your skier, nearby useful places and the next target. **Pause → Radar** switches Nearby and Mountain views. Faint green dots on the snow guide you toward the current destination or the next lift/tunnel entrance. They show direction, not a guaranteed obstacle-free route.
+
+The camera is closer when moving slowly and eases out as speed rises. Reduced-motion preference keeps the camera fixed. Mood and action notices sit clear of your thumb controls; full stats and supplies stay in Pause.
 
 Use the map to choose a destination. Follow the offered pass or bus connection, then confirm travel. Travel advances the day clock. Every timed resort activity ends the day at 17:00.
 

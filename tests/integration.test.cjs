@@ -24,6 +24,7 @@ test('disabled haptics stay disabled in native and browser environments', () => 
 
 test('quick start can be dismissed persistently without starting or modifying a run', () => {
   const h = makeHarness();
+  h.api.showTitleOverlay();
   const guide = h.document.getElementById('quickStartGuide');
   assert.ok(guide); assert.notEqual(guide.getAttribute('open'), null);
   const before = h.api.state;

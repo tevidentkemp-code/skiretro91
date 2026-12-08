@@ -37,9 +37,18 @@ function makeHarness(options={}) {
     click(){if(!this.disabled)this.emit('click');}
     setAttribute(k,v){this.attributes[k]=String(v);if(k==='class'){this.classList.add(...String(v).split(/\s+/));}if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=String(v);if(k==='value')this.value=String(v);}
     getAttribute(k){return this.attributes[k]??null;}
-    appendChild(el){this.children.push(el);return el;}
-    append(...els){this.children.push(...els);}
-    replaceChildren(...els){this.children=els;}
+    appendChild(el){
+      if(el.parentNode)el.parentNode.children=el.parentNode.children.filter(child=>child!==el);
+      this.children.push(el);el.parentNode=this;
+      const register=node=>{if(node.id)elements.set(node.id,node);node.children.forEach(register);};
+      register(el);return el;
+    }
+    append(...els){els.forEach(el=>this.appendChild(el));}
+    replaceChildren(...els){
+      const unregister=node=>{if(node.id&&elements.get(node.id)===node)elements.delete(node.id);node.children.forEach(unregister);};
+      this.children.forEach(el=>{el.parentNode=null;unregister(el);});this.children=[];
+      this.append(...els);
+    }
     remove(){}
     focus(){document.activeElement=this;}
     setPointerCapture(){}

@@ -2,7 +2,7 @@
 
 ## Objective and preservation rule
 
-Prepare the supplied SkiRetro ’91 game for an iPhone App Store release, fixing the audited defects across seven work groups. The 8 December 2026 update adds portrait-first iPhone play and optional left/right tilt steering. Preserve the original skiing content and tuning except for deliberate correctness fixes and the explicitly requested input/layout changes. Do not rewrite the game or remove its missions, resorts, modes, music or pixel art as a shortcut to shipping.
+Prepare the supplied SkiRetro ’91 game for an iPhone App Store release, fixing the audited defects across seven work groups. The 8 December 2026 update adds full-height Resort phone UX, a consolidated Pause menu, speed-responsive camera, clear navigation, reliable gesture-based audio activation and an original animated arcade launch flow. Optional left/right tilt steering is retained. Preserve the original skiing content and tuning except for deliberate correctness fixes and the explicitly requested input/layout changes. Do not rewrite the game or remove its missions, resorts, modes, music or pixel art as a shortcut to shipping.
 
 The unchanged source is baseline/RetroSki91.original.html, SHA-256 e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f. The runtime source is www/index.html. There are three modes, 13 areas, 40 missions and 76 mission steps. Tests protect 157 content/tuning declarations against the original source.
 
@@ -25,11 +25,11 @@ The unchanged source is baseline/RetroSki91.original.html, SHA-256 e6f990591602d
 
 ## Web publication
 
-The live web URL is https://tevidentkemp-code.github.io/skiretro91/ and the repository is https://github.com/tevidentkemp-code/skiretro91. Current main commit `a1dc9c239804a2375cf8569f1d6afa9dc80275f0` deployed successfully via Pages run `47955497259`. Game SHA-256 `01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279` calculated from the current main file. Served bytes and rendered interaction checks remain separate.
+The live web URL is https://tevidentkemp-code.github.io/skiretro91/ and the repository is https://github.com/tevidentkemp-code/skiretro91. Exact public commit, Pages deployment, served-byte fingerprint and browser observations are recorded in docs/TEST_RESULTS.md and docs/verification-report.json. Served bytes and rendered interaction checks are separate evidence.
 
 The public `main` branch contains the web bundle. The `iphone-source` branch contains the complete development project with native source, tests, build tools and release checks. Its tree is curated separately; private Drive links and the internal workbook are excluded. Keep signing material and private project records out of both public branches. The native project bundles `www`, so the source branch retains that directory structure.
 
-GitHub Pages uses the main branch, root folder. Relative asset URLs support `/skiretro91/`. The portrait/tilt candidate bumps the worker cache to `skiretro91-classic-tilt-3`, prefers portrait in the manifest, and lets an existing game finish before a new worker activates. Verify content retrieval and deploy success for the exact public head. Confirm live interaction separately from an HTTP/content check.
+GitHub Pages uses the main branch, root folder. Relative asset URLs support `/skiretro91/`. The worker uses a deployment-scope cache prefix and `resort-ux-1` version, prefers portrait in the manifest, and lets an existing game finish before a new worker activates. Only entry-page navigation can replace the offline game; QA pages and other deployment scopes stay separate. Network failures and unsuccessful server responses use the cached entry. Verify content retrieval and deploy success for the exact public head. Confirm live interaction separately from an HTTP/content check.
 
 ## Repair design
 
@@ -55,9 +55,11 @@ Persistence validates input, handles storage failure, rolls back failed durable 
 
 HD text positioning uses actual canvas-to-CSS scaling, with safe-area handling and responsive menu/touch layouts. Touch pointers are released on cancellation, activity changes and interruptions. Canvas mode reveals a four-direction pad for Basher driving. Choice cards are semantic buttons; sliders are named; focus handling preserves keyboard control operation.
 
-The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard. Narrow-screen virtual width remains 240 units; resizing does not recreate the run.
+Resort uses a full-height phone view with one Pause button, a compact radar and live status, and an action lane clear of thumb controls. The Pause menu exposes all former toolbar actions, full statistics and backpack use. It preserves actual activity-overlay DOM nodes while visiting details so event handlers survive return. Short phone heights prioritize contextual actions and urgent conditions over secondary telemetry. Other modes retain their existing gameplay HUD.
 
-Tilt is an optional adapter to the original seven discrete headings, with the existing browser DeviceOrientation and native Core Motion bridges. Calibration, sensitivity, smoothing, hysteresis and existing physics are unchanged. The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
+Tilt is an optional adapter to the original seven discrete headings. Calibration, sensitivity, smoothing, hysteresis and physics are retained. Calibrated tilt skiing uses Jump at bottom left and Brake/Plow/Tuck at bottom right, without manual turn buttons or canvas steering. Tilt off, failed/unavailable motion and non-ski activities restore directions; keyboard turns retain priority. Stopped sidesteps require Tilt off or keyboard. Narrow virtual width remains 240 units; resizing preserves the run.
+
+The launch shell has explicit arcade/modes/info/resorts states, connected-node guards, gesture-based sound activation, preserved Continue and proper back/detail return. The camera transforms only the world, including culling, HD labels and inverse click projection. Existing route data supplies the dotted snow guidance and compact map. Read docs/RESORT_UX.md before altering these integrations.
 
 ### 6. Performance and polish
 
@@ -75,7 +77,7 @@ The wrapper blocks interaction until save recovery has been checked. A failed or
 
 ## How to continue
 
-8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open.
+The Resort update has a complete Node regression run and a separate rendered Chrome review. Read docs/TEST_RESULTS.md for the exact build, counts, observed viewports and remaining hardware limits; older classic-layout receipts in Git history do not describe this revision. Native compilation and physical iPhone verification remain open.
 
 1. Read docs/TEST_RESULTS.md and the BUILD LOG workbook before changing source. Confirm the exact source/build fingerprints.
 2. Run npm test. If a regression appears, reproduce it in the real source, fix its cause, and add only the test needed to protect that behaviour.

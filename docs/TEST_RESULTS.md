@@ -1,114 +1,111 @@
-# SkiRetro ’91 verification results — current classic tilt revision
+# SkiRetro ’91 verification — Resort mobile UX
 
-8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open.
+**8 December 2026 · Release candidate 1.0.0-rc.3**
 
-- Web commit: `a1dc9c239804a2375cf8569f1d6afa9dc80275f0`
-- Pages run: `47955497259` succeeded.
-- Game SHA-256: `01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279`
-- Build-input SHA-256: `e24d2fdf8b50e0eebabaaa47d254ec6d04ad90d454a58be6e25fbcc26fb1c043`
-- Layout: The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
+**259 automated checks passed across all 17 regression files, plus the full 40-mission / 76-step content scan.** The exact runtime/native inputs were identical before and after the complete `npm test` run. A separate rendered Chrome review exercised the new launch flow, Resort play, Pause, route guidance, touch fallback and Settings sound preview.
 
-## Historical results — superseded portrait-grid candidate
+This is a verified web update with explicit remaining iPhone release gates. No Swift binary, physical iPhone session or TestFlight build was produced in this environment.
 
+## Exact build and publication
 
-**8 December 2026 — 176 automated regression checks passed, plus the full mission-content scan: 11/11 test files passed.** The scan found no issues across 40 missions and 76 steps. This is the portrait and tilt source candidate, version `1.0.0-rc.2`. Native compilation and physical iPhone release checks remain open.
+Published at [Play SkiRetro ’91](https://tevidentkemp-code.github.io/skiretro91/index.html?v=resort-ux-3).
 
-## Tested build
+- Public commit: [`6661c4af8c3b2528fc7cec253fd0519ad0ffcc36`](https://github.com/tevidentkemp-code/skiretro91/commit/6661c4af8c3b2528fc7cec253fd0519ad0ffcc36).
+- [GitHub Pages run 48129207212](https://github.com/tevidentkemp-code/skiretro91/actions/runs/48129207212): completed successfully.
+- Both the root URL and versioned play URL returned HTTP 200 with the exact tested game bytes. The served worker and manifest also matched their source hashes.
+- Native/web build-input SHA-256: `6fbc9881d451017c3c6584e75d4b8909fbf54d855ffb63d94e1dae82d90f9b0a`.
+- Captured verification-output SHA-256: `0e7b35d5e14171907c5f58d9e0e33a4ee0e5d8d2262deb8f16d00a4b664f2060`.
 
-- Game source: `www/index.html`
-- Game SHA-256: `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`
-- Native/web build-input SHA-256: `b3398915db0902f72df916d91e451cc72e13794fc121d9610677e2e41a182ac9`
-- Original source SHA-256: `e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f`
-- Reproduce: `npm test` with Node.js 18 or later, from the project root.
-- Full output: `docs/verification-output.txt`. Machine-readable receipt: `docs/verification-report.json`.
-- Complete native/web input inventory: `docs/BUILD_FINGERPRINT.json`.
-- The 23 runtime/native input fingerprints were identical immediately before and after the full test run. All test processes exited successfully. The captured output includes the environment's non-fatal npm proxy-configuration warning.
+- Game source: `www/index.html`.
+- Game SHA-256: `401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666`.
+- Game bytes: 1,098,734.
+- Original supplied source SHA-256: `e6f990591602d56bc6a97657ef18bc04a97f3f8b7af59bf807bd86438579772f`.
+- Complete 23-file native/web input inventory: `docs/BUILD_FINGERPRINT.json`.
+- Full captured output: `docs/verification-output.txt`.
+- Machine-readable test, browser, publication and release-gate receipt: `docs/verification-report.json`.
+- Reproduce from the project root with Node.js 18 or later: `npm test`. No package installation is needed.
 
-## Results
+## Automated results
 
 | File | Passed checks | Scope |
 | --- | ---: | --- |
-| content.test.cjs | 17 | Unchanged original source; maps, missions, sprites, music, equipment and tuning definitions |
-| integration.test.cjs | 4 | Native/browser haptics, disabled settings, quick-start controls, paused mission save/restore |
-| interface.test.cjs | 58 | Overlay return, single actions, activity pause, day closing, touch cleanup, focus, display-coordinate calculations and render work |
-| native-bridge.test.cjs | 8 | Actual JavaScript extracted from the Swift host: one suspend capture, explicit resume, valid-primary recovery and future-save protection |
-| native-motion.test.cjs | 7 | Actual native motion-event JavaScript, four screen-angle fixtures, stale delivery rejection, status contract and native source/configuration guards |
-| physics.test.cjs | 17 | Every generated lift arrival, collision sweeps, gates, repeat solid obstacles, jump/invulnerability, hazard timers and relocation boundaries |
-| portrait.test.cjs | 12 | Square-pixel canvas calculations, original large-screen sizing, reflow preservation, zero-size guard, expandable HUD and retained controls |
-| progression.test.cjs | 22 | Mission identity, full reset, atomic saves, storage failure, all-world restoration, native imports and recovery |
-| release.test.cjs | 2 | Release gate rejects missing evidence, removed requirements, changed native inputs and changed archive bytes |
-| tilt.test.cjs | 29 | Direction math, permission/cancellation, calibration, sensitivity, touch priority, original physics interactions, lifecycle, rotation and failure fallback |
-| mission-content.test.cjs | Full content scan | 40 missions, 76 steps, 13 areas, four travel groups; no reference/content issues |
+| content.test.cjs | 17 | Original content/tuning declarations, maps, missions, art, music, equipment and source baseline |
+| integration.test.cjs | 4 | Native/browser haptics, settings, start controls and paused mission restoration |
+| interface.test.cjs | 58 | Overlay return, activity pause, one action per gesture, day closing, focus, touch cleanup and display coordinates |
+| mobile-audio.test.cjs | 22 | Gesture unlock, mute/zero volume, suspended/interrupted/closed context recovery, race guards and bounded Settings preview |
+| native-bridge.test.cjs | 8 | JavaScript embedded in the actual Swift host, save recovery ordering and future-save protection |
+| native-motion.test.cjs | 7 | Native motion dispatch contract, four screen angles, stale samples and configuration guards |
+| offline.test.cjs | 5 | Deployment cache isolation, QA-navigation protection, offline entry and unsuccessful-server fallback |
+| physics.test.cjs | 17 | Generated lift exits, swept collisions, gate crossing, solid objects, jumps, timers and relocation |
+| portrait.test.cjs | 12 | Canvas aspect, narrow virtual width, reflow preservation, zero-size guard and retained controls |
+| progression.test.cjs | 22 | Mission identity, complete saves, reset, storage failure, all-world restoration and recovery |
+| release.test.cjs | 2 | Missing/removed evidence, changed native inputs and changed archive bytes cannot pass release |
+| resort-camera-navigation.test.cjs | 18 | Smooth render-only zoom, labels/culling, exact inverse tap projection, radar priority and snow guidance |
+| resort-interface.test.cjs | 20 | Consolidated Pause, preserved activity handlers/timers, backpack/actions and compact-height layout budgets |
+| startup.test.cjs | 14 | Arcade/modes/briefings/resorts, Continue, back/focus, stale actions, sound preference and reduced motion |
+| tilt-layout.test.cjs | 4 | Four-action tilt layout and manual/non-ski/missing-sensor fallback |
+| tilt.test.cjs | 29 | Direction math, permission, calibration, sensitivity, input priority, lifecycle and failure handling |
+| mission-content.test.cjs | Content scan | 40 missions, 76 steps, 13 areas and four travel groups; no issues |
 
-The ten counted regression files total 176 checks: the existing 128 plus 12 portrait, 29 tilt and 7 native motion checks. The eleventh file performs the mission-content scan. All eleven files completed successfully in the final captured run.
+The 16 counted files total 259 checks; the seventeenth performs the content scan. All 17 processes exited successfully. The harness executes the production inline JavaScript using DOM, canvas, storage, audio, timer and sensor test doubles. Its native bridge checks execute embedded JavaScript and inspect native source/configuration; they do not execute Swift, UIKit, WebKit or the iOS filesystem.
 
-## Preservation and behavioural evidence
+## Preservation and integration
 
-- All 157 protected original content/tuning declarations match the supplied game. The three modes, 13 areas, 40 missions, original music and pixel art remain present.
-- All 83 generated lift arrivals across 13 resorts and eight lift styles unload without a self-collision and retain the original one-time completion reward. Other lifts and ordinary pylons remain solid.
-- Collision and movement checks pass at simulated 20, 30, 60 and 120 Hz display rates, with normal and boosted movement. The simulation retains the original 60 Hz tuning.
-- Close-call rewards occur once, solid trees remain collidable on later contact, ramps keep their one-shot activation, and jump/invulnerability protection remains intact.
-- New-process saves restore every resort's generated geometry. Free Roam and Slalom also restore their generated worlds. Lift queues/rides, vehicle and battle references, mission deadlines, heat, wallet and telemetry are retained.
-- Interrupted activities remain paused. Returning through Map, Pause, Menu, title Passport and Continue preserves the real mission timer and step.
-- Failed durable purchases roll back. Valid previous saves recover damaged current saves as whole bundles. Unsupported newer formats remain protected. Native suspend captures once instead of repeatedly serialising the same world.
-- Targeted final readbacks checked the start label after switching modes, Free Roam/Slalom launch handlers and the explicit full-reset wording.
-- Portrait canvas calculations preserve square pixels and the original narrow-screen virtual world width. Reflow retains the same run, coordinates, heading, speed and held controls. The rotate-to-landscape gate is removed and Pack + stats exposes the collapsed HUD details.
-- Tilt reproduces left/right signs for all four screen angles, handles upright Euler representations, calibrates a comfortable centre, rejects invalid/stale readings and uses smoothing plus dead-zone hysteresis. Sensitivity persists; enabled/permission state is not assumed after a reload.
-- Held turn buttons and keyboard keys override Tilt. Existing steering delay, intoxication/gear effects, Brake, Plow, Tuck, Jump and stopped stepping remain covered. Tilt does not supply input to non-ski activities, menus or pause.
-- Permission denial/rejection/cancellation, no sensor data, unstable calibration and native error paths retain visible touch fallback. Interrupted or rotated runs remain paused until Resume, with a fresh neutral calibration.
+- All 157 protected original content/tuning declarations match the supplied baseline. The original three modes, 13 areas, 40 missions, equipment prices, music and pixel art remain present.
+- All 83 generated lift arrivals across 13 areas and eight lift styles retain their safe exit and one-time reward checks. Other infrastructure remains collidable.
+- Fixed-step skiing/collision checks pass at simulated 20, 30, 60 and 120 Hz display rates. The existing 60 Hz tuning is retained.
+- Save/recovery checks cover generated worlds in all modes, activity references, wallet, mission progress/deadlines, interruptions, malformed saves and failed durable writes. The save format remains unchanged by this UX update.
+- Resort camera zoom affects presentation only. World art, culling, HD labels and input hit tests use the same camera; non-Resort projection stays at its existing scale.
+- Pause submenus retain the actual activity DOM nodes and handlers. Returning from Map/Jobs/Settings/Passport goes to Pause, then Resume returns to the underlying activity without advancing its timers.
+- Title animation uses deterministic decorative positions rather than gameplay randomness. Reduced motion stops decorative animation and keeps the camera fixed. No new game engine, external artwork or runtime dependency was added.
+- Audio preview has its own short allowance while paused; gameplay sounds/music keep their normal pause guard. Closing Settings, muting, zero volume, backgrounding and timeout cancel that preview. A stale button or late promise cannot replay it.
 
-These checks found no regression in the tested behaviours. They do not establish that every possible play session is free of regressions.
-
-## Native source and packaging review
-
-Independent review covered the Swift bridge/API usage, save recovery ordering, navigation generations, background-task callbacks and reset cleanup. The earlier candidate's static packaging checks covered three plists, the shared Xcode scheme, the bundled game path, shell syntax and all nine AppIcon entries; unchanged assets remain identified by their hashes in the input inventory.
-
-The portrait/tilt update adds portrait to the supported native orientations and a motion-use description. Its native motion checks validate those configuration entries, the UIKit-to-WebKit angle mapping, explicit start/stop messages, lifecycle guards, a single in-flight JavaScript sample and stale-delivery rejection. Core Motion is designed to poll fresh gravity at 30 Hz and stop when inactive or disabled; actual hardware operation has not been observed here.
-
-The bridge tests execute the JavaScript embedded in the actual Swift file. They do not execute Swift, UIKit, WebKit or the iOS filesystem.
-
-The earlier simulator build attempt exited with the explicit prerequisite message: this environment needs a Mac with Xcode and its iOS platform installed. That limitation remains. **No native binary was compiled, signed, installed or uploaded for this candidate.**
+These checks found no regression in the tested behavior. They are not a guarantee about every possible play session.
 
 ## Rendered browser review
 
-**Final public-browser recheck passed** for game SHA-256 `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`, published as commit [`c4ca32115be07a7b46ae4c7118f64412d221e6d7`](https://github.com/tevidentkemp-code/skiretro91/commit/c4ca32115be07a7b46ae4c7118f64412d221e6d7). [Pages run 47951508550](https://github.com/tevidentkemp-code/skiretro91/actions/runs/47951508550) completed successfully. The live game is https://tevidentkemp-code.github.io/skiretro91/.
-
-The root agent directly checked the final published candidate in Chrome:
+The root agent inspected the served candidate through a real Chrome browser using an exact-size same-origin iframe. The preview explicitly does not emulate iOS, motion sensors, native safe areas or touch hardware.
 
 | Viewport | Observed result |
 | --- | --- |
-| 320 × 430 portrait | Sticky New Run occupied y=345–389 inside the panel's y=129–399 bounds. Map/HUD ended at y=276; Brake/Hop began at y=284, leaving 8 px clearance. |
-| 390 × 664 portrait | Settings Back remained reachable at y=568–612. The missing-sensor timeout produced actionable pause guidance. Resume hid the tilt notice and removed the pause curtain from the accessibility tree; 48 px touch controls remained available. |
-| 1200 × 800 desktop | Tilt toolbar controls were hidden. The original eight buttons fit one 22/23 px toolbar row, with no keyboard-hint overlap. |
+| 320 × 430 | Arcade START and Continue visible; mode/briefing screens scroll; Free Roam starts; Slalom reaches its start gate and runs after Ready/countdown. Resort map/clock/speed, route/toast and controls fit. Pause has a reachable sticky Resume action. |
+| 390 × 664 | Resort canvas fills the entire 390 × 664 viewport. Earlier classic layout was 382 × 573 at x4/y58: 91 more CSS pixels of game height. Single Pause, 116px radar and 48px manual controls fit; bottom panels clear the thumb controls. |
+| 430 × 739 | Resort cards and primary launch fit legibly. Kaprun direct selection starts stationary at 08:00. Canvas is 430 × 739 and document scroll width is 430. |
+| 844 × 320 | Landscape fallback fits without a forced rotation screen; Pause, map, clock and controls remain accessible. Resizing preserves the current paused day. |
+| 1200 × 800 | Resort retains the centered desktop game window and consolidated Pause presentation. Art, map, live stats and controls remain visible. Buttons were explicitly enabled for this mouse-driven viewport review. |
 
-Scroll width matched the viewport. The most recent 100 browser error entries, filtered to the game's origin, contained no observed game-origin errors. This is a bounded console check, not evidence that every possible runtime path is error-free.
+Additional observed flows:
 
-An earlier portrait candidate also passed rendered checks at widths **375 and 430 pixels**, plus **844 × 320 landscape**. Those observations predate the last cosmetic refinements; the exact final hash is asserted for the three final viewports above. The machine-readable report records both scopes separately and sets `browserReview.finalCandidateRecheck` to `passed`.
+- At 390 × 664, Settings and Map returned to Pause while the clock remained 08:16.
+- Selecting LA MARINE on Map and resuming visibly drew faint green dots on the snow. The nearby radar and compass matched that target.
+- Holding Tuck moved the skier; the live speed reached 21.4 m/s.
+- Tilt setup with no sensor readings timed out to an actionable message and restored manual controls.
+- Continue restored the saved Kaprun day at 08:29 after a page reload.
+- START activated the browser audio engine. Test Sound reported a sent tone from launch Settings and from paused Resort Settings. Muting kept the test off. Returning to Pause after the test retained the 08:33 clock.
+- Bounded error queries filtered to the game origin returned no game-origin errors. Unfiltered logs contained unrelated browser-extension metadata errors.
 
-These are rendered desktop Chrome observations and a real no-sensor fallback flow, separate from the Node VM suite. They do not establish physical iPhone Safari, actual iOS motion permission, hardware steering, native rendering, multitouch behavior or an exhaustive gameplay playthrough.
+The exact final game was then rechecked at **320 × 430 and 390 × 664** using a versioned preview to avoid an earlier cached document. Settings opened at scrollTop 0; the sound sliders, toggles, touch-mode choices and Back measured 44px high without horizontal overflow. The sound test and return worked from launch and paused Resort Settings. The final Resort canvas remained exactly 390 × 664; the day stayed at 08:00 through Pause → Settings → Test Sound → Back. No game-origin error appeared in the bounded console query.
 
-## Open verification gates
+A final smoke check on the public root deployment verified START → Mode Select → Continue, restored the pre-update Val Thorens day at 08:36 with its 120 C wallet, opened Pause → Settings → Test Sound, returned with the clock unchanged, and went back to the arcade title with Continue retained. No game-origin console error appeared in the bounded query.
 
-This environment is Linux and provides no Xcode, Swift compiler, connected iPhone or App Store Connect/TestFlight execution. DOM, canvas, audio, timers, storage and sensor inputs in the automated game harness are test doubles. Public browser review is a separate surface with the limited scope described above.
+The machine-readable receipt distinguishes the broad staged review from the final targeted recheck and public smoke test. Visual review is separate from the automated layout calculations. No claim is made that the physical speaker was heard or that Chrome behavior establishes Safari behavior.
 
-The following remain unverified:
+## Self-review fixes before publication
 
-1. Swift compilation, Xcode asset validation, signing and export.
-2. Actual iPhone WebKit rendering, safe areas, Safari browser bars, Home Screen presentation and real touch-event ordering.
-3. Physical motion permission, left/right sign and calibration comfort, sensor loss, tilt latency and combined touch/tilt input.
-4. Physical audio output, silent switch, haptics, calls, locking, backgrounding and force quit.
-5. Native filesystem recovery, upgrade installation and real interrupted writes.
-6. Device frame time, memory, heat, battery use and long-session save latency, including Tilt on/off comparisons.
-7. Processed TestFlight installation and the final App Store metadata/submission.
+The implementation was split across interface, camera/navigation and mobile-audio agents, then reviewed together. Integration review caught and fixed the portrait card-grid override, world tap projection under camera zoom, activity-handler preservation when leaving Pause, long contextual-label fitting, offline QA-cache contamination risk, missing Settings sound-test UI, undersized Settings touch targets and an inherited Settings scroll offset. Independent source reviews found no remaining material blocker in their reviewed camera/input/pause/audio paths.
 
-`node tools/release-gate.mjs` correctly returns `readyForSubmission: false`. Its outstanding entries identify the actual publisher choices, public URLs, screenshots, exact-build evidence and native/device checks still required. The release evidence file intentionally records these as `not_run`.
+## Open iPhone and App Store gates
 
-Follow `docs/RELEASE_CHECKLIST.md`. Complete local build/device prerequisites, upload to TestFlight, test the processed build, then pass the complete release gate before App Store submission.
+`node tools/release-gate.mjs` correctly returns `readyForSubmission: false`. Its exact outstanding items are recorded in `docs/verification-report.json`; no device evidence was marked passed.
 
-## Project records
+Still required:
 
-The project's shared records include a HOW TO USE document and a BUILD LOG workbook with TASK, BUILD LOG and HANDOVER tabs. The local HOW TO USE and handover files accompany this source. The updated `docs/build-record.json` contains 43 tasks: 32 completed implementation/publication/preparation tasks and 11 open external tasks. Remote record updates and their verification are maintained separately by the publishing agent; this test run does not itself verify remote document contents.
+1. macOS/Xcode compilation, asset validation, real developer team/bundle identifier, signing and archive export.
+2. Actual iPhone Safari/WKWebView rendering, safe areas/browser bars, Home Screen presentation and real multitouch behavior.
+3. Physical motion permission, left/right sign, calibration comfort, latency and combined touch/tilt play.
+4. Speaker/headphone output, silent switch, haptics, calls, lock/background and interruption recovery.
+5. Native save recovery, installed upgrades and interrupted writes.
+6. Frame times, memory, thermal/battery behavior and a sustained device session.
+7. Final publisher/privacy/rights/age/pricing/territory decisions, support/privacy URLs, final-build screenshots and processed TestFlight installation before submission.
 
-The focused control contract, exact tuning values and device matrix are in `docs/PORTRAIT_TILT.md`. A GitHub Pages deployment and fetched game page are evidence of web publication; they are not a physical iPhone playthrough or App Store release.
-
-Original baseline, repaired runtime, native source, tests, release drafts and these records are included in the downloadable project. No claim of App Store approval or zero real-device regressions is made.
+Follow `docs/RELEASE_CHECKLIST.md`, `docs/PORTRAIT_TILT.md` and `docs/RESORT_UX.md`. The project records now describe 52 tasks: 40 completed implementation/publication/preparation tasks and 12 open external decisions or native/device release tasks. The required HOW TO USE document and TASK / BUILD LOG / HANDOVER workbook are maintained alongside the source documentation.

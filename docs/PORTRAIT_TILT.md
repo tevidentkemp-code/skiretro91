@@ -4,17 +4,25 @@ Implementation handover for SkiRetro ’91 `1.0.0-rc.2`, 8 December 2026.
 
 ## Scope and current evidence
 
-The owner selected the classic interface with optional tilt steering, retaining all original content and existing ski physics. The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
+The current candidate optimises **Resort gameplay for iPhone portrait** while retaining the original content, ski physics and optional tilt adapter. Resort uses the full viewport with one floating **Pause** button, compact live telemetry and a clearer radar. Pause exposes Map, Jobs, Passport, Settings, Tilt/Centre, sound, radar view, backpack, a new resort day, the mode menu and Resume. Free Roam and Slalom keep their existing gameplay interface.
 
-8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open. See TEST_RESULTS.md.
+The shared launch flow is an animated arcade title → START → mode selection → mode information or resort selection → game. Resort camera zoom responds to speed without changing collision or steering coordinates. The simplified radar and faint green guidance on the snow support active destinations and mission navigation.
+
+The exact candidate fingerprints, regression counts, rendered browser observations and outstanding verification are maintained in [TEST_RESULTS.md](TEST_RESULTS.md). Earlier classic-interface and portrait-grid results are historical evidence, not proof for the changed candidate. Automated/browser checks do not establish physical iPhone motion, audio or native App Store readiness.
 
 Live web address: https://tevidentkemp-code.github.io/skiretro91/. Public repository: https://github.com/tevidentkemp-code/skiretro91. Deployment of a new candidate must be verified against its exact commit; the earlier successful deployment is not evidence for changed bytes.
 
 ## Portrait layout
 
-The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
+The `resort-session` presentation removes the title strip, scrolling toolbar and status strip from active Resort play. The canvas fills the dynamic viewport; Pause and other overlays account for safe areas. The clock remains visible, speed stays available for speed-trap missions, and complete condition statistics and backpack slots remain accessible in Pause. There is no forced landscape prompt.
 
-At narrow sizes, `resizeCanvas()` keeps the pre-existing minimum virtual world width of 240 units and derives height from the visible aspect ratio. This avoids stretching sprites or changing the world-width dependency used by generation. Larger-screen sizing remains unchanged. A transient zero-size layout is ignored. Resizing never rebuilds the current run or changes position, speed, heading or held keys.
+When Tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in that layout. Turning Tilt off, failed/unavailable motion or non-ski activities restore directional controls. Stopped side steps require Tilt off or a keyboard. The larger Resort action targets retain the existing input handlers.
+
+Mood, direction and discovery cards occupy a lane above the thumb controls and contextual action button. Their text is constrained to the visible width. Below 540px viewport height on narrow screens, the radar becomes more compact, live telemetry prioritises speed/patrol, and healthy mood moves into Pause. A visible contextual action takes priority over the extra compass card; guidance remains on the snow and radar. Urgent condition advice takes priority over a discovery toast. These priorities preserve action access on a short browser viewport without changing the underlying mission or skier state.
+
+Pause detail screens keep simulation and mission clocks frozen. Closing Map, Jobs, Passport or Settings returns to Pause. Existing venue, lift and battle overlays retain their live DOM nodes and event handlers while details are open, so Resume returns to the original activity. Jobs can be inspected during those activities; accepting a new job remains limited to the supported skiing/lookout states. Backpack use in Pause follows the existing item-consumption rules.
+
+At narrow sizes, `resizeCanvas()` keeps the pre-existing minimum virtual world width of 240 units and derives height from the visible aspect ratio. This avoids stretching sprites or changing the world-width dependency used by generation. The separate Resort camera transform changes the rendered view, including world labels and inverse pointer coordinates; it does not retune the simulation. A transient zero-size layout is ignored. Resizing never rebuilds the current run or changes position, speed, heading or held keys.
 
 The manifest prefers `portrait-primary`; this is not a claim that every browser will force orientation. The native app supports portrait plus both landscape orientations. The UI and tilt transform remain valid if the player rotates. Safe-area/notch/home-indicator behavior must still be checked on hardware.
 
@@ -22,7 +30,7 @@ The manifest prefers `portrait-primary`; this is not a claim that every browser 
 
 ## Player flow and browser permission
 
-The player taps **Tilt** in the toolbar or **Enable tilt** in Settings. The game requests motion permission directly inside that click handler, before an `await` or timer can lose the user activation. On browsers exposing `DeviceOrientationEvent.requestPermission()`, only a `granted` result proceeds. Other supporting browsers attach the orientation listener without calling an absent method. Secure-context and API availability checks precede the request. The HTTPS live page is the intended Safari entry point. See the [W3C Device Orientation and Motion specification](https://www.w3.org/TR/orientation-event/) for the API, secure-context and permission model.
+In Resort, the player opens **Pause → Enable tilt**, or uses **Settings → Enable tilt**. Settings is also available from the launch menus; the existing Tilt entry remains available in the other gameplay interfaces where applicable. The game requests motion permission directly inside the enable-button click handler, before an `await` or timer can lose the user activation. On browsers exposing `DeviceOrientationEvent.requestPermission()`, only a `granted` result proceeds. Other supporting browsers attach the orientation listener without calling an absent method. Secure-context and API availability checks precede the request. The HTTPS live page is the intended Safari entry point. See the [W3C Device Orientation and Motion specification](https://www.w3.org/TR/orientation-event/) for the API, secure-context and permission model.
 
 Tilt begins disabled on every full page load. A grant is not inferred from a stored preference. Only sensitivity is retained in `skiretro_tilt_sensitivity`. A generation counter invalidates delayed permission results after cancellation, a touch-mode change or a hidden page. Safari permission-sheet blur without page hiding does not cancel an otherwise valid pending request.
 
@@ -75,7 +83,7 @@ The different entry/exit thresholds provide hysteresis so small hand tremors do 
 
 The existing normal-carving branch moves the heading toward the target one discrete step at a time, using the original steering cooldown. The cooldown retains gear and intoxication effects. The adapter never writes `keys.left` or `keys.right`, and does not alter speed caps, acceleration, collision geometry, equipment prices, rewards, jump or brake mechanics.
 
-Keyboard turns still take priority. The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard. Brake, Plow, Tuck and Jump retain their existing input paths.
+Keyboard turns still take priority. During calibrated tilt skiing, Jump stays on the left and Brake/Plow/Tuck stack on the right; manual turn buttons and canvas steering are inactive. Turning Tilt off, unavailable motion or a non-ski activity restores directional controls. Stopped side steps require Tilt off or a keyboard. Brake, Plow, Tuck and Jump retain their existing input paths. The Resort pause/HUD presentation does not change that control contract.
 
 ## Lifecycle and fallback timing
 
@@ -123,14 +131,15 @@ The host stops motion on inactivity, navigation, reload and failure. Foregroundi
 
 | Area | Automated evidence | Required physical/browser evidence |
 | --- | --- | --- |
-| Portrait geometry | 320/375/390/391/430 px viewport calculations, square pixels, reflow state preservation, zero-size guard | Safari browser bars, actual safe areas, readable overlays, one-handed reach |
-| Controls/HUD | Buttons retained, Pack + stats expansion, no rotation gate | Real multitouch, scrolling/drag-out/pointer cancellation, inventory/action overlap |
+| Portrait geometry | Narrow viewport calculations, square pixels, reflow state preservation, zero-size guard, short/tall HUD lane budgets | Safari browser bars, actual safe areas, readable overlays, one-handed reach |
+| Controls/HUD | Resort single Pause menu, retained controls, paused detail/activity restoration, accessible backpack, bounded HUD text, short-screen priorities | Real multitouch, scrolling/drag-out/pointer cancellation, actual inventory/action overlap |
 | Sensor math | Four screen angles, upright Euler equivalence, invalid inputs | Correct left/right bank in portrait and both landscapes on actual iPhones |
 | Permission | Synchronous request, grant/deny/reject/cancel races, no-data fallback | Actual Safari permission sheet, denied setting recovery and installed Home Screen behavior |
 | Calibration | Jitter rejection, comfortable neutral, dead zone, hysteresis, sensitivity persistence | Grip comfort, hand tremor, natural movement range and perceived latency |
-| Gameplay | Original heading levels/cooldown, touch priority, brake/plow/jump, stopped/non-ski exclusions | Mixed run with tilt and touch across all three modes |
+| Gameplay | Original heading levels/cooldown, touch priority, brake/plow/jump, stopped/non-ski exclusions, paused mission timing | Mixed run with tilt and touch across all three modes |
+| Resort presentation | Render-only camera transform, matching labels/pointer coordinates, compact radar/navigation and HUD priority checks | Camera comfort at changing speed, readable route/radar, foreground hazards and short-phone layout |
 | Lifecycle | Listener cleanup, recalibration after background/rotation, explicit Resume | Lock/unlock, Control Centre, call/audio interruption and real sensor loss |
 | Native | Actual embedded event JavaScript, freshness guards, config/source checks | Xcode Debug/Release build, installed Core Motion stream, permission/fallback behavior |
-| Release | Original 128 checks preserved; 176 total plus mission scan | Exact archive/upgrade/TestFlight checks, performance/thermal/battery measurements |
+| Release | Exact suite results, source fingerprints and mission-content evidence in [TEST_RESULTS.md](TEST_RESULTS.md) | Exact archive/upgrade/TestFlight checks, performance/thermal/battery measurements |
 
 Record device model, iOS/Safari version, build/game hash, orientation, sensitivity, steps, outcome and evidence. Do not convert an unrun hardware row into passed based on synthetic sensor events. Follow `RELEASE_CHECKLIST.md` and the existing release gate for native submission.

@@ -1,12 +1,14 @@
 {
   "name": "skiretro-91",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "private": true,
-  "description": "SkiRetro '91 portrait and tilt-steering web game with bundled iPhone release candidate",
+  "description": "SkiRetro 91 with mobile Resort UX, arcade launch, portrait tilt steering and bundled iPhone release candidate",
   "scripts": {
     "test": "node tests/run-all.cjs",
     "check:release": "node tools/release-gate.mjs",
     "serve": "python3 -m http.server 8766 --directory www --bind 127.0.0.1"
   },
-  "engines": {"node": ">=18"}
+  "engines": {
+    "node": ">=18"
+  }
 }

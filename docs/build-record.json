@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "project": "SKI GAME / SkiRetro ’91",
-  "objective": "Prepare the original game for iPhone App Store release with portrait play and optional tilt steering while preserving its content and existing gameplay tuning.",
+  "objective": "Optimize Resort for iPhone portrait play, consolidate Pause, improve camera/navigation/audio and arcade startup, publish a verified web build, and retain explicit native/device release gates.",
   "groups": [
     {
       "id": 1,
@@ -268,7 +268,7 @@
       5,
       "Restore classic portrait-compatible interface and full HUD",
       "Complete",
-      "Owner requested rollback of portrait grid/HUD collapse; retain safe-area and canvas aspect correction, no rotate gate. 12 targeted portrait checks.",
+      "Owner requested rollback of portrait grid/HUD collapse; retain safe-area and canvas aspect correction, no rotate gate. 12 targeted portrait checks. Historical classic Resort presentation is superseded by the owner-requested full-height Resort UX; other modes retain classic HUD.",
       "Code"
     ],
     [
@@ -388,7 +388,7 @@
       7,
       "Publish playable SkiRetro game through GitHub Pages",
       "Complete",
-      "Current web commit a1dc9c239804a2375cf8569f1d6afa9dc80275f0; Pages run 47955497259 succeeded. Actual device review open.",
+      "Playable GitHub Pages web bundle; exact current commit, deployment and served-byte receipt in TEST_RESULTS.md. Physical device review open.",
       "Code / Project owner"
     ],
     [
@@ -396,16 +396,72 @@
       5,
       "Four-action tilt layout with automatic directional fallback",
       "Complete",
-      "Jump left; Brake / Plow / Tuck right. 45 targeted JS-harness checks passed. Git game blob 07aeb4c5c51de7e64926c49e920fb9ae4e770ff4. Real device review open.",
+      "Jump left; Brake / Plow / Tuck right. Current full-suite tilt and fallback checks passed; exact release evidence in TEST_RESULTS.md. Real device review open.",
       "Code"
     ],
     [
       "G5-11",
       5,
-      "Retest exact classic tilt layout in Safari and native iPhone",
+      "Retest final Resort UX tilt layout in Safari and native iPhone",
       "Needs device",
-      "Confirm actual button positions, tilt feel, fallback, compact viewports and stopped side-step flow.",
+      "Verify physical button clearance, safe areas, tilt feel, permission/fallback and stopped side-step flow on this exact build.",
       "Release owner"
+    ],
+    [
+      "G5-12",
+      5,
+      "Single Resort Pause menu",
+      "Complete",
+      "Pause details preserve underlying activity DOM, input and timers; tests/resort-interface.test.cjs",
+      "Code"
+    ],
+    [
+      "G5-13",
+      5,
+      "Full-height portrait playfield and non-overlapping controls",
+      "Complete",
+      "Scoped Resort HUD, safe areas and compact-height priorities; automated layout budgets plus rendered browser checks in TEST_RESULTS",
+      "Code"
+    ],
+    [
+      "G6-05",
+      6,
+      "Smooth speed-responsive Resort camera",
+      "Complete",
+      "Rendering only, 1.14x to 0.90x; shared labels/culling/inverse tap projection; 18 camera/navigation checks",
+      "Code"
+    ],
+    [
+      "G5-14",
+      5,
+      "Clear compact minimap",
+      "Complete",
+      "Equal-scale local view; bounded/spaced markers; full Map retained",
+      "Code"
+    ],
+    [
+      "G5-15",
+      5,
+      "Green mission guidance on snow",
+      "Complete",
+      "Current route ski leg follows active target; lift/tunnel entry guidance, no obstacle-avoidance claim",
+      "Code"
+    ],
+    [
+      "G6-06",
+      6,
+      "Mobile audio activation and interruption recovery",
+      "Complete",
+      "START gesture and guarded Settings Test Sound; mute/zero-volume and interruption recovery; 22 audio checks; physical iPhone output open",
+      "Code"
+    ],
+    [
+      "G6-07",
+      6,
+      "Animated arcade title and guided launch flow",
+      "Complete",
+      "Original pixel scene; START, modes, briefings/resort selection, Continue, back/focus and duplicate-action guards;14 startup checks",
+      "Code"
     ]
   ]
 }

@@ -1,27 +1,27 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> skiretro-91@1.0.0-rc.2 test
+> skiretro-91@1.0.0-rc.3 test
 > node tests/run-all.cjs
 
 
 --- content.test.cjs ---
-✔ the preserved original matches the uploaded SHA-256 (2.660649ms)
-✔ original maps, missions, music, sprite definitions, equipment costs and numeric tuning remain unchanged (25.518615ms)
-✔ free: generated world updates and renders without invalid player state (97.821046ms)
-✔ slalom: generated world updates and renders without invalid player state (94.922864ms)
-✔ val_thorens: generated world updates and renders without invalid player state (1514.268736ms)
-✔ orelle: generated world updates and renders without invalid player state (933.154712ms)
-✔ les_menuires: generated world updates and renders without invalid player state (902.315189ms)
-✔ st_anton: generated world updates and renders without invalid player state (1040.234424ms)
-✔ st_christoph: generated world updates and renders without invalid player state (917.072906ms)
-✔ lech: generated world updates and renders without invalid player state (963.700673ms)
-✔ steamboat_springs: generated world updates and renders without invalid player state (975.712801ms)
-✔ morningside: generated world updates and renders without invalid player state (965.136084ms)
-✔ howelsen: generated world updates and renders without invalid player state (817.568924ms)
-✔ zell_am_see: generated world updates and renders without invalid player state (1059.167451ms)
-✔ schuttdorf: generated world updates and renders without invalid player state (1077.892092ms)
-✔ viehhofen: generated world updates and renders without invalid player state (1126.690276ms)
-✔ kaprun: generated world updates and renders without invalid player state (1169.701297ms)
+✔ the preserved original matches the uploaded SHA-256 (5.463671ms)
+✔ original maps, missions, music, sprite definitions, equipment costs and numeric tuning remain unchanged (34.202501ms)
+✔ free: generated world updates and renders without invalid player state (161.21618ms)
+✔ slalom: generated world updates and renders without invalid player state (107.383267ms)
+✔ val_thorens: generated world updates and renders without invalid player state (1463.911573ms)
+✔ orelle: generated world updates and renders without invalid player state (895.204735ms)
+✔ les_menuires: generated world updates and renders without invalid player state (915.720196ms)
+✔ st_anton: generated world updates and renders without invalid player state (1014.162556ms)
+✔ st_christoph: generated world updates and renders without invalid player state (955.753549ms)
+✔ lech: generated world updates and renders without invalid player state (1033.015942ms)
+✔ steamboat_springs: generated world updates and renders without invalid player state (987.100787ms)
+✔ morningside: generated world updates and renders without invalid player state (984.919591ms)
+✔ howelsen: generated world updates and renders without invalid player state (831.166045ms)
+✔ zell_am_see: generated world updates and renders without invalid player state (1037.578959ms)
+✔ schuttdorf: generated world updates and renders without invalid player state (1011.558683ms)
+✔ viehhofen: generated world updates and renders without invalid player state (977.675488ms)
+✔ kaprun: generated world updates and renders without invalid player state (1037.43816ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -29,13 +29,13 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 13701.767228
+ℹ duration_ms 13462.775528
 
 --- integration.test.cjs ---
-✔ native haptics use the bridge once, with browser fallback when unavailable (59.224149ms)
-✔ disabled haptics stay disabled in native and browser environments (31.790948ms)
-✔ quick start can be dismissed persistently without starting or modifying a run (25.724942ms)
-✔ a paused mission survives a menu save and Continue Day without restarting it (234.661335ms)
+✔ native haptics use the bridge once, with browser fallback when unavailable (51.963616ms)
+✔ disabled haptics stay disabled in native and browser environments (28.087493ms)
+✔ quick start can be dismissed persistently without starting or modifying a run (32.658002ms)
+✔ a paused mission survives a menu save and Continue Day without restarting it (236.670437ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -43,7 +43,7 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 358.335062
+ℹ duration_ms 355.147779
 
 --- interface.test.cjs ---
 PASS title restored after showSettingsOverlay/button
@@ -233,6 +233,31 @@ PASS selected resort start message and currency instructions use current data
   }
 }
 
+--- mobile-audio.test.cjs ---
+PASS saved mute survives START, pointer, touchend and click; only explicit sound-on enables it
+PASS START resumes and starts the unlock buffer in the same gesture and confirms audio once
+PASS blocked gameplay effects and bar music neither retry resume nor queue a later sound burst
+PASS rejected resume is contained and a later click can successfully retry
+PASS touchend retries an early pointer resume even while its promise is still pending
+PASS interruption stops existing effects and the next gesture restores the same context
+PASS a resume completing after background cannot unmute the app or play START feedback
+PASS pause stops in-flight effects and foreground waits for explicit Resume
+PASS muting stops current effects immediately and a late resume remains muted
+PASS rapid Pause and Resume requests audio resume even before suspend has changed the context state
+PASS closed contexts are recreated only on a gesture and stale callbacks cannot affect the replacement
+PASS zero saved effect volume remains truly silent and START does not overwrite it
+PASS expired START feedback is dropped after a delayed unlock
+PASS unsupported APIs, construction errors and synchronous resume failures do not break the game
+PASS untrusted synthetic input does not opt the player into audio
+PASS Settings exposes an honest status and Test Sound activates one short tone in the gesture
+PASS paused Settings preview never resumes simulation, gameplay effects or bar music
+PASS Test Sound respects mute and true zero volume and does not silently change preferences
+PASS rejected Settings test reports a retry and a later gesture can recover
+PASS preview expiry, background and Settings closure each prevent a late test tone
+PASS muting, zeroing volume or backgrounding cancels an audible Settings preview immediately
+PASS stale or untrusted Test Sound controls cannot play a new preview
+{"suite":"mobile-audio","passed":22,"failed":0,"limits":"Production game code with deterministic AudioContext test doubles; Safari permission policy, speaker output, silent mode and Bluetooth require physical iPhone verification."}
+
 --- native-bridge.test.cjs ---
 PASS native suspend captures one graph/revision and returns the exact prepared snapshot
 PASS corrupt recovery uses freshly validated primary, with no write before quarantine
@@ -246,13 +271,13 @@ PASS first launch requires the bridge but does not create an unsolicited snapsho
 8 native JavaScript bridge checks passed. Swift and iOS filesystem execution were not performed.
 
 --- native-motion.test.cjs ---
-✔ native motion event preserves downward gravity and all four screen-angle fixtures (4.567588ms)
-✔ native event dispatch drops delayed, future-dated or missing-age samples (2.397748ms)
-✔ native status event explicitly reports starts, stops and unavailable/error fallback (1.823916ms)
-✔ motion values cross the native bridge as data rather than executable interpolation (0.611408ms)
-✔ native configuration enables portrait without removing either landscape orientation (0.30939ms)
-✔ native source keeps motion opt-in, stops before lifecycle guard and limits queued samples (0.27647ms)
-✔ native UIKit angle mapping matches WebKit rather than UIDeviceOrientation names (0.28981ms)
+✔ native motion event preserves downward gravity and all four screen-angle fixtures (4.293797ms)
+✔ native event dispatch drops delayed, future-dated or missing-age samples (2.253209ms)
+✔ native status event explicitly reports starts, stops and unavailable/error fallback (2.248632ms)
+✔ motion values cross the native bridge as data rather than executable interpolation (0.697402ms)
+✔ native configuration enables portrait without removing either landscape orientation (0.396378ms)
+✔ native source keeps motion opt-in, stops before lifecycle guard and limits queued samples (0.289777ms)
+✔ native UIKit angle mapping matches WebKit rather than UIDeviceOrientation names (0.121503ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -260,27 +285,42 @@ PASS first launch requires the bridge but does not create an unsolicited snapsho
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 17.010252
+ℹ duration_ms 17.27522
+
+--- offline.test.cjs ---
+✔ offline cache stores only the game navigation, never the QA page (2.258818ms)
+✔ offline launch returns the cached game while other documents keep their own behavior (1.249224ms)
+✔ candidate worker activation cannot remove the primary game cache (1.544019ms)
+✔ primary activation removes superseded legacy caches and retains unrelated scope (0.77593ms)
+✔ temporary server failure keeps the already cached game playable (0.615749ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.46342
 
 --- physics.test.cjs ---
 Lift coverage: 83 generated arrivals across 13 resorts and 8 styles.
-✔ generated lifts in every resort unload without collision and retain the one-time completion reward (2637.928997ms)
-✔ occupied-lift exemption preserves ordinary pylon collisions and other lifts (181.33985ms)
-✔ normal: collision and motion outcomes match at 20/30/60/120 Hz (168.532234ms)
-✔ normal: direct large steps cannot skip a solid obstacle (99.984908ms)
-✔ boosted: collision and motion outcomes match at 20/30/60/120 Hz (156.289459ms)
-✔ boosted: direct large steps cannot skip a solid obstacle (98.006362ms)
-✔ genuine near misses retain one close-call reward across display rates (137.525582ms)
-✔ a tree remains visible and collidable on a second contact after recovery (257.891752ms)
-✔ launch ramps retain existing one-shot activation semantics (30.644446ms)
-✔ moving NPC crossing is detected even when both sampled endpoints are outside (34.199081ms)
-✔ airborne clearance and invulnerability still protect the skier (76.585363ms)
-✔ diagonal near misses do not produce swept-box false positives (39.418357ms)
-✔ slalom gates use the skier position at the crossing plane (133.590218ms)
-✔ dog and Ski-Doo cooldowns advance once per simulation step in both modes (181.383072ms)
-✔ area travel and a new run discard any previous-frame sweep origin (268.482637ms)
-✔ lift arrival relocation is not swept against an unrelated tower between its endpoints (106.169555ms)
-✔ the generated Kaprun tunnel crosses without collisions or stale area segments (136.090118ms)
+✔ generated lifts in every resort unload without collision and retain the one-time completion reward (2816.475944ms)
+✔ occupied-lift exemption preserves ordinary pylon collisions and other lifts (124.594226ms)
+✔ normal: collision and motion outcomes match at 20/30/60/120 Hz (157.552599ms)
+✔ normal: direct large steps cannot skip a solid obstacle (105.485585ms)
+✔ boosted: collision and motion outcomes match at 20/30/60/120 Hz (151.567771ms)
+✔ boosted: direct large steps cannot skip a solid obstacle (96.939284ms)
+✔ genuine near misses retain one close-call reward across display rates (137.179826ms)
+✔ a tree remains visible and collidable on a second contact after recovery (316.144766ms)
+✔ launch ramps retain existing one-shot activation semantics (27.124307ms)
+✔ moving NPC crossing is detected even when both sampled endpoints are outside (25.612686ms)
+✔ airborne clearance and invulnerability still protect the skier (49.778431ms)
+✔ diagonal near misses do not produce swept-box false positives (24.635683ms)
+✔ slalom gates use the skier position at the crossing plane (84.698759ms)
+✔ dog and Ski-Doo cooldowns advance once per simulation step in both modes (133.985968ms)
+✔ area travel and a new run discard any previous-frame sweep origin (242.937598ms)
+✔ lift arrival relocation is not swept against an unrelated tower between its endpoints (109.187044ms)
+✔ the generated Kaprun tunnel crosses without collisions or stale area segments (136.028364ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -288,7 +328,7 @@ Lift coverage: 83 generated arrivals across 13 resorts and 8 styles.
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4760.079411
+ℹ duration_ms 4759.371232
 
 --- portrait.test.cjs ---
 PASS portrait sprites keep their proportions at 320×340
@@ -301,7 +341,7 @@ PASS existing large-screen resolution remains unchanged at 948×601
 PASS existing large-screen resolution remains unchanged at 1280×900
 PASS portrait reflow keeps the same run, position, heading and held controls
 PASS a transient zero-size viewport never corrupts canvas dimensions
-PASS portrait Pack + stats expands access without restarting or pausing play
+PASS original HUD data elements remain available for non-Resort play
 PASS portrait launch has no orientation gate and retains every steering/action button
 {"suite":"portrait","passed":12,"failed":0,"failures":[],"limits":"Node VM checks only; no Safari layout, sensor, physical-device or native rendering claim."}
 
@@ -332,8 +372,8 @@ PASS Native recovery assessment requires a fully valid fresh primary and protect
 22 progression/save regression groups passed.
 
 --- release.test.cjs ---
-✔ a candidate cannot claim submission readiness without external evidence (4.186382ms)
-✔ release gate rejects deleted required checks, stale native inputs and changed archive bytes (2.544015ms)
+✔ a candidate cannot claim submission readiness without external evidence (4.677257ms)
+✔ release gate rejects deleted required checks, stale native inputs and changed archive bytes (2.628154ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 2
@@ -341,38 +381,134 @@ PASS Native recovery assessment requires a fully valid fresh primary and protect
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 12.537394
+ℹ duration_ms 13.201566
+
+--- resort-camera-navigation.test.cjs ---
+✔ Resort zoom opens smoothly with speed and keeps the skier anchored (148.203733ms)
+✔ camera easing agrees at 60 Hz and 120 Hz and freezes while paused (211.838059ms)
+✔ reduced motion has a stable camera and switching mode clears Resort zoom (255.733061ms)
+✔ world art and HD labels share zoom while the mood HUD stays fixed (135.322342ms)
+✔ zoomed-out bounds still draw terrain in the extra visible strip (108.619378ms)
+✔ basher edge tap matches the visible world at speed 0, offset -53 (280.299396ms)
+✔ basher edge tap matches the visible world at speed 0, offset 53 (133.451438ms)
+✔ basher edge tap matches the visible world at speed 600, offset -53 (126.630179ms)
+✔ basher edge tap matches the visible world at speed 600, offset 53 (133.708492ms)
+✔ zoomed-out basher taps outside the original hit region do not board (114.757227ms)
+✔ tap inversion uses the last drawn camera and ignores paused or hidden game taps (119.502045ms)
+✔ snow guidance follows the active direct goal and updates without stale paths (113.132586ms)
+✔ uphill objectives guide to lift boarding and tunnel entry, never the transport link (98.636659ms)
+✔ snow dots are bounded, subdued, and suppressed during transport or other modes (117.520927ms)
+✔ compact local map keeps equal axes and a spaced four-marker phone budget (119.861187ms)
+✔ active jobs hide spare job phones and small radar matches its CSS backing size (107.808315ms)
+✔ detailed full map retains its complete legend rather than the compact renderer (122.59394ms)
+✔ all 13 Resort worlds render at slow and fast zoom without mutating gameplay state (1150.780987ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3617.527145
+
+--- resort-interface.test.cjs ---
+✔ Resort pause details preserve playing, timers and live activity controls (107.242449ms)
+✔ Resort pause details preserve venue_hub, timers and live activity controls (71.18417ms)
+✔ Resort pause details preserve venue_shop, timers and live activity controls (73.043245ms)
+✔ Resort pause details preserve eating, timers and live activity controls (73.038016ms)
+✔ Resort pause details preserve battle, timers and live activity controls (80.591241ms)
+✔ Resort pause details preserve lookout_walk, timers and live activity controls (76.519359ms)
+✔ Resort pause details preserve driving_basher, timers and live activity controls (79.110669ms)
+✔ Resort pause details preserve bar_activity, timers and live activity controls (67.678652ms)
+✔ Resort pause details preserve lifting, timers and live activity controls (86.037939ms)
+✔ Escape and the floating Menu button return from details without resuming (138.988266ms)
+✔ submenu keyboard traversal wraps within that dialog, and does not steer (106.18961ms)
+✔ job preview is readable while paused, and accepting returns to Pause with clock frozen (105.702565ms)
+✔ Jobs cannot replace an active lift or venue activity from the pause menu (109.186792ms)
+✔ a paused mission preview can be dismissed without accepting or leaving a hidden dialog (99.309931ms)
+✔ backpack remains usable from Pause without advancing time (99.281448ms)
+✔ Resort-only full viewport class is removed for Modes, Free Roam and Slalom (395.023731ms)
+✔ New resort day leaves Pause cleanly and keeps the selected resort (116.924215ms)
+✔ sound, radar and tilt remain discoverable and use the established controls (108.84767ms)
+✔ HUD cards and contextual actions stay above both manual and tilt thumb lanes (118.748887ms)
+✔ short phone HUD prioritises urgent condition and contextual action without stacking into the map (100.020613ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2228.146836
+
+--- startup.test.cjs ---
+✔ boot shows an actionable arcade title without starting or saving a run (53.466491ms)
+✔ START reaches mode choice and a queued stale START cannot reopen it during play (29.157989ms)
+✔ free enters a briefing before its original game start (24.691811ms)
+✔ slalom enters a briefing before its original game start (46.829027ms)
+✔ resort selection launches val_thorens stationary with no double-tap reset (171.023315ms)
+✔ resort selection launches st_anton stationary with no double-tap reset (92.025036ms)
+✔ resort selection launches steamboat_springs stationary with no double-tap reset (89.650378ms)
+✔ resort selection launches zell_am_see stationary with no double-tap reset (102.091603ms)
+✔ resort selection launches kaprun stationary with no double-tap reset (71.063608ms)
+✔ Back and Escape navigate launch steps without starting a game (28.7877ms)
+✔ Settings and Passport return to the exact launch step (32.435373ms)
+✔ Continue restores the saved mission and time and exits the launch shell (214.566224ms)
+✔ launch sound controls retain saved mute and never request motion permission (28.426776ms)
+✔ reduced-motion title draws one frame and then stays still (23.595377ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1015.612896
+
+--- tilt-layout.test.cjs ---
+✔ tilt action CSS retains four controls without a forced landscape gate (4.827413ms)
+✔ calibrated tilt skiing uses only four actions and restores manual controls on disable (47.657969ms)
+✔ walking and Basher retain directional controls; returning to ski restores tilt layout (117.020119ms)
+✔ motion loss returns manual controls and clears held actions (25.965352ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.83716
 
 --- tilt.test.cjs ---
-✔ screen angle 0: right bank remains right, left remains left (41.61283ms)
-✔ screen angle 90: right bank remains right, left remains left (24.024901ms)
-✔ screen angle 180: right bank remains right, left remains left (22.613026ms)
-✔ screen angle 270: right bank remains right, left remains left (23.992202ms)
-✔ upright-phone Euler representations give the same steering signal (22.762517ms)
-✔ null, nonfinite, out-of-range and zero-gravity samples are rejected (22.338278ms)
-✔ permission is requested synchronously by a real game button; no data means no steering (27.970676ms)
-✔ calibration uses a comfortable neutral, rejects jitter, and levels to zero (26.837254ms)
-✔ left, right and return-to-centre use original discrete carve levels (44.199648ms)
-✔ dead zone and hysteresis prevent small hand tremors changing direction (25.518187ms)
-✔ sensitivity is bounded, adjusts turns, and survives a new launch (46.325473ms)
-✔ keyboard and held touch inputs override tilt without being mutated (33.202861ms)
-✔ stopped stepping, Brake, Plow, Tuck and Jump keep their original input path (25.108059ms)
-✔ gear and intoxication steering delay is retained for tilt (23.503477ms)
-✔ tilt never supplies controls in menus, lifts, walking, vehicles or pause (24.148504ms)
-✔ denied permission while skiing is visible on the pause curtain and retains touch fallback (27.529902ms)
-✔ a rejected permission promise gives a usable fallback (21.557079ms)
-✔ unavailable and insecure browsers never request sensor permission (24.937415ms)
-✔ granted permission without sensor samples times out without turning (24.392056ms)
-✔ invalid readings cannot keep an old turn alive (23.240017ms)
-✔ unstable calibration ends with retry guidance instead of an infinite wait (98.229194ms)
-✔ cancel, touch-mode change and page hide invalidate delayed grants (80.427008ms)
-✔ Safari permission-sheet blur does not discard a later grant (23.761189ms)
-✔ backgrounding stops listeners, clears old input and recalibrates on return (25.677574ms)
-✔ screen rotation pauses and centres the new axis before steering (25.342005ms)
-✔ Centre button recalibrates without moving the skier or overwriting a save (28.008962ms)
-✔ repeated enable/disable has one listener and off mode preserves original steering (24.816966ms)
-✔ native bridge supplies the same bank, stays opt-in, and stops on background (26.753209ms)
-✔ native error disables steering with an accessible retry message (31.552221ms)
+✔ screen angle 0: right bank remains right, left remains left (46.455494ms)
+✔ screen angle 90: right bank remains right, left remains left (25.543997ms)
+✔ screen angle 180: right bank remains right, left remains left (24.688505ms)
+✔ screen angle 270: right bank remains right, left remains left (36.759577ms)
+✔ upright-phone Euler representations give the same steering signal (189.82891ms)
+✔ null, nonfinite, out-of-range and zero-gravity samples are rejected (44.944293ms)
+✔ permission is requested synchronously by a real game button; no data means no steering (33.561251ms)
+✔ calibration uses a comfortable neutral, rejects jitter, and levels to zero (28.042616ms)
+✔ left, right and return-to-centre use original discrete carve levels (34.063399ms)
+✔ dead zone and hysteresis prevent small hand tremors changing direction (29.807383ms)
+✔ sensitivity is bounded, adjusts turns, and survives a new launch (51.836251ms)
+✔ keyboard overrides tilt; hidden manual turn buttons stay inactive until tilt is off (31.219098ms)
+✔ stopped stepping, Brake, Plow, Tuck and Jump keep their original input path (29.521797ms)
+✔ gear and intoxication steering delay is retained for tilt (28.597413ms)
+✔ tilt never supplies controls in menus, lifts, walking, vehicles or pause (29.019379ms)
+✔ denied permission while skiing is visible on the pause curtain and retains touch fallback (37.584421ms)
+✔ a rejected permission promise gives a usable fallback (27.955043ms)
+✔ unavailable and insecure browsers never request sensor permission (21.746959ms)
+✔ granted permission without sensor samples times out without turning (25.941165ms)
+✔ invalid readings cannot keep an old turn alive (23.143524ms)
+✔ unstable calibration ends with retry guidance instead of an infinite wait (23.813626ms)
+✔ cancel, touch-mode change and page hide invalidate delayed grants (79.37057ms)
+✔ Safari permission-sheet blur does not discard a later grant (24.828246ms)
+✔ backgrounding stops listeners, clears old input and recalibrates on return (27.293936ms)
+✔ screen rotation pauses and centres the new axis before steering (32.264666ms)
+✔ Centre button recalibrates without moving the skier or overwriting a save (29.783181ms)
+✔ repeated enable/disable has one listener and off mode preserves original steering (23.719664ms)
+✔ native bridge supplies the same bank, stays opt-in, and stops on background (22.585914ms)
+✔ native error disables steering with an accessible retry message (22.866767ms)
 ℹ tests 29
 ℹ suites 0
 ℹ pass 29
@@ -380,6 +516,6 @@ PASS Native recovery assessment requires a fully valid fresh primary and protect
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 931.217941
+ℹ duration_ms 1102.509575
 
-11/11 regression files passed. Browser, Xcode and physical-device checks are separate.
+17/17 regression files passed. Browser, Xcode and physical-device checks are separate.
