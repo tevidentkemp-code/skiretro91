@@ -1481,7 +1481,7 @@
     <div class="touch-hud" id="touchHud">
       <div class="touch-cluster touch-cluster-left">
         <div class="touch-row">
-          <button class="win-btn touch-btn" id="tUp" type="button">▲ BRAKE</button>
+          <button class="win-btn touch-btn" id="tUp" type="button">BREAK/UP</button>
         </div>
         <div class="touch-row">
           <button class="win-btn touch-btn" id="tLeft" type="button">◀ LEFT</button>
@@ -5445,6 +5445,7 @@
     message: 'Hold your phone comfortably, then enable tilt. Turn buttons always work.',
     generation: 0, timer: null, startedAt: 0, lastSampleAt: null, screenAngle: null, noticeDismissed: false,
     neutral: null, filtered: 0, target: 0, calibration: [], calibrationAt: null,
+    stoppedStepTimer: 0, stoppedStepDir: 0,
     sensitivity: finiteValue(readSavedValue('skiretro_tilt_sensitivity'), 100, 60, 160)
   };
 
@@ -5550,6 +5551,7 @@
 
   function stopTiltStream() {
     tiltControl.running = false;
+    resetStoppedTiltStep();
     window.removeEventListener('deviceorientation', onTiltOrientation);
     if (tiltControl.source === 'native') postNativeTilt('motionStop');
     if (tiltControl.timer !== null) clearInterval(tiltControl.timer);
@@ -5581,6 +5583,7 @@
   }
 
   function beginTiltCalibration(message = 'Hold still in your comfortable playing position…') {
+    resetStoppedTiltStep();
     tiltControl.neutral = null;
     tiltControl.filtered = 0;
     tiltControl.target = 0;
@@ -5726,12 +5729,42 @@
     acceptTiltGravity(tiltGravityFromOrientation(event.beta, event.gamma), tiltScreenAngle());
   }
 
-  function tiltSteeringTarget() {
+  function tiltSteeringTarget(allowStopped = false) {
     if (!tiltControl.enabled || !tiltControl.running || tiltControl.status !== 'ready'
         || tiltControl.lastSampleAt === null || tiltNow() - tiltControl.lastSampleAt > 750
         || appInactive || document.hidden || isGamePaused() || !state || state.mode !== 'playing'
-        || state.stopped || keys.left || keys.right) return null;
+        || (state.stopped && !allowStopped) || keys.left || keys.right) return null;
     return tiltControl.target;
+  }
+
+  function resetStoppedTiltStep() {
+    tiltControl.stoppedStepTimer = 0;
+    tiltControl.stoppedStepDir = 0;
+  }
+
+  // Resort: calibrated tilt becomes repeated lateral step pulses while stopped.
+  // Keep the existing step distance, energy, terrain bounds and swept collision path.
+  function stoppedTiltStep(dt) {
+    if (!state || state.gameMode !== 'resort' || !state.stopped || state.jumpZ > 0.1
+        || state.crashTimer > 0 || keys.tuck || keys.jumpJustPressed
+        || keys.leftJustPressed || keys.rightJustPressed) {
+      resetStoppedTiltStep();
+      return 0;
+    }
+    const target = tiltSteeringTarget(true);
+    const dir = target === null ? 0 : Math.sign(target);
+    if (!dir) {
+      resetStoppedTiltStep();
+      return 0;
+    }
+    if (dir !== tiltControl.stoppedStepDir) {
+      tiltControl.stoppedStepDir = dir;
+      tiltControl.stoppedStepTimer = 0;
+    }
+    tiltControl.stoppedStepTimer = Math.max(0, tiltControl.stoppedStepTimer - dt);
+    if (tiltControl.stoppedStepTimer > 1e-9) return 0;
+    tiltControl.stoppedStepTimer = 0.20;
+    return dir;
   }
 
   function handleTiltLifecycle(active) {
@@ -6376,7 +6409,7 @@
       ${launchContinueMarkup()}
       <details class="quick-start" id="quickStartGuide" ${readSavedValue('skiretro_quickstart_seen') === '1' ? '' : 'open'}>
         <summary tabindex="0">How to play on your phone</summary>
-        <p>Hold your phone upright. Enable <strong>Tilt</strong> in Settings to steer: Jump is on the left; Brake, Plow and Tuck are on the right. Touch arrows work when Tilt is off.</p>
+        <p>Hold your phone upright. Enable <strong>Tilt</strong> in Settings to steer: Jump is on the left; BREAK/UP, Plow and Tuck are on the right. In Resort, tilt also steps sideways while stopped. Touch arrows work when Tilt is off.</p>
       </details>
       <div class="launch-footer"><button type="button" class="launch-quiet" id="btnBackArcade">← Title</button><button type="button" class="launch-quiet" id="btnTitlePassport">Passport</button><button type="button" class="launch-quiet" id="btnLaunchSettings">Settings</button>${launchSoundButton()}</div>`;
     const cards = overlayBody.querySelectorAll('.mode-card');
@@ -10333,7 +10366,7 @@
       </div>
       <section class="controls-grid tilt-settings" aria-label="Tilt steering" style="font-size:12px; line-height:1.45; margin:0 0 8px;">
         <strong>📱 Tilt steering</strong>
-        <p style="margin:5px 0;">Hold your phone in portrait. Enable tilt, allow motion access and hold still briefly. Tip left or right to carve; return to centre to ski straight. Jump is on the left; Brake, Plow and Tuck are on the right while skiing. Turn Tilt off for manual steering and stopped side steps.</p>
+        <p style="margin:5px 0;">Hold your phone in portrait. Enable tilt, allow motion access and hold still briefly. Tip left or right to carve; in Resort, hold a tilt while stopped to step sideways. Return to centre to stop stepping or ski straight. Jump is on the left; BREAK/UP, Plow and Tuck are on the right while skiing. Turn Tilt off for manual steering.</p>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin:7px 0;">
           <button type="button" class="win-btn" id="btnSetTilt" style="min-height:44px;">Enable tilt</button>
           <button type="button" class="win-btn" id="btnSetTiltCentre" style="min-height:44px;">Centre tilt</button>
@@ -15389,7 +15422,7 @@
     const drivingVehicle = state.mode === 'driving_basher';
     document.body.classList.toggle('vehicle-controls', drivingVehicle);
     syncTiltActionLayout();
-    const upLabel = drivingVehicle ? '▲ UP' : '▲ BRAKE';
+    const upLabel = drivingVehicle ? '▲ UP' : 'BREAK/UP';
     const downLabel = drivingVehicle ? '▼ DOWN' : '▼ TUCK';
     const upButton = document.getElementById('tUp');
     const downButton = document.getElementById('tDown');
@@ -17090,8 +17123,9 @@
     }
     const wantJump = keys.jumpJustPressed;
     const wantUpStep = keys.upJustPressed;
-    const wantLeftStep = keys.leftJustPressed;
-    const wantRightStep = keys.rightJustPressed;
+    const tiltSideStep = stoppedTiltStep(dt);
+    const wantLeftStep = keys.leftJustPressed || tiltSideStep < 0;
+    const wantRightStep = keys.rightJustPressed || tiltSideStep > 0;
     keys.jumpJustPressed = false;
     keys.upJustPressed = false;
     keys.leftJustPressed = false;
@@ -17482,7 +17516,9 @@
     if (state.stopped) {
       statusText.textContent = (state.gameMode === 'resort' && state.energy < 22)
         ? 'Tired — Climbing ↑ drains heavy Energy! Ride a lift or ↓ to ski!'
-        : 'Stopped — Tap ↑ side-step up (extra Energy), ←/→ move 90°, ↓ to ski!';
+        : (state.gameMode === 'resort' && usesTiltActionLayout()
+          ? 'Stopped — Tilt left/right to step sideways, BREAK/UP to climb, Tuck to ski!'
+          : 'Stopped — Tap ↑ side-step up (extra Energy), ←/→ move 90°, ↓ to ski!');
     } else if (plowing) {
       statusText.textContent = 'Snowplowing (X) — braking!';
     } else if (inPowder) {
@@ -23359,6 +23395,7 @@
 
   // Multi-touch ergonomic thumb controls (supports simultaneous turn + tuck/hop/plow!)
   function releaseAllKeys() {
+    resetStoppedTiltStep();
     keys.left = keys.right = keys.up = keys.down = keys.plow = keys.tuck = keys.jump = false;
     keys.leftJustPressed = keys.rightJustPressed = keys.upJustPressed = keys.jumpJustPressed = false;
     touchInputResetters.forEach(reset => reset());

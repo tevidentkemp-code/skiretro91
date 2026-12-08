@@ -24,7 +24,7 @@ The camera eases closer at low speed and farther out at speed. Physics and steer
 
 Open **Pause → Enable tilt**, allow Motion & Orientation if asked, and hold still in your comfortable playing position. Tip left or right to carve, then return to centre to ski straight. **Centre tilt** recalibrates; Settings adjusts sensitivity.
 
-With tilt enabled and calibrated, **Jump** sits on the left and **Brake / Plow / Tuck** on the right. Turn tilt off for manual direction buttons and stopped sidesteps. Walking and driving retain their direction controls. Missing or denied motion readings restore touch controls and give retry guidance. Motion data stays on your device.
+With tilt enabled and calibrated, **Jump** sits on the left and **BREAK/UP / Plow / Tuck** on the right. In Resort, tilt left or right while stopped to step sideways. Hold to repeat, return to centre to stop. BREAK/UP brakes while moving and steps uphill while stopped. Turn tilt off to restore manual direction buttons. Walking and driving retain their direction controls. Missing or denied motion readings restore touch controls and give retry guidance. Motion data stays on your device.
 
 ## Sound and keyboard
 
@@ -38,7 +38,7 @@ Progress stays in the same browser, device and site origin. This update preserve
 
 ## Verification and source
 
-The complete regression output, exact game/build fingerprints, browser observations and open iPhone checks are in the [source verification record](https://github.com/tevidentkemp-code/skiretro91/blob/iphone-source/docs/TEST_RESULTS.md).
+The stationary tilt patch has a [targeted verification record](https://github.com/tevidentkemp-code/skiretro91/blob/iphone-source/docs/STATIONARY_TILT.md). Previous full regression output, browser observations and open iPhone checks are in the [prior source verification record](https://github.com/tevidentkemp-code/skiretro91/blob/iphone-source/docs/TEST_RESULTS.md).
 
 The [iphone-source branch](https://github.com/tevidentkemp-code/skiretro91/tree/iphone-source) contains the complete game, native project, tests and build tools. The [responsive viewport preview](https://tevidentkemp-code.github.io/skiretro91/qa/portrait.html) assists layout inspection; it does not emulate iOS or hardware motion.
 
