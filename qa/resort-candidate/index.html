@@ -1689,6 +1689,7 @@
   }
 
   function restoreOverlayReturn() {
+    stopAudioPreview();
     if (pauseOverlayBase && isGamePaused()) {
       returnToResortPause();
       return;
@@ -1843,6 +1844,7 @@
   }
 
   function returnToResortPause() {
+    stopAudioPreview();
     const base = pauseOverlayBase;
     if (!base || base.state !== state) return;
     // A mission chosen from Jobs can be previewed while paused; closing it never starts the clock.
@@ -1984,6 +1986,8 @@
   let audioResumeAttempt = 0;
   let audioSuspendingContext = null;
   let audioStartFeedbackUntil = 0;
+  let audioPreview = null;
+  let audioTestFeedback = '';
   const activeEffectVoices = new Set();
   if (btnSound) btnSound.textContent = soundEnabled ? '🔊' : '🔇';
   function hapticPulse(ms = 12) {
@@ -2002,6 +2006,16 @@
     return soundEnabled && !appInactive && !document.hidden && !isGamePaused();
   }
 
+  function canPreviewAudio() {
+    return Boolean(audioPreview && soundEnabled && sfxVolume > 0 && !appInactive && !document.hidden &&
+      state.mode === 'settings' && performance.now() <= audioPreview.deadline &&
+      audioPreview.button.isConnected && document.getElementById('btnSetTestSound') === audioPreview.button);
+  }
+
+  function canRunAudioContext() {
+    return canPlayGameAudio() || canPreviewAudio();
+  }
+
   function getAudioStatus() {
     return {
       enabled: soundEnabled,
@@ -2010,6 +2024,85 @@
       unlocked: Boolean(audioUnlocked && audioCtx && audioCtx.state === 'running'),
       sfxVolume, musicEnabled, musicVolume
     };
+  }
+
+  function updateSettingsAudioStatus() {
+    const label = document.getElementById('setAudioStatus');
+    if (!label || state.mode !== 'settings') return;
+    const status = getAudioStatus();
+    label.textContent = !status.enabled ? 'Sound is off. Turn Sound Effects ON to test.'
+      : status.sfxVolume <= 0 ? 'Effects volume is 0%. Raise it to hear a test.'
+      : !status.available ? 'Web audio is unavailable in this browser.'
+      : audioTestFeedback === 'sent' ? 'Test tone sent. If silent, check phone volume, silent mode and audio output.'
+      : audioTestFeedback === 'blocked' ? 'Audio did not start. Tap Test Sound to retry.'
+      : audioPreview?.pending ? 'Starting audio…'
+      : isGamePaused() ? 'Game paused. Test Sound plays one short tone without resuming your run.'
+      : status.state === 'running' ? 'Audio engine running. Test Sound checks your output.'
+      : status.state === 'suspended' || status.state === 'interrupted' ? 'Audio is suspended. Tap Test Sound to retry.'
+      : 'Tap Test Sound to activate audio.';
+  }
+
+  function stopAudioPreview(restorePause = true) {
+    const preview = audioPreview;
+    audioPreview = null;
+    if (preview) {
+      clearTimeout(preview.timer);
+      if (preview.voice) {
+        preview.voice.osc.onended = null;
+        try { preview.voice.osc.stop(0); } catch (_) {}
+        try { preview.voice.osc.disconnect(); preview.voice.gain.disconnect(); } catch (_) {}
+      }
+    }
+    if (restorePause && !canPlayGameAudio() && audioCtx?.state === 'running') suspendGameAudio();
+    updateSettingsAudioStatus();
+  }
+
+  function playPendingAudioPreview() {
+    const preview = audioPreview;
+    if (!preview) return;
+    if (!canPreviewAudio()) { stopAudioPreview(); return; }
+    if (!preview.pending || audioCtx?.state !== 'running') return;
+    preview.pending = false;
+    try {
+      const ac = audioCtx, now = ac.currentTime;
+      const osc = ac.createOscillator(), gain = ac.createGain();
+      preview.voice = { osc, gain };
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+      gain.gain.setValueAtTime(0.055 * sfxVolume, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.connect(gain); gain.connect(ac.destination);
+      osc.onended = () => { if (audioPreview === preview) stopAudioPreview(); };
+      osc.start(now); osc.stop(now + 0.16);
+      audioTestFeedback = 'sent';
+    } catch (_) {
+      audioTestFeedback = 'blocked';
+      stopAudioPreview();
+    }
+    updateSettingsAudioStatus();
+  }
+
+  function playSettingsTestSound(button = document.getElementById('btnSetTestSound')) {
+    if (!button?.isConnected || document.getElementById('btnSetTestSound') !== button || state.mode !== 'settings') return false;
+    stopAudioPreview(false);
+    audioTestFeedback = '';
+    if (!soundEnabled || sfxVolume <= 0 || appInactive || document.hidden) { updateSettingsAudioStatus(); return false; }
+    // This allowance belongs only to one short preview. Gameplay effects and
+    // music still use canPlayGameAudio(), so the simulation stays paused.
+    const preview = { button, pending: true, deadline: performance.now() + 1000, timer: null, voice: null };
+    audioPreview = preview;
+    preview.timer = setTimeout(() => {
+      if (audioPreview !== preview) return;
+      if (preview.pending) audioTestFeedback = 'blocked';
+      stopAudioPreview();
+    }, 1000);
+    audioStartFeedbackUntil = 0;
+    const ac = ensureAudio(true, true);
+    if (!ac) { audioTestFeedback = 'blocked'; stopAudioPreview(); return false; }
+    playPendingAudioPreview();
+    updateSettingsAudioStatus();
+    return true;
   }
 
   function discardAudioUnlock() {
@@ -2040,6 +2133,7 @@
   }
 
   function suspendGameAudio() {
+    stopAudioPreview(false);
     audioStartFeedbackUntil = 0;
     audioUnlocked = false;
     discardAudioUnlock();
@@ -2051,7 +2145,7 @@
     const finished = succeeded => {
       if (audioSuspendingContext !== ac) return;
       audioSuspendingContext = null;
-      if (succeeded && ac === audioCtx && ac.state === 'running' && !canPlayGameAudio()) suspendGameAudio();
+      if (succeeded && ac === audioCtx && ac.state === 'running' && !canRunAudioContext()) suspendGameAudio();
     };
     try { Promise.resolve(ac.suspend()).then(() => finished(true), () => finished(false)); } catch (_) { finished(false); }
   }
@@ -2079,6 +2173,7 @@
   }
 
   function setSoundEnabled(enabled, preview = true) {
+    audioTestFeedback = '';
     soundEnabled = Boolean(enabled);
     writeSavedValue('skiretro_sound_on', soundEnabled ? '1' : '0');
     if (btnSound) {
@@ -2093,10 +2188,11 @@
       stopAllBarMusic();
       suspendGameAudio();
     }
+    updateSettingsAudioStatus();
   }
 
-  function ensureAudio(fromGesture = false) {
-    if (!canPlayGameAudio()) return null;
+  function ensureAudio(fromGesture = false, forPreview = false) {
+    if (!(forPreview ? canPreviewAudio() : canPlayGameAudio())) return null;
     if (audioCtx && audioCtx.state === 'closed') {
       // A closed context cannot resume. Recreate only on a new player gesture.
       if (!fromGesture) return null;
@@ -2114,16 +2210,22 @@
       const onAudioStateChange = () => {
         if (ac !== audioCtx) return;
         if (ac.state !== 'running') {
+          if (audioPreview?.voice || ac.state === 'closed' || ac.state === 'interrupted') {
+            audioTestFeedback = '';
+            stopAudioPreview(false);
+          }
           audioUnlocked = false;
           discardAudioUnlock();
           stopAllSoundEffects();
           stopAllBarMusic();
-        } else if (!canPlayGameAudio()) {
+        } else if (!canRunAudioContext()) {
           // An outstanding resume may finish after a lock, pause or mute.
           suspendGameAudio();
         } else {
           playPendingStartAudio();
+          playPendingAudioPreview();
         }
+        updateSettingsAudioStatus();
       };
       if (typeof ac.addEventListener === 'function') ac.addEventListener('statechange', onAudioStateChange);
       else ac.onstatechange = onAudioStateChange;
@@ -2142,8 +2244,10 @@
             try { source.disconnect(); } catch (_) {}
             if (ac !== audioCtx || source !== audioUnlockSource) return;
             audioUnlockSource = null;
-            audioUnlocked = ac.state === 'running' && canPlayGameAudio();
+            audioUnlocked = ac.state === 'running' && canRunAudioContext();
             playPendingStartAudio();
+            playPendingAudioPreview();
+            updateSettingsAudioStatus();
           };
           audioUnlockSource = source;
           source.start(0);
@@ -2155,18 +2259,20 @@
         try {
           Promise.resolve(ac.resume()).then(() => {
             if (ac !== audioCtx) return;
-            if (!canPlayGameAudio()) suspendGameAudio();
-            else playPendingStartAudio();
+            if (!canRunAudioContext()) suspendGameAudio();
+            else { playPendingStartAudio(); playPendingAudioPreview(); }
           }).catch(() => {
             // A previous pointer attempt can reject after a later tap succeeded.
             if (ac !== audioCtx || attempt !== audioResumeAttempt || ac.state === 'running') return;
             audioUnlocked = false;
             discardAudioUnlock();
+            if (audioPreview?.pending) { audioTestFeedback = 'blocked'; stopAudioPreview(); }
           });
         } catch (_) {
           if (ac === audioCtx && attempt === audioResumeAttempt && ac.state !== 'running') {
             audioUnlocked = false;
             discardAudioUnlock();
+            if (audioPreview?.pending) { audioTestFeedback = 'blocked'; stopAudioPreview(); }
           }
         }
       }
@@ -7705,7 +7811,7 @@
     ).join('');
 
     const routeBannerText = () => {
-      if (!state.waypoint) return 'Click anywhere on the map or pick a bar / chalet / lookout below to set a Waypoint (routes uphill >30 jumps via best chairlift!).';
+      if (!state.waypoint) return 'Tap the map or choose a destination below. Follow the green dots on the snow; uphill routes guide you to a lift.';
       const rt = computeWaypointRoute(state.waypoint);
       return rt ? `<strong>📍 ${state.waypoint.label}:</strong> ${rt.summary}` : `📍 Waypoint: ${state.waypoint.label}`;
     };
@@ -7731,7 +7837,7 @@
         ${poiList.map((p, i) => `<button type="button" class="map-chip poi" data-kind="poi" data-idx="${i}">${p.icon} ${p.label} ${p.visited ? '✓' : '★'}</button>`).join('')}
       </div>
       <div style="display:flex; gap:8px; justify-content:center; margin-top:6px;">
-        <button type="button" class="win-btn" id="btnCloseFullMap" style="padding: 5px 18px; font-weight:bold;">Back to Slopes (G / Esc)</button>
+        <button type="button" class="win-btn" id="btnCloseFullMap" style="padding: 5px 18px; font-weight:bold;">${isResortPauseSubview() ? 'Back to Pause' : 'Back to Slopes'}</button>
       </div>
     `;
 
@@ -10177,6 +10283,8 @@
     if (!['playing', 'paused', 'title', 'lookout_walk'].includes(state.mode) && !isResortPauseSubview()) return;
     rememberOverlayReturn();
     state.mode = 'settings';
+    stopAudioPreview(false);
+    audioTestFeedback = '';
     overlayPanel.classList.remove('map-wide');
     overlayTitle.textContent = '⚙ SETTINGS, CONTROLS & ABOUT';
     const touchModes = [
@@ -10200,6 +10308,10 @@
             <input type="range" id="rngMusicVol" aria-label="Music volume" min="0" max="100" value="${Math.round(musicVolume * 100)}" style="width:110px;">
             <button type="button" class="win-btn" id="btnSetMusicToggle" style="padding:2px 8px;">${musicEnabled ? 'ON' : 'OFF'}</button>
           </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:7px 0 9px;">
+          <button type="button" class="win-btn" id="btnSetTestSound" style="min-height:44px; padding:5px 12px;">Test Sound</button>
+          <span id="setAudioStatus" role="status" aria-live="polite" style="flex:1 1 150px; font-size:11px; line-height:1.4;"></span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <span><strong>📳 Haptic Vibration:</strong></span>
@@ -10242,6 +10354,12 @@
     const btnSnd = document.getElementById('btnSetSoundToggle');
     const btnMus = document.getElementById('btnSetMusicToggle');
     const btnHap = document.getElementById('btnSetHaptics');
+    const btnTestSound = document.getElementById('btnSetTestSound');
+    btnTestSound?.addEventListener('click', event => {
+      if (event.isTrusted === false) return;
+      playSettingsTestSound(btnTestSound);
+    });
+    updateSettingsAudioStatus();
     document.getElementById('btnSetTilt')?.addEventListener('click', toggleTiltSteering);
     document.getElementById('btnSetTiltCentre')?.addEventListener('click', centreTiltSteering);
     document.getElementById('rngTiltSensitivity')?.addEventListener('input', event => setTiltSensitivity(event.target.value));
@@ -10256,7 +10374,9 @@
       }
       if (lblSfx) lblSfx.textContent = soundEnabled ? `${Math.round(sfxVolume * 100)}%` : 'Muted';
       if (sfxVolume > 0) ensureAudio(true);
-      else stopAllSoundEffects();
+      else { stopAllSoundEffects(); stopAudioPreview(); }
+      audioTestFeedback = '';
+      updateSettingsAudioStatus();
     });
     btnSnd?.addEventListener('click', () => {
       setSoundEnabled(!soundEnabled);
