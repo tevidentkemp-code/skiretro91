@@ -57,7 +57,7 @@ HD text positioning uses actual canvas-to-CSS scaling, with safe-area handling a
 
 Resort uses a full-height phone view with one Pause button, a compact radar and live status, and an action lane clear of thumb controls. The Pause menu exposes all former toolbar actions, full statistics and backpack use. It preserves actual activity-overlay DOM nodes while visiting details so event handlers survive return. Short phone heights prioritize contextual actions and urgent conditions over secondary telemetry. Other modes retain their existing gameplay HUD.
 
-Tilt is an optional adapter to the original seven discrete headings. Calibration, sensitivity, smoothing, hysteresis and physics are retained. Calibrated tilt skiing uses Jump at bottom left and Brake/Plow/Tuck at bottom right, without manual turn buttons or canvas steering. Tilt off, failed/unavailable motion and non-ski activities restore directions; keyboard turns retain priority. Stopped sidesteps require Tilt off or keyboard. Narrow virtual width remains 240 units; resizing preserves the run.
+Tilt is an optional adapter to the original seven discrete headings. Calibration, sensitivity, smoothing, hysteresis and physics are retained. Calibrated tilt skiing uses Jump at bottom left and BREAK/UP/Plow/Tuck at bottom right, without manual turn buttons or canvas steering. Tilt off, failed/unavailable motion and non-ski activities restore directions; keyboard turns retain priority. In Resort, held tilt repeats stationary lateral steps; centring stops stepping. Other modes retain their existing stopped controls. Narrow virtual width remains 240 units; resizing preserves the run.
 
 The launch shell has explicit arcade/modes/info/resorts states, connected-node guards, gesture-based sound activation, preserved Continue and proper back/detail return. The camera transforms only the world, including culling, HD labels and inverse click projection. Existing route data supplies the dotted snow guidance and compact map. Read docs/RESORT_UX.md before altering these integrations.
 
@@ -79,7 +79,7 @@ The wrapper blocks interaction until save recovery has been checked. A failed or
 
 The Resort update has a complete Node regression run and a separate rendered Chrome review. Read docs/TEST_RESULTS.md for the exact build, counts, observed viewports and remaining hardware limits; older classic-layout receipts in Git history do not describe this revision. Native compilation and physical iPhone verification remain open.
 
-1. Read docs/TEST_RESULTS.md and the BUILD LOG workbook before changing source. Confirm the exact source/build fingerprints.
+1. Read docs/STATIONARY_TILT.md, docs/TEST_RESULTS.md and the BUILD LOG workbook before changing source. Confirm the exact source/build fingerprints.
 2. Run npm test. If a regression appears, reproduce it in the real source, fix its cause, and add only the test needed to protect that behaviour.
 3. Open the Xcode project on a Mac, supply the real developer team/bundle ID and build the shared scheme. Resolve compiler/validation findings before device testing.
 4. Perform docs/RELEASE_CHECKLIST.md on representative iPhones. Save recordings, logs and results with device/iOS/build identity. Include install-over-update tests and interrupted save recovery.

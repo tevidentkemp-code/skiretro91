@@ -462,6 +462,22 @@
       "Complete",
       "Original pixel scene; START, modes, briefings/resort selection, Continue, back/focus and duplicate-action guards;14 startup checks",
       "Code"
+    ],
+    [
+      "G5-16",
+      5,
+      "Stationary Resort tilt lateral steps",
+      "Complete",
+      "Existing lateral step physics; 200ms held-tilt repeat, centre stops, manual precedence, sensor-loss/pause guard. Targeted V8 harness checks passed; physical iPhone remains open.",
+      "Code"
+    ],
+    [
+      "G5-17",
+      5,
+      "Rename skiing control BREAK/UP",
+      "Complete",
+      "Exact visible label BREAK/UP; unchanged brake/uphill input and vehicle UP. Targeted harness checks passed; physical phone layout remains open.",
+      "Code"
     ]
   ]
 }

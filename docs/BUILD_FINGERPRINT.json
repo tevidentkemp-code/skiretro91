@@ -1,5 +1,5 @@
 {
-  "buildInputsSHA256": "6fbc9881d451017c3c6584e75d4b8909fbf54d855ffb63d94e1dae82d90f9b0a",
+  "buildInputsSHA256": "7ea143929e66d39a7e577795d82305519652e6793d243eeb06cded130aeb277c",
   "files": [
     {
       "file": "ios/SkiRetro.xcodeproj/project.pbxproj",
@@ -79,7 +79,7 @@
     },
     {
       "file": "www/index.html",
-      "sha256": "401a957c3390b1c57675b039da6fbddc8968d340ac617a91a5e999c54a019666"
+      "sha256": "16947134b35e2cb2478059acf30a99e55320f858a91e20ab01741c9d95831303"
     },
     {
       "file": "www/manifest.webmanifest",

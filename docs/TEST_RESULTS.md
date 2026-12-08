@@ -1,5 +1,7 @@
 # SkiRetro ’91 verification — Resort mobile UX
 
+**Historical exact-build receipt.** The subsequent stationary-tilt / BREAK/UP patch changes the game bytes; its targeted verification is recorded in [STATIONARY_TILT.md](STATIONARY_TILT.md). Do not attribute the 259-check Node run or rendered Chrome results below to the newer bytes.
+
 **8 December 2026 · Release candidate 1.0.0-rc.3**
 
 **259 automated checks passed across all 17 regression files, plus the full 40-mission / 76-step content scan.** The exact runtime/native inputs were identical before and after the complete `npm test` run. A separate rendered Chrome review exercised the new launch flow, Resort play, Pause, route guidance, touch fallback and Settings sound preview.

@@ -33,7 +33,7 @@ Tap **SOUND ON/OFF** on the launch screens to change audio. START activates soun
 
 Resort fills the phone viewport. **Pause** is the single menu button: it contains Map, Jobs, Passport, your backpack, Settings, Sound, Tilt and Centre, New Run and Mode Menu. Open a detail screen, close it to return to Pause, then tap Resume to continue the same activity. Free Roam and Slalom keep their existing in-game controls.
 
-While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack on the right. Manual turn buttons and canvas steering are disabled in this layout. Turning Tilt off, unavailable motion, walking or vehicle activities restore direction controls. Stopped side steps require Tilt off or a keyboard.
+While tilt is enabled, calibrated and skiing, Jump sits at bottom left; BREAK/UP, Plow and Tuck stack on the right. Manual turn buttons and canvas steering are disabled in this layout. Turning Tilt off, unavailable motion, walking or vehicle activities restore direction controls. In Resort, hold a tilt while stopped to repeat side steps; return to centre to stop stepping. Other modes retain their existing stopped controls.
 
 ### Enable tilt steering
 
@@ -44,7 +44,7 @@ While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, P
 
 Tap **Pause → Centre** in Resort whenever you change your grip or resting position. Recentring during skiing pauses the run; hold still, then Resume. Settings → Tilt steering has a **Sensitivity** slider from 60% to 160%; higher values need less movement. The default is 100%.
 
-Tilt changes skiing direction only. Use **Jump** on the left; **Brake**, **Plow** and **Tuck** on the right. Keyboard turns still take priority. Tap Tilt off for manual steering and stopped side steps; the original direction pad returns for walking and Basher driving.
+Tilt changes skiing direction and, in Resort, sideways position while stopped. Use **Jump** on the left; **BREAK/UP**, **Plow** and **Tuck** on the right. Keyboard turns still take priority. Tap Tilt off for manual steering; the original direction pad returns for walking and Basher driving.
 
 Tap **Tilt on** to switch it off. Selecting a touch mode in Settings also turns Tilt off. Sensitivity is saved, but a newly opened page starts with Tilt off so motion is never enabled without your choice.
 
@@ -57,7 +57,7 @@ When you return from another app, previously enabled Tilt recalibrates while the
 Settings offers Auto, Buttons, Canvas and Off touch modes. Buttons mode is the clearest starting point.
 
 - Use the left/right controls to turn. Holding a turn makes a sharper carve.
-- Use Brake to stop and Tuck/Down to start skiing again or crouch for speed.
+- Use BREAK/UP to stop or step uphill while stationary and Tuck/Down to start skiing again or crouch for speed.
 - Use Jump to hop and Snowplow to slow down.
 - Use the contextual action button when it offers a lift, restaurant, bar, viewpoint, tunnel or Piste Basher. One tap performs one action.
 - In Canvas mode, touch the left or right half of the snow to steer. Two fingers tuck and trigger the available hop. An upward drag brakes. Buttons mode is easier while learning.

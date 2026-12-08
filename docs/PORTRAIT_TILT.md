@@ -16,7 +16,7 @@ Live web address: https://tevidentkemp-code.github.io/skiretro91/. Public reposi
 
 The `resort-session` presentation removes the title strip, scrolling toolbar and status strip from active Resort play. The canvas fills the dynamic viewport; Pause and other overlays account for safe areas. The clock remains visible, speed stays available for speed-trap missions, and complete condition statistics and backpack slots remain accessible in Pause. There is no forced landscape prompt.
 
-When Tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in that layout. Turning Tilt off, failed/unavailable motion or non-ski activities restore directional controls. Stopped side steps require Tilt off or a keyboard. The larger Resort action targets retain the existing input handlers.
+When Tilt is enabled, calibrated and skiing, Jump sits at bottom left; BREAK/UP, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in that layout. Turning Tilt off, failed/unavailable motion or non-ski activities restore directional controls. In Resort, hold a tilt while stopped to repeat side steps; return to centre to stop stepping. Other modes retain their existing stopped controls. The larger Resort action targets retain the existing input handlers.
 
 Mood, direction and discovery cards occupy a lane above the thumb controls and contextual action button. Their text is constrained to the visible width. Below 540px viewport height on narrow screens, the radar becomes more compact, live telemetry prioritises speed/patrol, and healthy mood moves into Pause. A visible contextual action takes priority over the extra compass card; guidance remains on the snow and radar. Urgent condition advice takes priority over a discovery toast. These priorities preserve action access on a short browser viewport without changing the underlying mission or skier state.
 
@@ -79,11 +79,11 @@ The different entry/exit thresholds provide hysteresis so small hand tremors do 
 
 ## Integration with original gameplay
 
-`tiltSteeringTarget()` returns an integer target only while Tilt is enabled, running, calibrated, fresh and the current state is active skiing. It returns `null` during pause, inactivity, hidden documents, non-ski activities, stopped movement or held left/right touch/keyboard controls.
+`tiltSteeringTarget()` returns an integer target only while Tilt is enabled, running, calibrated, fresh and the current state is active skiing. It returns `null` during pause, inactivity, hidden documents, non-ski activities, stopped movement (unless the stationary Resort adapter explicitly allows it) or held left/right touch/keyboard controls. `stoppedTiltStep(dt)` converts the calibrated direction into a lateral step pulse every 200 ms, using the original step path and safety guards.
 
 The existing normal-carving branch moves the heading toward the target one discrete step at a time, using the original steering cooldown. The cooldown retains gear and intoxication effects. The adapter never writes `keys.left` or `keys.right`, and does not alter speed caps, acceleration, collision geometry, equipment prices, rewards, jump or brake mechanics.
 
-Keyboard turns still take priority. During calibrated tilt skiing, Jump stays on the left and Brake/Plow/Tuck stack on the right; manual turn buttons and canvas steering are inactive. Turning Tilt off, unavailable motion or a non-ski activity restores directional controls. Stopped side steps require Tilt off or a keyboard. Brake, Plow, Tuck and Jump retain their existing input paths. The Resort pause/HUD presentation does not change that control contract.
+Keyboard turns still take priority. During calibrated tilt skiing, Jump stays on the left and BREAK/UP/Plow/Tuck stack on the right; manual turn buttons and canvas steering are inactive. Turning Tilt off, unavailable motion or a non-ski activity restores directional controls. In Resort, hold a tilt while stopped to repeat side steps; return to centre to stop stepping. Other modes retain their existing stopped controls. BREAK/UP, Plow, Tuck and Jump retain their existing input paths. The Resort pause/HUD presentation does not change that control contract.
 
 ## Lifecycle and fallback timing
 

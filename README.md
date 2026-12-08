@@ -23,7 +23,9 @@ Open the live link in Safari and hold the phone upright. Tap **START**, choose *
 
 Resort uses the full phone viewport with one Pause menu. Map, Jobs, Passport, backpack, sound, tilt and Settings are all there. The camera is closer at low speed and eases out at speed. The small radar is simplified; faint green dots on the snow point toward your tracked target or next lift/tunnel entrance. They are directional guidance, not obstacle-avoiding pathfinding.
 
-Calibrated tilt skiing puts Jump at bottom left and Brake, Plow and Tuck down the right edge. Turning Tilt off, unavailable motion or non-ski activities restores direction controls. Stopped sidesteps require Tilt off or a keyboard. The startup screens include Continue Day/Run and sound controls; START activates audio from your tap. Saved mute and volume choices remain respected. Free Roam and Slalom retain their gameplay HUD and mechanics.
+Calibrated tilt skiing puts Jump at bottom left and BREAK/UP, Plow and Tuck down the right edge. Turning Tilt off, unavailable motion or non-ski activities restores direction controls. In Resort, holding left or right tilt while stopped repeats existing lateral steps; centring stops stepping. Other modes retain their existing stopped controls. The startup screens include Continue Day/Run and sound controls; START activates audio from your tap. Saved mute and volume choices remain respected. Free Roam and Slalom retain their gameplay HUD and mechanics.
+
+The [stationary tilt follow-up](docs/STATIONARY_TILT.md) records the current incremental controls patch and its targeted verification.
 
 ## Run the web version
 
