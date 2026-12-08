@@ -1389,6 +1389,12 @@
     body.resort-session .resort-pause-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     body.resort-session .pause-card { width: min(620px, 100%); max-width: 620px; }
   }
+  /* Settings remain easy to operate with a thumb, including from the title. */
+  #rngSfxVol, #rngMusicVol, #btnSetSoundToggle, #btnSetMusicToggle,
+  #btnSetHaptics, #btnResetPassport, #btnCloseSettings, .set-touch-opt {
+    min-height: 44px;
+  }
+  #btnSetSoundToggle, #btnSetMusicToggle, #btnSetHaptics { min-width: 44px; }
 </style>
 </head>
 <body>
