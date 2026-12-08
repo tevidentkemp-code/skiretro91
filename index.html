@@ -36,6 +36,7 @@
     overflow: hidden;
     overscroll-behavior: none;
     -webkit-touch-callout: none;
+    -webkit-text-size-adjust: 100%;
   }
   .win-frame {
     width: min(960px, 98vw);
@@ -968,6 +969,10 @@
   }
 
   body.tilt-enabled .touch-hud, body.tilt-touch-fallback .touch-hud { display: block !important; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+    /* Keep the original desktop toolbar spacing; tilt remains available in Settings. */
+    #btnTilt, #btnTiltCentre { display: none; }
+  }
   #tiltNotice[hidden] { display: none !important; }
   #tiltNotice:not([hidden]) { display: block; }
   .hud-details-toggle { display: none; }
@@ -1011,7 +1016,7 @@
     .hud-top-center { top: 5px; gap: 3px; max-width: calc(100% - 12px); }
     .hud-top-clock { font-size: 12px; padding: 3px 8px; }
     .hud-top-mission-timer { font-size: 10.5px; padding: 2px 6px; }
-    .mini-map-wrap, .mini-map-wrap.map-small { top: 60px; left: 6px; width: 120px; height: 108px; border-radius: 4px; }
+    .mini-map-wrap, .mini-map-wrap.map-small { top: 60px; left: 6px; width: 120px; height: 108px; max-height: calc(100% - 178px); border-radius: 4px; }
     .radar-zoom-btn { top: 0; right: 0; min-width: 44px; min-height: 44px; height: 44px; padding: 0 4px; font-size: 9px; }
     .hud-box { top: 60px; right: 6px; width: 132px; max-width: calc(50% - 12px); min-height: 0; max-height: calc(100% - 178px); overflow-y: auto; touch-action: pan-y; pointer-events: auto; padding: 5px 6px; font-size: 10px; line-height: 1.25; gap: 3px; justify-content: flex-start; border-radius: 4px; }
     .hud-energy-wrap { margin-top: 0; padding-top: 2px; }
@@ -1039,6 +1044,7 @@
     .overlay-panel p { font-size: 12px; }
     .overlay-panel .win-btn, .overlay-panel .map-chip { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
     .overlay-panel input[type="range"] { min-height: 44px; max-width: 100%; }
+    .portrait-sticky-actions { position: sticky; bottom: -12px; z-index: 2; padding: 8px 2px; background: #c0c0c0; border-top: 1px solid #fff; box-shadow: 0 -3px 5px rgba(0,0,0,0.1); flex-wrap: wrap; }
     .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px; }
     .mode-grid.mode-picker { grid-template-columns: minmax(0, 1fr) !important; }
     .mode-picker .mode-card { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 62px; padding: 8px; text-align: left; }
@@ -1380,6 +1386,10 @@
       if (appInactive || document.hidden) return;
       const previous = pauseSnapshot;
       clearGamePause();
+      if (!tiltControl.enabled && !tiltControl.requesting) {
+        tiltControl.noticeDismissed = true;
+        updateTiltUi();
+      }
       releaseAllKeys();
       if (previous && previous.state === state) {
         statusText.textContent = previous.status;
@@ -4666,7 +4676,7 @@
   const tiltControl = {
     enabled: false, running: false, requesting: false, source: null, status: 'off',
     message: 'Hold your phone comfortably, then enable tilt. Turn buttons always work.',
-    generation: 0, timer: null, startedAt: 0, lastSampleAt: null, screenAngle: null,
+    generation: 0, timer: null, startedAt: 0, lastSampleAt: null, screenAngle: null, noticeDismissed: false,
     neutral: null, filtered: 0, target: 0, calibration: [], calibrationAt: null,
     sensitivity: finiteValue(readSavedValue('skiretro_tilt_sensitivity'), 100, 60, 160)
   };
@@ -4733,7 +4743,7 @@
     const notice = document.getElementById('tiltNotice');
     if (notice) {
       notice.textContent = tiltControl.message;
-      notice.hidden = ['off', 'ready', 'suspended'].includes(tiltControl.status);
+      notice.hidden = tiltControl.noticeDismissed || ['off', 'ready', 'suspended'].includes(tiltControl.status);
     }
     const settingStatus = document.getElementById('setTiltStatus');
     if (settingStatus) settingStatus.textContent = tiltControl.message;
@@ -4747,6 +4757,7 @@
   function setTiltStatus(status, message) {
     tiltControl.status = status;
     tiltControl.message = message;
+    tiltControl.noticeDismissed = false;
     updateTiltUi();
   }
 
@@ -5459,8 +5470,8 @@
         <div><span class="kbd">R</span> / <span class="kbd">M</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Restart run / Mode menu</div>
       </div>
       </details>
-      <div style="display:flex; gap:8px; justify-content:center;">
-        <button class="win-btn" id="btnStart" style="padding: 5px 22px; font-size: 13px;">${selectedGameMode === 'resort' ? 'Choose Resort' : 'New Run'}</button>
+      <div class="portrait-sticky-actions" style="display:flex; gap:8px; justify-content:center;">
+        <button type="button" class="win-btn" id="btnStart" style="padding: 5px 22px; font-size: 13px;">${selectedGameMode === 'resort' ? 'Choose Resort' : 'New Run'}</button>
         <button type="button" class="win-btn" id="btnTitlePassport" style="padding: 5px 12px;">🪪 Passport</button>
       </div>
     `;
@@ -5530,7 +5541,7 @@
       <div style="margin:6px 0 4px; font-size:11px;">
         <button class="win-btn ${selectedResort === 'kaprun' ? 'selected' : ''}" id="btnSelectKaprunDirect" style="padding:3px 10px; background:${selectedResort === 'kaprun' ? '#e0f2fe' : '#e6e6e6'}; border-color:#0284c7; color:#0f172a;">🏔 Quick Launch: Kaprun Kitzsteinhorn (3029m Glacier + Tunnel)${passport.visitedAreas.kaprun ? ' ✓' : ''}</button>
       </div>
-      <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+      <div class="portrait-sticky-actions" style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
         <button class="win-btn" id="btnLaunchResort" style="padding: 6px 20px; font-size: 13px;">${launchLabel()}</button>
         <button type="button" class="win-btn" id="btnResortPassport" style="padding: 6px 12px;">🪪 Passport</button>
         <button class="win-btn" id="btnBackModes" style="padding: 6px 14px;">Back</button>
@@ -9429,7 +9440,7 @@
         <div><strong>Privacy &amp; Offline:</strong> All Ski Passport stamps &amp; high scores stay locally on your device (` + '`localStorage`' + `) — zero ads or tracking. Offline PWA ready!</div>
         <div style="margin-top:4px;"><button type="button" class="win-btn" id="btnResetPassport" style="padding:2px 8px; font-size:10px; color:#991b1b;">Reset All Progress</button> <span id="resetPassportStatus" style="color:#065f46; font-weight:bold;"></span></div>
       </div>
-      <div style="display:flex; gap:8px; justify-content:center;">
+      <div class="portrait-sticky-actions" style="display:flex; gap:8px; justify-content:center;">
         <button type="button" class="win-btn" id="btnCloseSettings" style="padding: 5px 20px; font-weight:bold;">Back (Esc)</button>
       </div>
     `;

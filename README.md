@@ -28,7 +28,9 @@ Progress is local to the same browser, device and site origin. Hosting and this 
 
 The portrait/tilt candidate passed **176 automated checks in 11 test files**, plus the complete **40-mission / 76-step scan**. These execute the game logic with browser test doubles and include synthetic motion events. They do not establish physical iPhone sensor feel, Safari permission behavior, or a compiled native build.
 
-Game SHA-256: `189aaf55be6f06a0138f70e80d816e082b9af027f3417064cd2782264e92f5b7`.
+The published game was also exercised in a real Chrome browser using responsive viewports at 320, 375, 390 and 430px portrait widths, plus landscape and desktop sizes. Starting a run, keyboard steering, Resort launch, pause/resume and sensor-unavailable touch fallback were checked. These are browser layout and interaction checks, not physical iPhone tests.
+
+Game SHA-256: `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`.
 
 [Responsive viewport preview](https://tevidentkemp-code.github.io/skiretro91/qa/portrait.html) checks the layout at phone sizes. It is not an iOS or sensor emulator.
 
