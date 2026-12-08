@@ -50,18 +50,11 @@ test('a transient zero-size viewport never corrupts canvas dimensions', () => {
   h.api.resizeCanvas();
   assert.deepEqual([h.api.viewW,h.api.viewH,canvas.width,canvas.height],before);
 });
-test('portrait Pack + stats expands access without restarting or pausing play', () => {
+test('classic portrait HUD shows full stats without an expander', () => {
   const h=makeHarness({width:375,height:480});h.api.resetGame(true,'resort');
-  const s=h.api.state;const before=JSON.stringify(s);const button=h.elements.get('btnHudDetails');
-  assert.equal(button.tagName,'BUTTON');assert.equal(button.getAttribute('aria-controls'),'hudDetailRows');
-  assert.equal(button.getAttribute('aria-expanded'),'false');
-  button.click();
-  assert.ok(h.document.body.classList.contains('hud-expanded'));
-  assert.equal(button.getAttribute('aria-expanded'),'true');
-  assert.equal(h.api.state,s);assert.equal(JSON.stringify(s),before);assert.equal(h.api.isGamePaused(),false);
-  assert.ok(h.elements.get('backpackDock'));assert.ok(h.elements.get('hudRowMoney'));assert.ok(h.elements.get('hudWarmthWrap'));
-  button.click();
-  assert.equal(button.getAttribute('aria-expanded'),'false');assert.equal(h.document.body.classList.contains('hud-expanded'),false);
+  assert.equal(h.elements.get('btnHudDetails'),undefined);
+  assert.equal(h.elements.get('hudDetailRows'),undefined);
+  for(const id of ['hudRowBest','hudRowMoney','hudWarmthWrap','hudHappyWrap','backpackDock']) assert.ok(h.elements.get(id));
 });
 test('portrait launch has no orientation gate and retains every steering/action button', () => {
   const h=makeHarness({width:320,height:430});

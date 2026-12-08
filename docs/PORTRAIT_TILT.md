@@ -4,15 +4,15 @@ Implementation handover for SkiRetro ’91 `1.0.0-rc.2`, 8 December 2026.
 
 ## Scope and current evidence
 
-The update makes portrait the main iPhone layout and adds opt-in left/right tilt steering to the existing ski controls. It retains the original three modes, 13 areas, 40 missions/76 steps, artwork, music, equipment prices and ski physics. There is no new native dependency or third-party JavaScript library.
+The owner selected the classic interface with optional tilt steering, retaining all original content and existing ski physics. The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
 
-The integrated candidate passed 176 automated checks plus the full mission scan in 11 test files. Twelve checks cover portrait layout logic, 29 cover browser/gameplay tilt behavior and seven cover native motion event/configuration contracts. These execute production JavaScript with test doubles or inspect configuration; they do not establish physical iPhone sensor behavior, Safari rendering, Swift compilation or App Store readiness. The current build identity and final evidence belong in `TEST_RESULTS.md` and `BUILD_FINGERPRINT.json`.
+8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open. See TEST_RESULTS.md.
 
 Live web address: https://tevidentkemp-code.github.io/skiretro91/. Public repository: https://github.com/tevidentkemp-code/skiretro91. Deployment of a new candidate must be verified against its exact commit; the earlier successful deployment is not evidence for changed bytes.
 
 ## Portrait layout
 
-The portrait media rule applies at widths up to 640 CSS pixels. It removes the old rotate-to-landscape gate and uses safe-area-aware sizing, a compact top toolbar, readable scrollable overlays and bottom thumb controls. **Pack + stats** expands the HUD's additional statistics and inventory. It preserves the separate Map and contextual action controls.
+The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
 
 At narrow sizes, `resizeCanvas()` keeps the pre-existing minimum virtual world width of 240 units and derives height from the visible aspect ratio. This avoids stretching sprites or changing the world-width dependency used by generation. Larger-screen sizing remains unchanged. A transient zero-size layout is ignored. Resizing never rebuilds the current run or changes position, speed, heading or held keys.
 
@@ -75,7 +75,7 @@ The different entry/exit thresholds provide hysteresis so small hand tremors do 
 
 The existing normal-carving branch moves the heading toward the target one discrete step at a time, using the original steering cooldown. The cooldown retains gear and intoxication effects. The adapter never writes `keys.left` or `keys.right`, and does not alter speed caps, acceleration, collision geometry, equipment prices, rewards, jump or brake mechanics.
 
-Turn buttons and keyboard keys have immediate priority while held. Brake, Tuck, Jump and Plow retain their existing paths. Stopped uphill/side steps, lookout walking, vehicles, battles, lifts and menus retain their own controls. With Tilt off, the original touch/keyboard steering path remains in effect.
+Keyboard turns still take priority. The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard. Brake, Plow, Tuck and Jump retain their existing input paths.
 
 ## Lifecycle and fallback timing
 

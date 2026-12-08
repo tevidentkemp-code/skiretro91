@@ -25,11 +25,11 @@ The unchanged source is baseline/RetroSki91.original.html, SHA-256 e6f990591602d
 
 ## Web publication
 
-The live web URL is https://tevidentkemp-code.github.io/skiretro91/ and the repository is https://github.com/tevidentkemp-code/skiretro91. The portrait/tilt web release is commit `c4ca32115be07a7b46ae4c7118f64412d221e6d7`, deployed successfully on 8 December 2026 by Pages run `47951508550`. The fetched live game SHA-256 is `79bdc16690f3285e5feedb2868931344a1227bd9c30e064cc9a65339493f662a`, matching the tested local runtime. Verify the exact new commit, Pages run and served bytes after every update.
+The live web URL is https://tevidentkemp-code.github.io/skiretro91/ and the repository is https://github.com/tevidentkemp-code/skiretro91. Current main commit `a1dc9c239804a2375cf8569f1d6afa9dc80275f0` deployed successfully via Pages run `47955497259`. Game SHA-256 `01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279` calculated from the current main file. Served bytes and rendered interaction checks remain separate.
 
 The public `main` branch contains the web bundle. The `iphone-source` branch contains the complete development project with native source, tests, build tools and release checks. Its tree is curated separately; private Drive links and the internal workbook are excluded. Keep signing material and private project records out of both public branches. The native project bundles `www`, so the source branch retains that directory structure.
 
-GitHub Pages uses the main branch, root folder. Relative asset URLs support `/skiretro91/`. The portrait/tilt candidate bumps the worker cache to `skiretro91-portrait-tilt-2`, prefers portrait in the manifest, and lets an existing game finish before a new worker activates. Verify content retrieval and deploy success for the exact public head. Confirm live interaction separately from an HTTP/content check.
+GitHub Pages uses the main branch, root folder. Relative asset URLs support `/skiretro91/`. The portrait/tilt candidate bumps the worker cache to `skiretro91-classic-tilt-3`, prefers portrait in the manifest, and lets an existing game finish before a new worker activates. Verify content retrieval and deploy success for the exact public head. Confirm live interaction separately from an HTTP/content check.
 
 ## Repair design
 
@@ -55,9 +55,9 @@ Persistence validates input, handles storage failure, rolls back failed durable 
 
 HD text positioning uses actual canvas-to-CSS scaling, with safe-area handling and responsive menu/touch layouts. Touch pointers are released on cancellation, activity changes and interruptions. Canvas mode reveals a four-direction pad for Basher driving. Choice cards are semantic buttons; sliders are named; focus handling preserves keyboard control operation.
 
-Portrait now opens without a rotate gate, uses a compact expandable HUD and reachable touch controls, and sizes the canvas without stretching its pixels. Narrow-screen virtual width remains 240 units; portrait height follows the display aspect ratio, retaining the existing world-width dependency. Resizing does not recreate the run or change its current position/heading.
+The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard. Narrow-screen virtual width remains 240 units; resizing does not recreate the run.
 
-Tilt is an optional adapter to the original seven discrete ski headings. It uses browser DeviceOrientation on secure pages and Core Motion through the native bridge in bundled WKWebView. A player gesture requests access, then a steady hold calibrates neutral. Sensitivity, smoothing and hysteresis map bank to headings; existing steering cooldown, gear/intoxication effects, speed, collision rules and rewards remain intact. Held left/right touch/keyboard controls override Tilt. No tilt input is injected into walking, stopped side steps, vehicles, lifts, menus or pause. The full implementation contract is in docs/PORTRAIT_TILT.md.
+Tilt is an optional adapter to the original seven discrete headings, with the existing browser DeviceOrientation and native Core Motion bridges. Calibration, sensitivity, smoothing, hysteresis and existing physics are unchanged. The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
 
 ### 6. Performance and polish
 
@@ -75,7 +75,7 @@ The wrapper blocks interaction until save recovery has been checked. A failed or
 
 ## How to continue
 
-The integrated portrait/tilt candidate passed 176 automated checks plus the complete 40-mission/76-step scan, across 11 test files. This includes 12 portrait checks, 29 browser/gameplay Tilt checks and 7 native motion contract/configuration checks added to the original 128 checks. Native and physical-device gates remain open; these counts must not be presented as an iPhone playthrough.
+8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open.
 
 1. Read docs/TEST_RESULTS.md and the BUILD LOG workbook before changing source. Confirm the exact source/build fingerprints.
 2. Run npm test. If a regression appears, reproduce it in the real source, fix its cause, and add only the test needed to protect that behaviour.

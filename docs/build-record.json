@@ -266,9 +266,9 @@
     [
       "G5-07",
       5,
-      "Implement portrait layout with square pixels and expandable HUD",
+      "Restore classic portrait-compatible interface and full HUD",
       "Complete",
-      "12 portrait logic checks; original narrow-screen world width and active run preserved",
+      "Owner requested rollback of portrait grid/HUD collapse; retain safe-area and canvas aspect correction, no rotate gate. 12 targeted portrait checks.",
       "Code"
     ],
     [
@@ -388,8 +388,24 @@
       7,
       "Publish playable SkiRetro game through GitHub Pages",
       "Complete",
-      "https://tevidentkemp-code.github.io/skiretro91/; portrait/tilt web commit c4ca32115be07a7b46ae4c7118f64412d221e6d7 / Pages run 47951508550 succeeded 8 Dec; served game SHA-256 matches tested runtime",
+      "Current web commit a1dc9c239804a2375cf8569f1d6afa9dc80275f0; Pages run 47955497259 succeeded. Actual device review open.",
       "Code / Project owner"
+    ],
+    [
+      "G5-10",
+      5,
+      "Four-action tilt layout with automatic directional fallback",
+      "Complete",
+      "Jump left; Brake / Plow / Tuck right. 45 targeted JS-harness checks passed. Git game blob 07aeb4c5c51de7e64926c49e920fb9ae4e770ff4. Real device review open.",
+      "Code"
+    ],
+    [
+      "G5-11",
+      5,
+      "Retest exact classic tilt layout in Safari and native iPhone",
+      "Needs device",
+      "Confirm actual button positions, tilt feel, fallback, compact viewports and stopped side-step flow.",
+      "Release owner"
     ]
   ]
 }

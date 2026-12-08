@@ -25,7 +25,7 @@ The iPhone project is included for Xcode. A compiled, signed iPhone/TestFlight b
 
 ## iPhone and touch controls
 
-Portrait is the main phone layout. Landscape and desktop controls remain available. The compact HUD keeps the mountain visible; tap **Pack + stats** to open your inventory and additional status details. The Map button opens the full map.
+The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
 
 ### Enable tilt steering
 
@@ -36,7 +36,7 @@ Portrait is the main phone layout. Landscape and desktop controls remain availab
 
 Tap **Centre** whenever you change your grip or resting position. Recentring during skiing pauses the run; hold still, then Resume. Settings → Tilt steering has a **Sensitivity** slider from 60% to 160%; higher values need less movement. The default is 100%.
 
-Tilt changes skiing direction only. Keep using Brake, Tuck, Jump and Snowplow. A held left/right turn button or keyboard key takes priority. Use the direction pad for uphill/side steps while stopped, walking and Basher driving.
+Tilt changes skiing direction only. Use **Jump** on the left; **Brake**, **Plow** and **Tuck** on the right. Keyboard turns still take priority. Tap Tilt off for manual steering and stopped side steps; the original direction pad returns for walking and Basher driving.
 
 Tap **Tilt on** to switch it off. Selecting a touch mode in Settings also turns Tilt off. Sensitivity is saved, but a newly opened page starts with Tilt off so motion is never enabled without your choice.
 

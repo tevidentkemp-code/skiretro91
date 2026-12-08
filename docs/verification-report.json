@@ -161,5 +161,16 @@
       "saveAndUpgrade: Install an update over a progressed native build without uninstalling; verify day, wallet, missions and Passport.",
       "testFlight: Install the processed TestFlight build and repeat the release smoke checklist."
     ]
+  },
+  "supersededBy": {
+    "date": "2026-12-08",
+    "webCommit": "a1dc9c239804a2375cf8569f1d6afa9dc80275f0",
+    "pagesRun": "47955497259",
+    "gameSHA256": "01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279",
+    "buildInputsSHA256": "e24d2fdf8b50e0eebabaaa47d254ec6d04ad90d454a58be6e25fbcc26fb1c043",
+    "targetedChecksPassed": 45,
+    "targetedChecksFailed": 0,
+    "testEnvironment": "Repository JS harness run through a JS-isolate Node-module adapter; not a fresh full npm test or browser/device run",
+    "layout": "classic + four-button tilt"
   }
 }

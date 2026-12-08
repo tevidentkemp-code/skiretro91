@@ -20,7 +20,7 @@ The `iphone-source` branch contains this complete development project, including
 
 Open the live link in Safari and hold the phone upright. Tap **Tilt**, allow Motion & Orientation if asked, then hold still briefly in your comfortable playing position. Tip left or right to carve; return to the calibrated centre to ski straight. **Centre** recalibrates; Settings adjusts sensitivity. If you enable or recentre Tilt while skiing, tap **Resume** after setup.
 
-Turn buttons remain available and override Tilt while held. Brake, Tuck, Jump and Plow retain their usual controls. Use the direction pad for walking and Basher driving. **Pack + stats** expands the compact portrait HUD. Tilt is optional and must be enabled again after a full page reload; its sensitivity setting is saved.
+The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard. Tilt remains optional and sensitivity is saved.
 
 ## Run the web version
 
@@ -42,7 +42,7 @@ npm test
 
 The test harness executes the real game logic with lightweight substitutes for DOM, canvas, audio and storage. These checks establish logic results, not actual browser rendering, sound quality, native compilation or iPhone performance.
 
-The portrait/tilt candidate passed **176 automated checks across ten counted suites**, plus the full 40-mission/76-step content scan: **11/11 test files passed**. See `docs/TEST_RESULTS.md` for the recorded source identity and scope. Physical iPhone motion and native compilation remain open release checks.
+8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open. See `docs/TEST_RESULTS.md`.
 
 ## Build for iPhone
 

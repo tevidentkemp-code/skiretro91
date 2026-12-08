@@ -1,4 +1,15 @@
-# SkiRetro ’91 verification results
+# SkiRetro ’91 verification results — current classic tilt revision
+
+8 December 2026: 45 targeted checks passed using the repository's actual JavaScript and harness inside an isolated JS adapter (12 portrait, 29 tilt, 4 new tilt-layout tests). The prior 176-check Node run and rendered browser review belong to the superseded candidate. Full Node suite, rendered browser review for this exact revision, native compilation and physical iPhone verification remain open.
+
+- Web commit: `a1dc9c239804a2375cf8569f1d6afa9dc80275f0`
+- Pages run: `47955497259` succeeded.
+- Game SHA-256: `01fdae19c926f35b5f3591af13905c8e6c57f060e272912affbe71d74fad4279`
+- Build-input SHA-256: `e24d2fdf8b50e0eebabaaa47d254ec6d04ad90d454a58be6e25fbcc26fb1c043`
+- Layout: The classic pre-portrait-update menu, minimap and full HUD are restored, with safe-area sizing, corrected canvas aspect ratio and no forced landscape prompt. While tilt is enabled, calibrated and skiing, Jump sits at bottom left; Brake, Plow and Tuck stack top-to-bottom at bottom right. Manual left/right buttons and canvas steering are disabled in this layout. Turning Tilt off, failed/unavailable motion or non-ski modes restore the original directional controls. Stopped side steps require Tilt off or a keyboard.
+
+## Historical results — superseded portrait-grid candidate
+
 
 **8 December 2026 — 176 automated regression checks passed, plus the full mission-content scan: 11/11 test files passed.** The scan found no issues across 40 missions and 76 steps. This is the portrait and tilt source candidate, version `1.0.0-rc.2`. Native compilation and physical iPhone release checks remain open.
 

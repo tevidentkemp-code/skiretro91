@@ -97,15 +97,18 @@ test('sensitivity is bounded, adjusts turns, and survives a new launch',async()=
   assert.equal(next.api.tiltState().sensitivity,160);
   assert.equal(next.api.tiltState().enabled,false,'permission and enabled state are not assumed on reload');
 });
-test('keyboard and held touch inputs override tilt without being mutated',async()=>{
+test('keyboard overrides tilt; hidden manual turn buttons stay inactive until tilt is off',async()=>{
   const h=await ready();slope(h);hold(h,0,28);
   h.api.keys.left=true;h.api.keys.leftJustPressed=true;
   assert.equal(h.api.tiltSteeringTarget(),null);ski(h,0,28);
   assert.equal(h.api.state.angle,-3);assert.equal(h.api.keys.left,true);
   h.api.keys.left=false;h.elements.get('tLeft').emit('pointerdown',{pointerId:7,pointerType:'touch'});
-  ski(h,0,28);assert.equal(h.api.keys.left,true);assert.equal(h.api.state.angle,-3);
+  ski(h,0,28);assert.equal(h.api.keys.left,false);assert.equal(h.api.state.angle,3);
   h.elements.get('tLeft').emit('pointerup',{pointerId:7,pointerType:'touch'});
-  ski(h,0,28);assert.equal(h.api.state.angle,3);
+  h.api.disableTiltSteering();
+  h.elements.get('tLeft').emit('pointerdown',{pointerId:8,pointerType:'touch'});
+  ski(h,0,28);assert.equal(h.api.keys.left,true);assert.equal(h.api.state.angle,-3);
+  h.elements.get('tLeft').emit('pointerup',{pointerId:8,pointerType:'touch'});
 });
 test('stopped stepping, Brake, Plow, Tuck and Jump keep their original input path',async()=>{
   const h=await ready();const s=slope(h);hold(h,0,28);
