@@ -121,6 +121,8 @@
   .viewport-wrap {
     position: relative;
     flex: 1;
+    min-width: 0;
+    min-height: 0;
     background: #ffffff;
     border-top: 2px solid #404040;
     border-left: 2px solid #404040;
@@ -834,16 +836,6 @@
   .touch-btn-wide {
     min-width: 96px;
   }
-  .rotate-prompt {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 64, 64, 0.92);
-    z-index: 90;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
   .rotate-card {
     background: #c0c0c0;
     border-top: 2px solid #ffffff;
@@ -895,63 +887,12 @@
   body.touch-hide-buttons .touch-hud {
     display: none !important;
   }
-  @media (orientation: portrait) and (max-width: 640px) {
-    .mini-map-wrap {
-      top: 5px;
-      left: 5px;
-      width: 128px;
-      height: 114px;
-    }
-    .hud-top-center {
-      top: 4px;
-      gap: 2px;
-    }
-    .hud-top-clock {
-      font-size: 11px;
-      padding: 1px 7px;
-    }
-    .hud-top-mission-timer {
-      font-size: 9.5px;
-      padding: 1px 5px;
-    }
-    .hud-box {
-      top: 5px;
-      right: 5px;
-      width: 128px;
-      max-width: 128px;
-      min-height: 114px;
-      padding: 3px 5px;
-      font-size: 9px;
-      line-height: 1.15;
-    }
-    .backpack-slot {
-      height: 20px;
-      font-size: 10px;
-    }
-    .touch-btn {
-      min-width: 48px;
-      min-height: 36px;
-      padding: 4px 6px;
-      font-size: 10.5px;
-    }
-    .touch-btn-wide {
-      min-width: 72px;
-    }
-    .mode-grid {
-      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)) !important;
-    }
-  }
-  @media (pointer: coarse) and (orientation: portrait) {
-    body:not(.rotate-dismissed) .rotate-prompt {
-      display: flex;
-    }
-  }
   @media (pointer: coarse), (max-height: 540px), (max-width: 900px) {
     .win-frame {
       width: 100vw;
       height: 100vh;
       height: 100dvh;
-      padding: 2px env(safe-area-inset-right, 2px) env(safe-area-inset-bottom, 2px) env(safe-area-inset-left, 2px);
+      padding: max(2px, env(safe-area-inset-top, 0px)) max(2px, env(safe-area-inset-right, 0px)) max(2px, env(safe-area-inset-bottom, 0px)) max(2px, env(safe-area-inset-left, 0px));
       box-shadow: none;
     }
     .menu-kbd-hint, .btn-kbd-tag {
@@ -1025,6 +966,95 @@
       min-width: 84px;
     }
   }
+
+  body.tilt-enabled .touch-hud, body.tilt-touch-fallback .touch-hud { display: block !important; }
+  #tiltNotice[hidden] { display: none !important; }
+  #tiltNotice:not([hidden]) { display: block; }
+  .hud-details-toggle { display: none; }
+  .hud-detail-rows { display: contents; }
+  #tiltNotice {
+    display: none;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 114px;
+    z-index: 26;
+    margin: 0 auto;
+    padding: 4px 8px;
+    max-width: 360px;
+    border: 1px solid #64748b;
+    border-radius: 4px;
+    background: rgba(248, 250, 252, 0.94);
+    color: #0f172a;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+  }
+  /* Portrait is a first-class play surface. Keep all controls in reach without
+     squeezing the mountain into a landscape rectangle or stretching its pixels. */
+  @media (orientation: portrait) and (max-width: 640px) {
+    .win-frame { border-width: 0; }
+    .title-bar { display: flex; min-height: 22px; margin-bottom: 2px; font-size: 11px; padding: 2px 5px; }
+    .title-bar-left { min-width: 0; gap: 4px; }
+    #windowTitleText { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #windowEditionText { display: none; }
+    .menu-bar { padding: 0 2px 4px; flex: 0 0 auto; }
+    .menu-actions { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; overflow: visible; }
+    .menu-actions .win-btn { min-height: 44px; min-width: 0; padding: 3px 2px; font-size: 10.5px; line-height: 1.2; white-space: normal; }
+    .menu-kbd-hint, .btn-kbd-tag { display: none; }
+    .viewport-wrap { border-width: 1px; }
+    .status-bar { display: flex; min-height: 22px; flex: 0 0 auto; padding: 3px 4px; font-size: 10px; line-height: 1.3; }
+    #statusText { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    #statusRight { display: none; }
+    #saveStatus { flex: 0 0 auto; }
+    .hud-top-center { top: 5px; gap: 3px; max-width: calc(100% - 12px); }
+    .hud-top-clock { font-size: 12px; padding: 3px 8px; }
+    .hud-top-mission-timer { font-size: 10.5px; padding: 2px 6px; }
+    .mini-map-wrap, .mini-map-wrap.map-small { top: 60px; left: 6px; width: 120px; height: 108px; border-radius: 4px; }
+    .radar-zoom-btn { top: 0; right: 0; min-width: 44px; min-height: 44px; height: 44px; padding: 0 4px; font-size: 9px; }
+    .hud-box { top: 60px; right: 6px; width: 132px; max-width: calc(50% - 12px); min-height: 0; max-height: calc(100% - 178px); overflow-y: auto; touch-action: pan-y; pointer-events: auto; padding: 5px 6px; font-size: 10px; line-height: 1.25; gap: 3px; justify-content: flex-start; border-radius: 4px; }
+    .hud-energy-wrap { margin-top: 0; padding-top: 2px; }
+    .hud-energy-bar { height: 5px; }
+    .hud-details-toggle { display: block; pointer-events: auto; width: 100%; min-height: 44px; margin-top: 2px; padding: 4px 2px; font-size: 10.5px; }
+    .hud-detail-rows { display: none; }
+    .hud-expanded .hud-detail-rows { display: block; }
+    .hud-expanded .hud-box { max-height: calc(100% - 178px); overflow-y: auto; touch-action: pan-y; pointer-events: auto; }
+    .hud-detail-rows > * { margin-top: 4px; }
+    .backpack-title { font-size: 10px; }
+    .backpack-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .backpack-slot { height: 44px; min-height: 44px; font-size: 16px; }
+    .backpack-key { font-size: 9px; }
+    .touch-cluster { bottom: 8px; gap: 6px; }
+    .touch-cluster-left { left: 6px; }
+    .touch-cluster-right { right: 6px; }
+    .touch-row { gap: 5px; }
+    .touch-btn { min-width: 56px; min-height: 48px; padding: 6px 5px; font-size: 11px; background: rgba(224, 224, 224, 0.91); }
+    .touch-btn-wide { min-width: 96px; }
+    #activityStopWrap { bottom: 148px !important; width: calc(100% - 24px); max-width: 370px; text-align: center; }
+    #btnStopActivity { max-width: 100%; min-height: 44px !important; padding: 6px 10px !important; font-size: 11px !important; white-space: normal; overflow-wrap: anywhere; }
+    #tiltNotice { bottom: 114px; max-width: calc(100% - 24px); }
+    .overlay-panel, .overlay-panel.map-wide { width: calc(100% - 12px); max-height: calc(100% - 12px); padding: 12px; overscroll-behavior: contain; overflow-x: hidden; }
+    .overlay-title { margin: -12px -12px 9px; padding: 6px 8px; font-size: 13px; }
+    .overlay-panel p { font-size: 12px; }
+    .overlay-panel .win-btn, .overlay-panel .map-chip { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .overlay-panel input[type="range"] { min-height: 44px; max-width: 100%; }
+    .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px; }
+    .mode-grid.mode-picker { grid-template-columns: minmax(0, 1fr) !important; }
+    .mode-picker .mode-card { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 62px; padding: 8px; text-align: left; }
+    .mode-picker .mode-card-title { margin: 0; font-size: 12px; }
+    .mode-picker .mode-card-desc { font-size: 11px; }
+    .controls-grid { padding: 7px; font-size: 11px; overflow-wrap: anywhere; }
+    .quick-start { padding: 8px; }
+    .quick-start summary { min-height: 44px; display: list-item; padding: 8px 0; }
+    .shop-grid { grid-template-columns: minmax(0, 1fr); }
+    .shop-card { min-width: 0; }
+    .shop-card > div { min-width: 0; }
+    .passport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .passport-card { min-width: 0; overflow-wrap: anywhere; }
+    .battle-nameplate { gap: 4px; font-size: 10px; }
+    .pause-curtain .rotate-card { width: min(320px, 100%); max-height: 90dvh; overflow-y: auto; }
+  }
 </style>
 </head>
 <body>
@@ -1048,6 +1078,8 @@
       <button class="win-btn" id="btnPassport" title="Ski Passport, Goals &amp; Career Telemetry" aria-label="Ski Passport">🪪</button>
       <button class="win-btn" id="btnSound" title="Mute / Unmute Audio" aria-label="Toggle audio">🔊</button>
       <button class="win-btn" id="btnSettings" title="Settings, Audio, Touch &amp; About">⚙ Settings</button>
+      <button type="button" class="win-btn" id="btnTilt" title="Enable tilt steering" aria-pressed="false">Tilt</button>
+      <button type="button" class="win-btn" id="btnTiltCentre" title="Recalibrate tilt steering" aria-label="Recalibrate tilt steering" disabled>Centre</button>
     </div>
     <div class="menu-kbd-hint" style="font-size:11px;">
       <span class="kbd">←</span>/<span class="kbd">→</span> Turn &nbsp;
@@ -1071,13 +1103,11 @@
       <div id="hudTopMissionTimer" class="hud-top-mission-timer">⏱ 0:00</div>
     </div>
 
-    <div class="hud-box">
+    <div class="hud-box" id="hudBox">
       <div class="hud-row" id="hudRow1"><span class="hud-label" id="hudRow1Label">Time:</span><span class="hud-val" id="hudTime">00:00.0</span></div>
       <div class="hud-row" id="hudRow2"><span class="hud-label" id="hudRow2Label">Dist:</span><span class="hud-val" id="hudDist">0 m</span></div>
       <div class="hud-row" id="hudRow3"><span class="hud-label" id="hudRow3Label">Speed:</span><span class="hud-val" id="hudSpeed">0 m/s</span></div>
-      <div class="hud-row" id="hudRowBest"><span class="hud-label" id="hudRow4Label">Best:</span><span class="hud-val" id="hudBest">0 m</span></div>
       <div class="hud-row" id="hudRow5"><span class="hud-label" id="hudRow5Label">Points:</span><span class="hud-val" id="hudStyle">0</span></div>
-      <div class="hud-row" id="hudRowMoney" style="display:none;"><span class="hud-label">💰 Money:</span><span class="hud-val" id="hudMoney" style="color:#92400e;">120 C</span></div>
       <div class="hud-energy-wrap" id="hudEnergyWrap">
         <div class="hud-row"><span class="hud-label">⚡ Energy:</span><span class="hud-val" id="hudEnergyText">100%</span></div>
         <div class="hud-energy-bar"><div class="hud-energy-fill" id="hudEnergyFill"></div></div>
@@ -1090,19 +1120,27 @@
         <div class="hud-row"><span class="hud-label">🔥 Warmth:</span><span class="hud-val" id="hudWarmthText">85%</span></div>
         <div class="hud-energy-bar"><div class="hud-energy-fill" id="hudWarmthFill" style="width:85%; background:#f97316;"></div></div>
       </div>
+
+      <div class="hud-warn" id="hudWarn">YETI INBOUND!</div>
+      <div class="hud-row" id="hudHeatRow" style="display:none; margin-top:2px; border-top:1px dashed #94a3b8; padding-top:2px;"><span class="hud-label" style="color:#b91c1c; font-weight:bold;">🚨 Patrol:</span><span class="hud-val" id="hudHeatStars" style="color:#dc2626; font-weight:bold;">☆☆☆</span></div>
+      <div id="hudMissionLine" style="display:none; font-size:9px; color:#78350f; background:#fef3c7; border:1px solid #f59e0b; padding:1px 3px; margin-top:2px; text-align:left; line-height:1.15; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;"></div>
+      <button type="button" class="win-btn hud-details-toggle" id="btnHudDetails" aria-expanded="false" aria-controls="hudDetailRows">Pack + stats</button>
+      <div id="hudDetailRows" class="hud-detail-rows">
+      <div class="hud-row" id="hudRowBest"><span class="hud-label" id="hudRow4Label">Best:</span><span class="hud-val" id="hudBest">0 m</span></div>
+      <div class="hud-row" id="hudRowMoney" style="display:none;"><span class="hud-label">💰 Money:</span><span class="hud-val" id="hudMoney" style="color:#92400e;">120 C</span></div>
       <div class="hud-energy-wrap" id="hudHappyWrap">
         <div class="hud-row"><span class="hud-label">😊 Happy:</span><span class="hud-val" id="hudHappyText">85%</span></div>
         <div class="hud-energy-bar"><div class="hud-energy-fill" id="hudHappyFill" style="width:85%; background:#16a34a;"></div></div>
       </div>
-      <div class="hud-warn" id="hudWarn">YETI INBOUND!</div>
-      <div class="hud-row" id="hudHeatRow" style="display:none; margin-top:2px; border-top:1px dashed #94a3b8; padding-top:2px;"><span class="hud-label" style="color:#b91c1c; font-weight:bold;">🚨 Patrol:</span><span class="hud-val" id="hudHeatStars" style="color:#dc2626; font-weight:bold;">☆☆☆</span></div>
-      <div id="hudMissionLine" style="display:none; font-size:9px; color:#78350f; background:#fef3c7; border:1px solid #f59e0b; padding:1px 3px; margin-top:2px; text-align:left; line-height:1.15; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;"></div>
       <div id="backpackDock" class="backpack-dock"></div>
+      </div>
     </div>
 
     <div id="activityStopWrap" style="position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:40; display:none; pointer-events:auto;">
       <button class="win-btn" id="btnStopActivity" type="button" style="padding:7px 22px; font-size:13px; font-weight:bold; background:#fff8e6; border-width:2px; pointer-events:auto; min-height:36px;">← BACK (Stop)</button>
     </div>
+
+    <div id="tiltNotice" role="status" aria-live="polite" hidden></div>
 
     <div class="touch-hud" id="touchHud">
       <div class="touch-cluster touch-cluster-left">
@@ -1150,16 +1188,6 @@
     </div>
   </div>
 
-  <div class="rotate-prompt" id="rotatePrompt">
-    <div class="rotate-card">
-      <div style="background:#000080; color:#fff; font-weight:bold; font-size:13px; padding:4px 8px; margin:-14px -18px 10px -18px;">SKI.EXE — Mobile Display</div>
-      <div style="font-size:28px; margin:6px 0;">📱↻</div>
-      <div style="font-weight:bold; font-size:14px; margin-bottom:6px;">Rotate to Landscape</div>
-      <div style="font-size:12px; line-height:1.4; margin-bottom:12px;">Turn your phone sideways for wide mountain visibility and two-thumb ski controls.</div>
-      <button class="win-btn" id="btnDismissRotate" type="button" style="padding:6px 14px; font-size:12px;">Play Portrait Anyway</button>
-    </div>
-  </div>
-
   <div id="saveStatus" role="status" aria-live="polite" style="display:none; padding:4px 7px; font-size:11px; color:#7c2d12; background:#fff7ed;"></div>
   <div class="status-bar">
     <span id="statusText">Select a mountain mode to ski!</span>
@@ -1190,8 +1218,13 @@
 
   function resizeCanvas() {
     const rect = canvas.parentElement.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     viewW = Math.max(240, Math.floor(rect.width / PIXEL_SCALE));
-    viewH = Math.max(180, Math.floor(rect.height / PIXEL_SCALE));
+    // At narrow portrait widths, the 240px virtual width already scales below
+    // 2x. Use that same scale vertically so skis, circles and collision targets
+    // keep their aspect ratio. Landscape/desktop retain the original scale.
+    const pixelScale = Math.min(PIXEL_SCALE, rect.width / viewW);
+    viewH = Math.max(180, pixelScale < PIXEL_SCALE ? Math.round(rect.height / pixelScale) : Math.floor(rect.height / PIXEL_SCALE));
     hdScaleX = rect.width / viewW;
     hdScaleY = rect.height / viewH;
     canvas.width = viewW;
@@ -1202,6 +1235,7 @@
     hdCanvas.height = Math.max(1, Math.round(rect.height * hdDpr));
   }
   window.addEventListener('resize', resizeCanvas);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
   function worldToHdPoint(x, y) {
@@ -1358,6 +1392,7 @@
 
   function handleAppLifecycle(active) {
     appInactive = !active;
+    handleTiltLifecycle(active);
     if (!active) {
       releaseAllKeys();
       if (typeof flushSessionCheckpoint === 'function') flushSessionCheckpoint('suspend');
@@ -4626,6 +4661,304 @@
   const SIMULATION_STEP = 1 / 60;
   let simulationAccumulator = 0;
 
+  // Tilt is an optional input adapter. It never writes keyboard/touch keys or changes ski physics.
+  // Gravity projection avoids the raw gamma discontinuity when an iPhone is held upright.
+  const tiltControl = {
+    enabled: false, running: false, requesting: false, source: null, status: 'off',
+    message: 'Hold your phone comfortably, then enable tilt. Turn buttons always work.',
+    generation: 0, timer: null, startedAt: 0, lastSampleAt: null, screenAngle: null,
+    neutral: null, filtered: 0, target: 0, calibration: [], calibrationAt: null,
+    sensitivity: finiteValue(readSavedValue('skiretro_tilt_sensitivity'), 100, 60, 160)
+  };
+
+  function tiltNow() { return performance.now(); }
+
+  function tiltScreenAngle(value) {
+    const angle = Number.isFinite(value) ? value
+      : (window.screen && window.screen.orientation && Number.isFinite(window.screen.orientation.angle)
+        ? window.screen.orientation.angle : (Number.isFinite(window.orientation) ? window.orientation : 0));
+    return ((Math.round(angle / 90) * 90) % 360 + 360) % 360;
+  }
+
+  function tiltBankFromGravity(gravity, screenAngle = 0) {
+    if (!gravity || ![gravity.x, gravity.y, gravity.z].every(Number.isFinite)) return null;
+    const length = Math.hypot(gravity.x, gravity.y, gravity.z);
+    if (length < 0.25 || length > 2) return null;
+    const radians = tiltScreenAngle(screenAngle) * Math.PI / 180;
+    const right = (gravity.x * Math.cos(radians) - gravity.y * Math.sin(radians)) / length;
+    return Math.asin(Math.max(-1, Math.min(1, right))) * 180 / Math.PI;
+  }
+
+  function tiltGravityFromOrientation(beta, gamma) {
+    if (!Number.isFinite(beta) || !Number.isFinite(gamma) || Math.abs(beta) > 180 || Math.abs(gamma) > 90) return null;
+    const b = beta * Math.PI / 180, g = gamma * Math.PI / 180;
+    return { x: Math.cos(b) * Math.sin(g), y: -Math.sin(b), z: -Math.cos(b) * Math.cos(g) };
+  }
+
+  function hasNativeTilt() {
+    return Boolean(window.SkiRetroNativeEnvironment && window.SkiRetroNativeEnvironment.motion
+      && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.skiretroNative);
+  }
+
+  function postNativeTilt(type) {
+    try {
+      if (!hasNativeTilt()) return false;
+      window.webkit.messageHandlers.skiretroNative.postMessage({ type });
+      return true;
+    } catch (_) { return false; }
+  }
+
+  function tiltState() {
+    return { enabled: tiltControl.enabled, running: tiltControl.running, requesting: tiltControl.requesting,
+      status: tiltControl.status, source: tiltControl.source, target: tiltControl.target,
+      neutral: tiltControl.neutral, sensitivity: tiltControl.sensitivity, message: tiltControl.message };
+  }
+
+  function updateTiltUi() {
+    const pending = tiltControl.requesting;
+    const active = tiltControl.enabled;
+    const label = pending ? 'Cancel tilt' : active ? (tiltControl.status === 'calibrating' ? 'Hold still' : 'Tilt on') : 'Enable tilt';
+    for (const id of ['btnTilt', 'btnSetTilt']) {
+      const button = document.getElementById(id);
+      if (!button) continue;
+      button.textContent = id === 'btnTilt' && !pending && !active ? 'Tilt' : label;
+      button.setAttribute('aria-pressed', String(active));
+      button.title = pending ? 'Cancel motion permission request' : active ? 'Turn tilt steering off' : 'Enable tilt steering';
+      button.setAttribute('aria-label', button.title);
+    }
+    for (const id of ['btnTiltCentre', 'btnSetTiltCentre']) {
+      const button = document.getElementById(id);
+      if (button) button.disabled = !active || !tiltControl.running;
+    }
+    const notice = document.getElementById('tiltNotice');
+    if (notice) {
+      notice.textContent = tiltControl.message;
+      notice.hidden = ['off', 'ready', 'suspended'].includes(tiltControl.status);
+    }
+    const settingStatus = document.getElementById('setTiltStatus');
+    if (settingStatus) settingStatus.textContent = tiltControl.message;
+    const sensitivityLabel = document.getElementById('setTiltSensitivity');
+    if (sensitivityLabel) sensitivityLabel.textContent = tiltControl.sensitivity + '%';
+    document.body.classList.toggle('tilt-enabled', active);
+    // A denied or interrupted sensor must never leave a player without visible controls.
+    document.body.classList.toggle('tilt-touch-fallback', !['off', 'ready', 'suspended'].includes(tiltControl.status));
+  }
+
+  function setTiltStatus(status, message) {
+    tiltControl.status = status;
+    tiltControl.message = message;
+    updateTiltUi();
+  }
+
+  function stopTiltStream() {
+    tiltControl.running = false;
+    window.removeEventListener('deviceorientation', onTiltOrientation);
+    if (tiltControl.source === 'native') postNativeTilt('motionStop');
+    if (tiltControl.timer !== null) clearInterval(tiltControl.timer);
+    tiltControl.timer = null;
+    tiltControl.lastSampleAt = null;
+    tiltControl.neutral = null;
+    tiltControl.target = 0;
+    tiltControl.filtered = 0;
+    tiltControl.calibration = [];
+  }
+
+  function disableTiltSteering(message = 'Tilt is off. Use the turn buttons or keyboard.') {
+    tiltControl.generation++;
+    tiltControl.requesting = false;
+    tiltControl.enabled = false;
+    stopTiltStream();
+    setTiltStatus('off', message);
+    if (isGamePaused() && /tilt|Phone rotated/i.test(pauseReason.textContent)) pauseReason.textContent = message + ' Tap Resume when ready.';
+  }
+
+  function failTiltSteering(status, message) {
+    tiltControl.generation++;
+    tiltControl.requesting = false;
+    tiltControl.enabled = false;
+    stopTiltStream();
+    setTiltStatus(status, message);
+    if (isGamePaused()) pauseReason.textContent = message + ' Tap Resume to continue with touch controls.';
+    else if (state && state.mode === 'playing') setGamePaused(true, message);
+  }
+
+  function beginTiltCalibration(message = 'Hold still in your comfortable playing position…') {
+    tiltControl.neutral = null;
+    tiltControl.filtered = 0;
+    tiltControl.target = 0;
+    tiltControl.calibration = [];
+    tiltControl.calibrationAt = null;
+    tiltControl.startedAt = tiltNow();
+    setTiltStatus('calibrating', message);
+  }
+
+  function centreTiltSteering() {
+    if (!tiltControl.enabled || !tiltControl.running) return;
+    beginTiltCalibration();
+    if (state && state.mode === 'playing') setGamePaused(true, 'Centring tilt. Hold still, then tap Resume when ready.');
+  }
+
+  function tiltWatchdog() {
+    if (!tiltControl.enabled || !tiltControl.running || appInactive || document.hidden) return;
+    const now = tiltNow();
+    if ((tiltControl.lastSampleAt === null && now - tiltControl.startedAt > 3500)
+        || (tiltControl.lastSampleAt !== null && now - tiltControl.lastSampleAt > 750)) {
+      failTiltSteering('unavailable', 'Motion readings stopped. Use the turn buttons, or tap Tilt to retry.');
+    } else if (tiltControl.neutral === null && now - tiltControl.startedAt > 10000) {
+      failTiltSteering('unavailable', 'Could not find a steady centre. Use the turn buttons, or hold still and retry Tilt.');
+    }
+  }
+
+  function startTiltStream() {
+    if (!tiltControl.enabled || tiltControl.running || appInactive || document.hidden) return;
+    tiltControl.source = hasNativeTilt() ? 'native' : 'browser';
+    tiltControl.running = true;
+    tiltControl.lastSampleAt = null;
+    tiltControl.screenAngle = null;
+    beginTiltCalibration();
+    if (tiltControl.source === 'native') {
+      if (!postNativeTilt('motionStart')) {
+        failTiltSteering('unavailable', 'Motion controls are unavailable. The turn buttons are ready.');
+        return;
+      }
+    } else window.addEventListener('deviceorientation', onTiltOrientation, { passive: true });
+    tiltControl.timer = setInterval(tiltWatchdog, 250);
+  }
+
+  function enableTiltSteering() {
+    if (tiltControl.enabled || tiltControl.requesting) return Promise.resolve(false);
+    const native = hasNativeTilt();
+    const Orientation = window.DeviceOrientationEvent;
+    if (!native && (!Orientation || window.isSecureContext === false)) {
+      failTiltSteering('unavailable', 'Tilt is unavailable here. Open the game in iPhone Safari over HTTPS, or use the turn buttons.');
+      return Promise.resolve(false);
+    }
+    const generation = ++tiltControl.generation;
+    tiltControl.requesting = true;
+    setTiltStatus('requesting', 'Allow Motion & Orientation when asked, then hold your phone still.');
+    if (state && state.mode === 'playing') setGamePaused(true, 'Setting up tilt. Hold still, then tap Resume when ready.');
+    // This call MUST stay within the button gesture, before any await or timer.
+    let permission;
+    try {
+      permission = !native && typeof Orientation.requestPermission === 'function'
+        ? Orientation.requestPermission() : Promise.resolve('granted');
+    } catch (_) { permission = Promise.reject(new Error('Motion permission unavailable')); }
+    return Promise.resolve(permission).then(result => {
+      if (generation !== tiltControl.generation) return false;
+      tiltControl.requesting = false;
+      if (result !== 'granted') {
+        failTiltSteering('denied', 'Motion access was not allowed. Use the turn buttons; you can retry Tilt after allowing motion in Safari.');
+        return false;
+      }
+      tiltControl.enabled = true;
+      startTiltStream();
+      return tiltControl.enabled;
+    }, () => {
+      if (generation !== tiltControl.generation) return false;
+      failTiltSteering('denied', 'Motion permission could not be opened. Tap Tilt to retry, or use the turn buttons.');
+      return false;
+    });
+  }
+
+  function toggleTiltSteering() {
+    ensureAudio(true);
+    if (tiltControl.enabled || tiltControl.requesting) disableTiltSteering();
+    else enableTiltSteering();
+  }
+
+  function setTiltSensitivity(value) {
+    tiltControl.sensitivity = Math.round(finiteValue(value, 100, 60, 160));
+    writeSavedValue('skiretro_tilt_sensitivity', String(tiltControl.sensitivity));
+    updateTiltTarget();
+    updateTiltUi();
+  }
+
+  function updateTiltTarget() {
+    const scaled = tiltControl.filtered * tiltControl.sensitivity / 100;
+    const direction = Math.sign(scaled);
+    const magnitude = Math.abs(scaled);
+    let level = Math.sign(tiltControl.target) === direction ? Math.abs(tiltControl.target) : 0;
+    const enter = [4, 11, 20], leave = [2, 9, 18];
+    while (level < 3 && magnitude >= enter[level]) level++;
+    while (level > 0 && magnitude < leave[level - 1]) level--;
+    tiltControl.target = level ? direction * level : 0;
+  }
+
+  function acceptTiltGravity(gravity, angle) {
+    if (!tiltControl.enabled || !tiltControl.running || appInactive || document.hidden) return;
+    const screenAngle = tiltScreenAngle(angle);
+    const bank = tiltBankFromGravity(gravity, screenAngle);
+    if (bank === null) return;
+    const now = tiltNow();
+    const previousAt = tiltControl.lastSampleAt;
+    tiltControl.lastSampleAt = now;
+    if (tiltControl.screenAngle !== null && tiltControl.screenAngle !== screenAngle) {
+      beginTiltCalibration('Phone rotated. Hold still to centre tilt again.');
+      if (state && state.mode === 'playing') setGamePaused(true, 'Phone rotated. Hold still, then tap Resume after tilt is centred.');
+    }
+    tiltControl.screenAngle = screenAngle;
+    if (tiltControl.neutral === null) {
+      const values = tiltControl.calibration;
+      if (values.length && (Math.abs(bank - values[0]) > 2.5 || now - previousAt > 250)) {
+        values.length = 0;
+        tiltControl.calibrationAt = null;
+      }
+      if (!values.length) tiltControl.calibrationAt = now;
+      values.push(bank);
+      if (values.length >= 8 && now - tiltControl.calibrationAt >= 350) {
+        tiltControl.neutral = values.reduce((sum, value) => sum + value, 0) / values.length;
+        tiltControl.calibration = [];
+        tiltControl.filtered = 0;
+        tiltControl.target = 0;
+        setTiltStatus('ready', 'Tilt ready. Tip left or right to carve; level the phone to ski straight.');
+        if (isGamePaused() && /tilt|Phone rotated/i.test(pauseReason.textContent)) {
+          pauseReason.textContent = 'Tilt is centred. Tap Resume when you are ready.';
+        }
+      }
+      return;
+    }
+    const elapsed = previousAt === null ? 1 / 30 : Math.max(0, Math.min(0.1, (now - previousAt) / 1000));
+    const blend = 1 - Math.exp(-elapsed / 0.07);
+    tiltControl.filtered += (bank - tiltControl.neutral - tiltControl.filtered) * blend;
+    updateTiltTarget();
+  }
+
+  function onTiltOrientation(event) {
+    if (tiltControl.source !== 'browser') return;
+    acceptTiltGravity(tiltGravityFromOrientation(event.beta, event.gamma), tiltScreenAngle());
+  }
+
+  function tiltSteeringTarget() {
+    if (!tiltControl.enabled || !tiltControl.running || tiltControl.status !== 'ready'
+        || tiltControl.lastSampleAt === null || tiltNow() - tiltControl.lastSampleAt > 750
+        || appInactive || document.hidden || isGamePaused() || !state || state.mode !== 'playing'
+        || state.stopped || keys.left || keys.right) return null;
+    return tiltControl.target;
+  }
+
+  function handleTiltLifecycle(active) {
+    if (!active) {
+      // A Safari permission sheet can blur the page without hiding it. Keep that request alive.
+      if (tiltControl.requesting && document.hidden) disableTiltSteering('Tap Tilt again when you return to the game.');
+      else if (tiltControl.enabled) {
+        stopTiltStream();
+        setTiltStatus('suspended', 'Tilt paused while the app is inactive.');
+      }
+    } else if (tiltControl.enabled) startTiltStream();
+  }
+
+  document.addEventListener('skiretro:motion', event => {
+    if (tiltControl.source !== 'native' || !event.detail) return;
+    acceptTiltGravity(event.detail.gravity, event.detail.screenAngle);
+  });
+  document.addEventListener('skiretro:motionstatus', event => {
+    if (!tiltControl.enabled || !tiltControl.running || tiltControl.source !== 'native') return;
+    const status = event.detail && event.detail.status;
+    if (status === 'unavailable' || status === 'error') {
+      failTiltSteering('unavailable', 'Motion controls are unavailable. Use the turn buttons, or tap Tilt to retry.');
+    }
+  });
+
   function makeSnowflakes(count = 56) {
     const out = [];
     for (let i = 0; i < count; i++) {
@@ -5097,7 +5430,7 @@
     const resumeInfo = checkpointSummary();
     overlayBody.innerHTML = `
       ${resumeInfo ? `<div style="margin:0 0 8px; padding:7px; background:#ecfdf5; border:1px solid #15803d;"><button type="button" class="win-btn" id="btnContinueSaved" style="padding:6px 14px;">▶ Continue ${resumeInfo.gameMode === 'resort' ? 'Day' : 'Run'}</button><div style="font-size:11px; margin-top:4px;">${resumeInfo.label}</div></div>` : ''}
-      <div class="mode-grid">
+      <div class="mode-grid mode-picker">
         <button type="button" class="mode-card ${selectedGameMode === 'free' ? 'selected' : ''}" data-mode="free" aria-pressed="${selectedGameMode === 'free'}">
           <span class="mode-card-title">FREE ROAM</span>
           <span class="mode-card-desc">Open mountain, powder, half-pipes, snow parks &amp; Yeti @ 1200m</span>
@@ -5113,10 +5446,11 @@
       </div>
       <details class="quick-start" id="quickStartGuide" ${readSavedValue('skiretro_quickstart_seen') === '1' ? '' : 'open'}>
         <summary tabindex="0">Quick start</summary>
-        <p><strong>On your phone:</strong> play sideways. Use the turn buttons, Brake, Tuck and Jump. Settings lets you switch to Canvas steering.</p>
+        <p><strong>On your phone:</strong> play upright. Tap Tilt to enable tilt steering, or use the turn buttons. Brake, Tuck, Plow and Hop stay within thumb reach.</p>
         <p><strong>Explore:</strong> tap the action button when a lift, hut, viewpoint or vehicle is nearby. Use Map to choose a destination.</p>
         <p><strong>Resort day:</strong> XP is your score; Coins buy supplies and gear. Watch energy, warmth and the 17:00 closing time. Pause freezes your activity. Continue Day returns to your saved checkpoint.</p>
       </details>
+      <details class="quick-start keyboard-guide"><summary>Keyboard controls</summary>
       <div class="controls-grid">
         <div><span class="kbd">←</span> / <span class="kbd">→</span> &nbsp;Carve (or 90° step when stopped)</div>
         <div><span class="kbd">↑</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Slide stop / Tap to side-step up</div>
@@ -5124,6 +5458,7 @@
         <div><span class="kbd">X</span> / <span class="kbd">Space</span> &nbsp;Snowplow / Hop (1s cooldown)</div>
         <div><span class="kbd">R</span> / <span class="kbd">M</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Restart run / Mode menu</div>
       </div>
+      </details>
       <div style="display:flex; gap:8px; justify-content:center;">
         <button class="win-btn" id="btnStart" style="padding: 5px 22px; font-size: 13px;">${selectedGameMode === 'resort' ? 'Choose Resort' : 'New Run'}</button>
         <button type="button" class="win-btn" id="btnTitlePassport" style="padding: 5px 12px;">🪪 Passport</button>
@@ -9077,6 +9412,18 @@
           <em>Canvas Steer Only: hold Left/Right side to carve, hold both halves to tuck, swipe up to brake, two-finger tap to hop. Direction buttons appear while driving a Piste Basher.</em>
         </div>
       </div>
+      <section class="controls-grid tilt-settings" aria-label="Tilt steering" style="font-size:12px; line-height:1.45; margin:0 0 8px;">
+        <strong>📱 Tilt steering</strong>
+        <p style="margin:5px 0;">Hold your phone in portrait. Enable tilt, allow motion access and hold still briefly. Tip left or right to carve; return to centre to ski straight.</p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin:7px 0;">
+          <button type="button" class="win-btn" id="btnSetTilt" style="min-height:44px;">Enable tilt</button>
+          <button type="button" class="win-btn" id="btnSetTiltCentre" style="min-height:44px;">Centre tilt</button>
+        </div>
+        <div id="setTiltStatus" role="status" aria-live="polite" style="min-height:2.8em; color:#164e63;"></div>
+        <label for="rngTiltSensitivity" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">Sensitivity <span id="setTiltSensitivity">${tiltControl.sensitivity}%</span></label>
+        <input type="range" id="rngTiltSensitivity" aria-label="Tilt steering sensitivity" min="60" max="160" step="5" value="${tiltControl.sensitivity}" style="width:100%; min-height:44px; margin:0;">
+        <div style="font-size:11px;">Higher sensitivity needs less movement. Turn buttons override tilt. Brake, Tuck, Jump and Plow stay on screen; use the direction pad when walking or driving. Motion stays on your device.</div>
+      </section>
       <div class="controls-grid" style="font-size:10.5px; line-height:1.38; margin:0 0 8px; background:#f8fafc;">
         <div><strong>SkiRetro '91 — Alpine Edition</strong> • Inspired by classic 1991 downhill ski games.</div>
         <div><strong>Privacy &amp; Offline:</strong> All Ski Passport stamps &amp; high scores stay locally on your device (` + '`localStorage`' + `) — zero ads or tracking. Offline PWA ready!</div>
@@ -9094,6 +9441,10 @@
     const btnSnd = document.getElementById('btnSetSoundToggle');
     const btnMus = document.getElementById('btnSetMusicToggle');
     const btnHap = document.getElementById('btnSetHaptics');
+    document.getElementById('btnSetTilt')?.addEventListener('click', toggleTiltSteering);
+    document.getElementById('btnSetTiltCentre')?.addEventListener('click', centreTiltSteering);
+    document.getElementById('rngTiltSensitivity')?.addEventListener('input', event => setTiltSensitivity(event.target.value));
+    updateTiltUi();
 
     rngSfx?.addEventListener('input', () => {
       sfxVolume = Math.max(0, Math.min(1, Number(rngSfx.value) / 100));
@@ -9142,6 +9493,8 @@
 
     overlayBody.querySelectorAll('.set-touch-opt').forEach(btn => {
       btn.addEventListener('click', () => {
+        releaseAllKeys();
+        disableTiltSteering('Touch controls selected. Tap Tilt to enable motion again.');
         touchUiMode = btn.getAttribute('data-tm') || 'auto';
         writeSavedValue('skiretro_touch', touchUiMode);
         applyTouchUiMode();
@@ -15914,11 +16267,15 @@
       const steerDelay = (0.085 * gearB.edgesSteerMult) + (state.intoxication / 100) * 0.25;
       state.steerCooldown -= dt;
       if (state.steerCooldown <= 0) {
+        const tiltTarget = tiltSteeringTarget();
         if (keys.left && !keys.right && state.angle > -3) {
           state.angle -= 1;
           state.steerCooldown = steerDelay;
         } else if (keys.right && !keys.left && state.angle < 3) {
           state.angle += 1;
+          state.steerCooldown = steerDelay;
+        } else if (tiltTarget !== null && state.angle !== tiltTarget) {
+          state.angle += Math.sign(tiltTarget - state.angle);
           state.steerCooldown = steerDelay;
         }
       }
@@ -21742,6 +22099,16 @@
   if (btnMissions) btnMissions.addEventListener('click', () => { ensureAudio(true); showMissionsOverlay(); });
   if (btnPassport) btnPassport.addEventListener('click', () => { ensureAudio(true); showPassportOverlay(); });
   if (btnSettings) btnSettings.addEventListener('click', () => { ensureAudio(true); showSettingsOverlay(); });
+  document.getElementById('btnTilt')?.addEventListener('click', toggleTiltSteering);
+  document.getElementById('btnTiltCentre')?.addEventListener('click', centreTiltSteering);
+  updateTiltUi();
+  const btnHudDetails = document.getElementById('btnHudDetails');
+  btnHudDetails?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const expanded = document.body.classList.toggle('hud-expanded');
+    btnHudDetails.setAttribute('aria-expanded', String(expanded));
+    btnHudDetails.textContent = expanded ? 'Close stats' : 'Pack + stats';
+  });
   btnSound.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     writeSavedValue('skiretro_sound_on', soundEnabled ? '1' : '0');
@@ -21753,7 +22120,6 @@
       stopAllBarMusic();
     }
   });
-  const btnDismissRotate = document.getElementById('btnDismissRotate');
   let rawTouchMode = readSavedValue('skiretro_touch') || 'auto';
   let touchUiMode = rawTouchMode === 'on' ? 'buttons' : rawTouchMode;
   function applyTouchUiMode() {
@@ -21762,15 +22128,6 @@
     document.body.classList.toggle('touch-hide-buttons', touchUiMode === 'canvas');
   }
   applyTouchUiMode();
-  if (readSavedValue('skiretro_portrait_ok') === '1') {
-    document.body.classList.add('rotate-dismissed');
-  }
-  btnDismissRotate?.addEventListener('click', () => {
-    ensureAudio(true);
-    writeSavedValue('skiretro_portrait_ok', '1');
-    document.body.classList.add('rotate-dismissed');
-    resizeCanvas();
-  });
   window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 
   // Unlock Web Audio on any first mouse/touch interaction (prevents silent Safari/Chrome sessions)

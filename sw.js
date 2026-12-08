@@ -1,5 +1,5 @@
 /* Web-preview offline support. Native iOS uses bundled files and never registers this worker. */
-const CACHE = 'skiretro91-release-candidate-1';
+const CACHE = 'skiretro91-portrait-tilt-2';
 const FILES = ['./index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));

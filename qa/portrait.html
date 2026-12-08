@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SkiRetro ’91 · Responsive layout preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; background: #e8eef1; color: #102a36; font: 14px/1.45 system-ui, -apple-system, sans-serif; }
+    header, .controls { max-width: 1200px; margin: 0 auto 14px; }
+    h1 { margin: 0 0 5px; font-size: 21px; }
+    p { margin: 4px 0; }
+    a { color: #005b70; font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 12px; border: 1px solid #a8bac1; border-radius: 8px; background: white; }
+    label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; }
+    select, input, button { min-height: 44px; border: 1px solid #78939f; border-radius: 5px; padding: 8px 10px; color: #102a36; background: white; font: inherit; }
+    select { width: min(290px, calc(100vw - 62px)); }
+    input { width: 91px; }
+    button { cursor: pointer; background: #eff8fa; font-weight: 600; }
+    button:hover { background: #dceff3; }
+    :focus-visible { outline: 3px solid #b76b06; outline-offset: 2px; }
+    output { display: block; min-height: 44px; padding: 10px 0; font-weight: 700; }
+    .preview-area { width: 100%; overflow-x: auto; padding: 4px 0 16px; }
+    .preview-stage { display: flex; width: max-content; min-width: 100%; justify-content: center; }
+    .frame-border { flex: none; padding: 3px; border: 1px solid #718a94; border-radius: 5px; background: #142e39; box-shadow: 0 7px 20px #17353f24; }
+    iframe { display: block; width: 390px; height: 664px; border: 0; background: #008080; }
+    .hint { max-width: 1200px; margin: 0 auto; color: #445e69; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SkiRetro ’91 · Responsive layout preview</h1>
+    <p>Inspect the game at an exact viewport size in CSS pixels. <strong>This is a layout preview, not iOS or sensor emulation.</strong></p>
+    <p><a href="../index.html" target="_blank" rel="noopener">Open the game directly</a></p>
+  </header>
+  <form class="controls" id="previewControls">
+    <label for="devicePreset">Viewport preset
+      <select id="devicePreset">
+        <option value="320x430">320 × 430 · compact phone / browser bars</option>
+        <option value="320x568">320 × 568 · compact phone / full height</option>
+        <option value="375x560">375 × 560 · phone / browser bars</option>
+        <option value="390x664" selected>390 × 664 · phone / browser bars</option>
+        <option value="390x844">390 × 844 · phone / full height</option>
+        <option value="430x739">430 × 739 · large phone / browser bars</option>
+        <option value="430x932">430 × 932 · large phone / full height</option>
+        <option value="844x320">844 × 320 · landscape phone</option>
+        <option value="1200x800">1200 × 800 · desktop</option>
+        <option value="custom">Custom size</option>
+      </select>
+    </label>
+    <label for="previewWidth">Width
+      <input id="previewWidth" type="number" inputmode="numeric" min="240" max="1600" step="1" value="390" required>
+    </label>
+    <label for="previewHeight">Height
+      <input id="previewHeight" type="number" inputmode="numeric" min="240" max="1600" step="1" value="664" required>
+    </label>
+    <button type="submit">Apply size</button>
+    <button type="button" id="rotatePreview">Rotate view</button>
+    <button type="button" id="reloadPreview">Reload game</button>
+    <output id="viewportDescription" for="previewWidth previewHeight" aria-live="polite">390 × 664 CSS px · portrait</output>
+  </form>
+  <div class="preview-area">
+    <div class="preview-stage">
+      <div class="frame-border">
+        <iframe id="gameFrame" src="../index.html" width="390" height="664" title="SkiRetro responsive game layout preview" allow="accelerometer; gyroscope"></iframe>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Resizing keeps the current game loaded. Reload game reloads the page; it does not clear saved progress. The preview uses your browser’s real pointer and motion capabilities. To inspect touch buttons with a mouse, choose Buttons in the game’s Settings. The size presets do not simulate a notch, browser chrome, touch events or motion sensors.</p>
+  <script>
+    (() => {
+      'use strict';
+      const form = document.getElementById('previewControls');
+      const preset = document.getElementById('devicePreset');
+      const width = document.getElementById('previewWidth');
+      const height = document.getElementById('previewHeight');
+      const frame = document.getElementById('gameFrame');
+      const description = document.getElementById('viewportDescription');
+      const validDimension = value => Number.isInteger(Number(value)) && Number(value) >= 240 && Number(value) <= 1600;
+      function applySize() {
+        if (!validDimension(width.value) || !validDimension(height.value)) {
+          form.reportValidity();
+          return;
+        }
+        const w = Number(width.value), h = Number(height.value);
+        frame.style.width = `${w}px`;
+        frame.style.height = `${h}px`;
+        frame.width = w;
+        frame.height = h;
+        const matchingPreset = Array.from(preset.options).some(option => option.value === `${w}x${h}`);
+        preset.value = matchingPreset ? `${w}x${h}` : 'custom';
+        description.textContent = `${w} × ${h} CSS px · ${h >= w ? 'portrait' : 'landscape'}`;
+        const url = new URL(location.href);
+        url.searchParams.set('w', String(w));
+        url.searchParams.set('h', String(h));
+        history.replaceState(null, '', url);
+      }
+      form.addEventListener('submit', event => { event.preventDefault(); applySize(); });
+      preset.addEventListener('change', () => {
+        if (preset.value === 'custom') { width.focus(); return; }
+        const size = preset.value.split('x');
+        width.value = size[0]; height.value = size[1]; applySize();
+      });
+      document.getElementById('rotatePreview').addEventListener('click', () => {
+        if (!validDimension(width.value) || !validDimension(height.value)) { form.reportValidity(); return; }
+        const oldWidth = width.value;
+        width.value = height.value; height.value = oldWidth; applySize();
+      });
+      document.getElementById('reloadPreview').addEventListener('click', () => { frame.src = '../index.html'; });
+      const parameters = new URLSearchParams(location.search);
+      if (validDimension(parameters.get('w')) && validDimension(parameters.get('h'))) {
+        width.value = parameters.get('w'); height.value = parameters.get('h');
+      }
+      applySize();
+    })();
+  </script>
+</body>
+</html>
